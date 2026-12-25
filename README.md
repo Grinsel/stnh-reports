@@ -21,4 +21,6 @@ This repository is **public**. Do not post save games, real names, or paths that
 Every report is an issue. Labels carry status and area. The edition comes from the form. When an issue changes, `tools/build.py` rebuilds the page. It has no dependencies.
 Reports are ordinary user text: the page escapes everything and shows images only from GitHub.
 
+`import/reports.json` holds older reports from Discord. Actions → **Import reports** turns them into issues, one at a time or all at once, and never twice.
+
 Test locally: `python tools/build.py --sample tests/sample.json --out site`, then open `site/index.html`.

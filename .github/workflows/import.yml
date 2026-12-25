@@ -1,0 +1,19 @@
+name: Import reports
+on:
+  workflow_dispatch:
+    inputs:
+      count: {description: "How many new reports? 0 = all", default: "1", required: true}
+permissions: {contents: read, issues: write, actions: write}
+concurrency: {group: import}
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python tools/import_reports.py --count "$COUNT"
+        env: {COUNT: "${{ inputs.count }}", GITHUB_TOKEN: "${{ github.token }}"}
+      - run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+        if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}

@@ -1,0 +1,54 @@
+"""Creates issues from import/reports.json. Reports that are already there are skipped, so it can be run again. Standard library only."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import time
+import urllib.request
+from pathlib import Path
+
+MARK = re.compile(r"<!-- report (\S+) -->")
+
+
+def body(r: dict) -> str:
+    parts = [("Edition", r["edition"]), ("Mod version", r["mod_version"]), ("Area", r["area"]), ("Summary", r["summary"]), ("Problem", r["problem"]), ("Cause", r["cause"]),
+             ("Suggested fix", r["fix"]), ("Reported by", r["reporter"]), ("Reported on", r["date"]), ("Discord", r["discord"])]
+    return f"<!-- report {r['id']} -->\n" + "\n\n".join(f"### {h}\n\n{t.strip()}" for h, t in parts if t.strip()) + "\n"
+
+
+def call(url: str, token: str, data: dict | None = None):
+    req = urllib.request.Request(url, data=json.dumps(data).encode() if data else None,
+                                 headers={"Accept": "application/vnd.github+json", "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def run(rows: list[dict], count: int, list_issues, create) -> list[str]:
+    """count: at most this many new reports, 0 = all."""
+    there = {m[1] for i in list_issues() if (m := MARK.search(i.get("body") or ""))}
+    todo = [r for r in rows if r["id"] not in there]
+    todo = todo[:count] if count else todo
+    for r in todo:
+        create({"title": f"[Bug] {r['title']}", "body": body(r), "labels": [f"status: {r['status']}", f"edition: {r['edition']}", f"area: {r['area']}"]})
+    return [r["id"] for r in todo]
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser()
+    a.add_argument("--count", type=int, default=1)
+    a = a.parse_args()
+    api, token = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/issues", os.environ["GITHUB_TOKEN"]
+
+    def every() -> list[dict]:
+        out, page = [], 1
+        while got := call(f"{api}?state=all&per_page=100&page={page}", token):
+            out, page = out + got, page + 1
+        return out
+
+    def create(data: dict):
+        print("#", call(api, token, data)["number"], data["title"])
+        time.sleep(3)                                        # GitHub slows down accounts that write too fast
+
+    print(len(run(json.loads(Path("import/reports.json").read_text(encoding="utf-8")), a.count, every, create)), "new reports")

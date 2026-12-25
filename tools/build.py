@@ -13,6 +13,8 @@ STATUS = ("open", "confirmed", "fixed", "intended")
 EDITION = ("release", "beta")
 ALIAS = {"events / code": "events", "ships / graphics": "ships"}
 IMAGE = re.compile(r'!\[[^\]]*\]\((https://[^)\s]+)\)|<img[^>]*?src="(https://[^"]+)"[^>]*>')
+DATE = re.compile(r"\d{4}-\d\d-\d\d\Z")
+DISCORD = re.compile(r"https://discord\.com/channels/[\d/]+\Z")
 SAFE_IMAGE = re.compile(r"https://(?:github\.com/user-attachments/|user-images\.githubusercontent\.com/|raw\.githubusercontent\.com/)[\w./%\-?=&]+\Z")
 
 
@@ -31,7 +33,7 @@ def fetch(repo: str, token: str) -> list[dict]:
 
 def sections(body: str) -> dict[str, str]:
     """GitHub writes a form as '### Label' followed by the answer."""
-    parts = re.split(r"^### +(.+?)\s*$", (body or "").replace("\r\n", "\n"), flags=re.M)
+    parts = re.split(r"^### +(.+?)\s*$", re.sub(r"<!--.*?-->", "", (body or "").replace("\r\n", "\n"), flags=re.S), flags=re.M)
     out = {k.strip().lower(): v.strip() for k, v in zip(parts[1::2], parts[2::2])}
     if parts[0].strip():
         out.setdefault("summary", parts[0].strip())
@@ -47,21 +49,30 @@ def report(issue: dict) -> dict:
     status = label(issue, "status")
     if status not in STATUS or status in ("open", "confirmed") and issue["state"] == "closed":
         status = ("intended" if issue.get("state_reason") == "not_planned" else "fixed") if issue["state"] == "closed" else "open"
+    login = (issue.get("user") or {}).get("login", "")
+    bot = login == "github-actions[bot]"                     # only imported reports may name another reporter
     area = s.get("area", "").lower()
     edition = (label(issue, "edition") or s.get("edition", "")).lower()
     return {"number": issue["number"], "title": issue["title"].removeprefix("[Bug]").strip(), "status": status,
             "area": label(issue, "area") or ALIAS.get(area, area) or "other", "edition": edition if edition in EDITION else "", "mod_version": s.get("mod version", ""),
-            "reporter": (issue.get("user") or {}).get("login", ""), "created": issue["created_at"][:10], "updated": issue["updated_at"][:10],
+            "reporter": s["reported by"][:60] if bot and s.get("reported by") else login, "created": s["reported on"] if bot and DATE.match(s.get("reported on", "")) else issue["created_at"][:10], "updated": issue["updated_at"][:10],
             "comments": issue.get("comments", 0), "url": issue["html_url"],
+            "discord": s.get("discord", "") if DISCORD.match(s.get("discord", "")) else "",
             **{k: s.get(n, "") for k, n in (("summary", "summary"), ("problem", "problem"), ("cause", "cause"), ("fix", "suggested fix"), ("images", "screenshots"))}}
 
 
 def text(s: str) -> str:
-    """User text as HTML: everything escaped, only code marks, line breaks and GitHub images survive."""
+    """User text as HTML: everything escaped, only code, bold, line breaks and GitHub images survive."""
     images = [u for m in IMAGE.finditer(s) if SAFE_IMAGE.match(u := m[1] or m[2])]
-    s = html.escape(IMAGE.sub("", s).strip())
-    s = re.sub(r"`([^`\n]+)`", r"<code>\1</code>", s)
-    return (f'<div class="text">{s}</div>' if s else "") + "".join(f'<a href="{html.escape(u)}"><img loading="lazy" alt="Screenshot" src="{html.escape(u)}"></a>' for u in images)
+    out = ""
+    for n, part in enumerate(re.split(r"^```[^\n]*\n(.*?)\n?^```[ \t]*$", IMAGE.sub("", s).strip(), flags=re.M | re.S)):
+        part = html.escape(part)
+        if n % 2:
+            out += f"<pre>{part}</pre>"
+        elif part.strip():
+            part = re.sub(r"\*\*([^*\n]+)\*\*", r"<b>\1</b>", re.sub(r"`([^`\n]+)`", r"<code>\1</code>", part.strip("\n")))
+            out += f'<div class="text">{part}</div>'
+    return out + "".join(f'<a href="{html.escape(u)}"><img loading="lazy" alt="Screenshot" src="{html.escape(u)}"></a>' for u in images)
 
 
 CSS = """:root{color-scheme:light dark;--bg:#f6f7f9;--fg:#1b1f24;--mut:#59636e;--card:#fff;--line:#d5dae0;--acc:#0b5cad}
@@ -72,7 +83,7 @@ input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-r
 .item{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0;text-decoration:none;color:inherit}.item:hover{border-color:var(--acc)}
 .item b{overflow-wrap:anywhere}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 9px;font-size:.85rem;margin-right:6px;white-space:nowrap}
 .open{border-color:#d73a4a}.confirmed{border-color:#c99700}.fixed{border-color:#1a9c3a}.intended{border-color:#7a828b}section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
-h2{font-size:1.05rem;margin:0 0 6px}.text{white-space:pre-wrap;overflow-wrap:anywhere}code{background:var(--bg);padding:1px 4px;border-radius:4px}img{max-width:100%;border-radius:6px;margin-top:8px}[hidden]{display:none!important}"""
+h2{font-size:1.05rem;margin:0 0 6px}.text{white-space:pre-wrap;overflow-wrap:anywhere}code{background:var(--bg);padding:1px 4px;border-radius:4px}pre{background:var(--bg);padding:10px;border-radius:6px;overflow-x:auto;font-size:.88rem}img{max-width:100%;border-radius:6px;margin-top:8px}[hidden]{display:none!important}"""
 MARK = {"open": "● open", "confirmed": "◐ confirmed", "fixed": "✓ fixed", "intended": "– intended"}
 
 
@@ -101,9 +112,10 @@ for(const i of ["find",...S])q(i).addEventListener("input",f);f()</script>''', "
 
 
 def page(r: dict) -> str:
+    discord = f' · <a href="{html.escape(r["discord"], quote=True)}">Discord</a>' if r["discord"] else ""
     body = "".join(f"<section><h2>{h}</h2>{t}</section>" for h, k in (("Summary", "summary"), ("Problem", "problem"), ("Cause", "cause"), ("Suggested fix", "fix"), ("Screenshots", "images")) if (t := text(r[k])))
     return shell(f'#{r["number"]} {r["title"]}', f'<p><a href="../index.html">← All reports</a></p><h1>{html.escape(r["title"])}</h1><p>{tags(r)}</p>{body}'
-                 f'<p><a href="{html.escape(r["url"], quote=True)}">Open on GitHub</a> <span class="mut">({r["comments"]} comments)</span></p>', "../style.css")
+                 f'<p><a href="{html.escape(r["url"], quote=True)}">Open on GitHub</a> <span class="mut">({r["comments"]} comments)</span>{discord}</p>', "../style.css")
 
 
 def build(issues: list[dict], repo: str, out: Path) -> list[dict]:
