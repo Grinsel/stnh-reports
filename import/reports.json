@@ -12,7 +12,8 @@
   "fix": "Not tested in-game.\n\n1. Add is_undine_empire = no to the potential of the eleven entries. This is the safe approach.\n\n2. Alternatively, remove undine_vanguard from the has_synthetic_drone_authority trigger. However, this trigger is used in many other places, which would then need to be checked.\n\nQuestions for the developers:\n1. Should building_undine_research_lab_1 remain at planet_limit = 1? The variant for Borg and machines allows 2.\n2. Do the Undine need their own building for amenities as a replacement for the maintenance depot?",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586102802747236535"
+  "discord": "https://discord.com/channels/265897918752489472/1586102802747236535",
+  "files": []
  },
  {
   "id": "2026-12-21_231339",
@@ -27,7 +28,8 @@
   "fix": "```diff\n--- STNH/events/STH_borg_mechanics_events.txt\n+++ fix/events/STH_borg_mechanics_events.txt\n@@ -1797,6 +1797,12 @@\n \t\tFROM = { is_normal_country = yes }\n \t}\n-\timmediate = { \n-\t\tFROM = { country_event = { id = STH_borg.1007 } }\n+\timmediate = {\n+\t\tFROM = {\n+\t\t\tif = {\n+\t\t\t\tlimit = { ROOT = { has_country_flag = the_borg_collective } }\n+\t\t\t\tset_timed_country_flag = { flag = sth_killed_borg_collective days = 30 }\n+\t\t\t}\n+\t\t\tcountry_event = { id = STH_borg.1007 }\n+\t\t}\n \t}\n }\n@@ -1806,5 +1812,12 @@\n \tid = STH_borg.1007\n \ttitle = \"STH_borg.1007.name\"\n-\tdesc = \"STH_borg.1007.desc\"\n+\tdesc = {\n+\t\ttrigger = { has_country_flag = sth_killed_borg_collective }\n+\t\ttext = STH_borg.1007.desc_collective\n+\t}\n+\tdesc = {\n+\t\ttrigger = { NOT = { has_country_flag = sth_killed_borg_collective } }\n+\t\ttext = STH_borg.1007.desc_generic\n+\t}\n \tpicture = sth_GFX_evt_borgUnicomplex1\n \tis_triggered_only = yes\n```\n\nLocalisation (tested via a `localisation/replace/` override):\n```yaml\n# NEW key – add next to STH_borg.1007.desc (localisation/english/STH_events_l_english.yml, line 2751)\n STH_borg.1007.desc_collective:0 \"The Borg Collective has been destroyed, and with its loss the galaxy has been made safer.\\n\\nPicking through the ruins of the Borg's ships and worlds will take months, but the potential for technological gain is significant.\"\n# NEW key – add next to STH_borg.1007.desc (localisation/german/STH_events_l_german.yml, line 2751)\n STH_borg.1007.desc_collective:0 \"Das Borg-Kollektiv wurde zerstört, und mit seinem Untergang wurde die Galaxie sicherer.\\n\\nDie Ruinen und Schiffe der Borg zu durchsuchen wird Monate in Anspruch nehmen, doch die Möglichkeit, Technologie zu finden, ist groß.\"\n# NEW key – add next to STH_borg.1007.desc (localisation/english/STH_events_l_english.yml, line 2751)\n STH_borg.1007.desc_generic:0 \"An assimilator empire has been destroyed, and with its loss the galaxy has been made safer.\\n\\nPicking through its ruins and ships will take months, but the potential for technological gain is significant.\"\n# NEW key – add next to STH_borg.1007.desc (localisation/german/STH_events_l_german.yml, line 2751)\n STH_borg.1007.desc_generic:0 \"Ein Assimilator-Reich wurde zerstört, und mit seinem Untergang wurde die Galaxie sicherer.\\n\\nSeine Ruinen und Schiffe zu durchsuchen wird Monate in Anspruch nehmen, doch die Möglichkeit, Technologie zu finden, ist groß.\"\n```\n\nTried without success:\n- `STH_borg.1007.desc` (german): `[event_target:last_killed_country.GetName] wurde zerstört, und mit ihrem Untergang wurde die Galaxie sicherer.\\n\\nDie Ruinen und Schiffe von [event_ta` → name stays empty\n- `STH_borg.1007.desc` (english): `The [event_target:last_killed_country.GetName] have been destroyed, and with their loss the galaxy has been made safer.\\n\\nPicking through the ruins o` → name stays empty",
   "reporter": "Spock",
   "date": "2026-12-21",
-  "discord": "https://discord.com/channels/265897918752489472/1584717597155270676"
+  "discord": "https://discord.com/channels/265897918752489472/1584717597155270676",
+  "files": []
  },
  {
   "id": "2026-12-22_020347",
@@ -39,10 +41,13 @@
   "summary": "Localisation: 4374 issues (missing / broken keys)",
   "problem": "Automated localisation check of the current beta (script references vs. english/german localisation files).\n- Missing in English and German – the raw key (or nothing) is shown in game: **225**\n- Formatting error in localisation file: **110**\n- Key only exists with different upper/lower case: **8**\n- Text embeds a `$key$` that does not exist – that part stays empty in game: **19**\n- Text is an auto-generated modifier name (placeholder), not a real translation: **34**\n- Description text missing in English and German: **91**\n- English text exists, German entry missing: **294**\n- German entry is identical to the English text (untranslated): **3593**\n\nMost affected files: `STH_events_l_german.yml` (1530), `STH_main_l_german.yml` (1400), `STH_modifiers_l_german.yml` (355), `STH_ships_l_english.yml` (271), `STH_ships_l_german.yml` (137), `STH_weapons_beam_heavies.txt` (75)\n\nFull list with file, line, English and German text in the attached CSV.",
   "cause": "",
-  "fix": "Attached files: see the Discord post.",
+  "fix": "",
   "reporter": "Spock",
   "date": "2026-12-22",
-  "discord": "https://discord.com/channels/265897918752489472/1584738842425172100"
+  "discord": "https://discord.com/channels/265897918752489472/1584738842425172100",
+  "files": [
+   "files/2026-12-22_020347/localisation_2026-12-22_0203.csv"
+  ]
  },
  {
   "id": "2026-12-23_173723",
@@ -57,7 +62,8 @@
   "fix": "1. **Immediate, minimal:** Add `has_country_flag = undine_vanguard` to the NOR in the trigger of STH_undine_mechanics.5000 (line 1750). Then an Undine realm as ROOT will never receive this event. The trigger is already used in the same event, so the fix is safe.\n2. **Correct but untested:** The information that the loser was an Undine realm must survive the intermediate event. In STH_war.997 (where FROM is still the loser), set a flag on the winner, e.g., `if = { limit = { FROM = { has_country_flag = undine_vanguard } } set_timed_country_flag = { flag = sth_war_won_vs_undine days = 60 } }`. Then in 5000 check `has_country_flag = sth_war_won_vs_undine` instead of FROM. The flag name is new.\n3. Check whether other events in STH_war.9971 (lines 2543–2556) and STH_war.9961 also expect FROM = loser or winner. They would have the same bug (unverified).",
   "reporter": "Spock",
   "date": "2026-12-23",
-  "discord": "https://discord.com/channels/265897918752489472/1585352722323079229"
+  "discord": "https://discord.com/channels/265897918752489472/1585352722323079229",
+  "files": []
  },
  {
   "id": "2026-12-24_000426",
@@ -72,7 +78,8 @@
   "fix": "**Untested.** Immediately after the line `tier = …` in each of the following techs, insert:\n```\n   is_reverse_engineerable = no\n```\n- `common/technology/sth_materials_tech.txt`:\n  - `tech_engineering_planetary_601` (after line 2283)\n  - `tech_engineering_structural_605` (after line 2319, addition)\n  - `tech_engineering_rotating_606` (after line 2357)\n- `common/technology/sth_particles_tech.txt`:\n  - `tech_physics_01503` (after line 43, addition)\n  - `tech_physics_particles_301` (after line 75)\n- `common/technology/sth_propulsion_tech.txt`:\n  - `tech_engineering_rocketry_1612` (after line 469)\n\nAfter this, Undine will still not be able to obtain these techs. This also leaves the Planetary Shield Tier 3 building unreachable. Whether this is intended must be decided by the developers.\n\n**Test:**\n1. Start a new game as Undine with the test mod (in old saves, progress is already booked).\n2. Analyze debris from Federation, Cardassian or Romulan ships.\n3. The message „Trümmer analysiert“ should no longer show progress towards Minefield Scanner, EPS Distributor, Planetary Shield, Structural or Rotating Structural Integrity Field.\n4. These techs must not appear in the research selection afterwards.",
   "reporter": "Spock",
   "date": "2026-12-24",
-  "discord": "https://discord.com/channels/265897918752489472/1585448069305073684"
+  "discord": "https://discord.com/channels/265897918752489472/1585448069305073684",
+  "files": []
  },
  {
   "id": "2026-12-24_040331",
@@ -87,7 +94,8 @@
   "fix": "Add a link following the pattern of lines 1025–1047: `from = \"pc_arid\"`, `to = \"pc_proto_bio\"`, same tech requirement, cost and duration, `CLASS_FROM = pc_arid` in the `should_terraform_trigger`. If needed, do the same for `pc_alpine`, `pc_savannah` and `pc_tropical`. Whether this is intended must be decided by the developers.",
   "reporter": "Spock",
   "date": "2026-12-24",
-  "discord": "https://discord.com/channels/265897918752489472/1585505394195955803"
+  "discord": "https://discord.com/channels/265897918752489472/1585505394195955803",
+  "files": []
  },
  {
   "id": "2026-12-24_200837",
@@ -102,7 +110,8 @@
   "fix": "1. Lines 175 and 217, replace has_building = building_infestation_chamber_1 with:\n```\nOR = {\n\thas_building = building_infestation_chamber_1\n\thas_building = building_infestation_chamber_2\n}\n```\n\n2. In the effect of decision_undine_infect_planet_2, before line 234:\nset_variable = { which = \"infestation_progress\" value = 100 }\nremove_carrier_flag = undine_infestation_complete\n\nPlease do not loosen the trigger of .554. It is also called by common/on_actions/00_on_actions.txt:2604 and by event .601.",
   "reporter": "Spock",
   "date": "2026-12-24",
-  "discord": "https://discord.com/channels/265897918752489472/1585736675072544929"
+  "discord": "https://discord.com/channels/265897918752489472/1585736675072544929",
+  "files": []
  },
  {
   "id": "2026-12-24_210009",
@@ -114,10 +123,13 @@
   "summary": "The fleet name is missing from the title of STH_mia_event.5. The placeholder is missing the first letter.",
   "problem": "Found in script, not observed in game.\n\n1. A fleet is lost, and the rescue project is completed.\n2. One hundred days later, STH_mia_event.5 triggers.\n3. The fleet name is missing from the title.",
   "cause": "1. The title uses [TH_mia_fleet_1.GetName]. The target is saved as STH_mia_fleet_1 (events/STH_missing_in_action_events.txt:108).\n\n2. Six languages are affected: English, German, French, Spanish, Polish, and Portuguese (Brazil). Russian does not mention the fleet in the title at all.\n\n3. The text for STH_mia_event.5 and .6 is untranslated in all languages except Russian.",
-  "fix": "Not tested in game.\n\n1. Replace TH_mia_fleet_1 with STH_mia_fleet_1 in STH_mia_event.5.name.\n\n2. Translations for five languages are provided as a file. They were generated by AI and have not been proofread by native speakers.\n\nAttached files: see the Discord post.",
+  "fix": "Not tested in game.\n\n1. Replace TH_mia_fleet_1 with STH_mia_fleet_1 in STH_mia_event.5.name.\n\n2. Translations for five languages are provided as a file. They were generated by AI and have not been proofread by native speakers.",
   "reporter": "Spock",
   "date": "2026-12-24",
-  "discord": "https://discord.com/channels/265897918752489472/1586124411898044437"
+  "discord": "https://discord.com/channels/265897918752489472/1586124411898044437",
+  "files": [
+   "files/2026-12-24_210009/Translations_mia_event.txt"
+  ]
  },
  {
   "id": "2026-12-24_232641",
@@ -129,10 +141,13 @@
   "summary": "The welcome text for the new release (sth_start.999) is not translated in any of the other six languages.",
   "problem": "1. Set the game to German and start a new game.\n2. The news window appears (Event sth_start.999).\n3. The title and button are in German, but the entire text is in English.",
   "cause": "In French, Polish, Spanish, and Portuguese (Brazil), the title sth_start.999.name is also still in English.\n\nThe event displays the text sth_start.999.desc_21 (events/STH_start.txt:19). In all six translations, the English text remains there; in German, it is on line 22696.\n\nThe older texts desc_19 and desc_20 are also in English in the German translation, but they are currently not displayed.",
-  "fix": "```\nsth_start.999.desc_21:0 \"Hallo von uns allen bei PDG! Passend zur neuen Version 4.6 haben wir ein großes Release als vorgezogenes Weihnachtsgeschenk für euch. §G\\n\\n£navy_size Die Mod ist an das Grundspiel 4.6 angepasst. Für alle, die das DLC besitzen, gibt es eine neue Trek-Ideologie. \\n\\n£navy_size Wir haben etliche Porträts von Aliens und Heldenanführern überarbeitet und aufgefrischt. \\n\\n£navy_size Wir haben einige wichtige Ereignisse verbessert und dabei eure Rückmeldungen berücksichtigt, z. B. beim Dominion-Krieg und beim Erd-Romulanischen Krieg. \\n\\n£navy_size Viel Zeit ist in die Spielbalance geflossen. \\n\\n£navy_size Viele Fehlerbehebungen und weitere Änderungen stehen in den Patchnotes.§! \\n\\nWie immer brauchen wir eure Hilfe: Bitte meldet Fehler und Probleme mit der Balance, während wir an dieser großen Änderung von STNH weiterarbeiten. Wir wünschen euch viel Spaß mit ST: New Horizons.\\n\\nAlles Gute vom PDG-Team.\"\n```\n\nTranslations for French, Polish, Spanish, Portuguese (Brazil), and Russian are provided as a file (9 texts). They were created with AI and have not been proofread by native speakers.\n\nAttached files: see the Discord post.",
+  "fix": "```\nsth_start.999.desc_21:0 \"Hallo von uns allen bei PDG! Passend zur neuen Version 4.6 haben wir ein großes Release als vorgezogenes Weihnachtsgeschenk für euch. §G\\n\\n£navy_size Die Mod ist an das Grundspiel 4.6 angepasst. Für alle, die das DLC besitzen, gibt es eine neue Trek-Ideologie. \\n\\n£navy_size Wir haben etliche Porträts von Aliens und Heldenanführern überarbeitet und aufgefrischt. \\n\\n£navy_size Wir haben einige wichtige Ereignisse verbessert und dabei eure Rückmeldungen berücksichtigt, z. B. beim Dominion-Krieg und beim Erd-Romulanischen Krieg. \\n\\n£navy_size Viel Zeit ist in die Spielbalance geflossen. \\n\\n£navy_size Viele Fehlerbehebungen und weitere Änderungen stehen in den Patchnotes.§! \\n\\nWie immer brauchen wir eure Hilfe: Bitte meldet Fehler und Probleme mit der Balance, während wir an dieser großen Änderung von STNH weiterarbeiten. Wir wünschen euch viel Spaß mit ST: New Horizons.\\n\\nAlles Gute vom PDG-Team.\"\n```\n\nTranslations for French, Polish, Spanish, Portuguese (Brazil), and Russian are provided as a file (9 texts). They were created with AI and have not been proofread by native speakers.",
   "reporter": "Spock",
   "date": "2026-12-24",
-  "discord": "https://discord.com/channels/265897918752489472/1586039181661052979"
+  "discord": "https://discord.com/channels/265897918752489472/1586039181661052979",
+  "files": [
+   "files/2026-12-24_232641/Translations_sth_start_999.txt"
+  ]
  },
  {
   "id": "2026-12-24_232830",
@@ -144,10 +159,13 @@
   "summary": "In the menu „Fortgeschrittene Diplomatie“, translations are missing: 11 of 32 texts in German, all in four other languages. Quotation marks appear as question marks, and the label is wider than the button.",
   "problem": "1. Press F10: At the bottom of the window, the label „Fortgeschrittene Diplomatie“ is wider than its button.\n2. Hover with the mouse: The tooltip shows question marks instead of quotation marks, as does the menu title (STH_policy.999).\n3. The menu displays „Mit dem Q sprechen“, intending the plural of Q.\n4. The button „Advanced country data logging options.“ is in English, as is the window behind it (STH_policy.100).",
   "cause": "1. Cause of question marks: Several game fonts, e.g. cg_16b and standard, do not contain the characters „ “ and the long dash, displaying a ? instead. Base game German texts never use „ “, but mod German texts (STH files) use „ over 200 times. Affected here: STH_policy.999.name (line 14809).\n\n2. Not translated: STH_policy.100 completely (lines 14558 to 14564), plus STH_policy.999.gamelogging and .coalition_outreach, both with tooltips. In French, Polish, Spanish, and Portuguese (Brazil), all 32 texts of both windows are still in English, as is ADV_DIPLOMACY. Russian is complete.\n\n3. In STH_policy.999.f (line 14799), there is an extra quotation mark at the end.\n\n4. The button is tab_advance_diplomacy in interface/galaxy_view.gui:2837. The text is ADV_DIPLOMACY (STH_main_l_german.yml:157).",
-  "fix": "Button: shorter text or wider button.\n```\nADV_DIPLOMACY:0 \"Diplomatie+\"\n```\n\n```\nSTH_policy.999.name:0 \"Menü Erweiterte Diplomatie\"\nSTH_policy.999.desc:0 \"Willkommen im Menü Erweiterte Diplomatie. Hier erreichen Sie Ihre Behörden und besonderen Kontakte und alle Optionen der galaktischen Politik auf einem Bildschirm. \\n\\nWenn Sie neue Behörden gründen oder besondere Vasallen gewinnen, erscheinen sie ebenfalls in diesem Menü.\"\nSTH_policy.999.q:0 \"Mit den Q sprechen\"\nSTH_policy.999.f:0 \"Menü Klingonisches Kriegsmuseum\"\nSTH_policy.999.gamelogging:0 \"Erweiterte Protokollierung der Reichsdaten.\"\nSTH_policy.999.gamelogging.tooltip:0 \"Entwickler und Tester können hier die zusätzliche Protokollierung von Reichsdaten in der game.log ein- und ausschalten.\"\nSTH_policy.999.coalition_outreach:0 \"Koalition umwerben.\"\nSTH_policy.999.coalition_outreach.tooltip:0 \"Bekannte Mitglieder der Koalition ansehen und versuchen, eines davon aus seinem jetzigen Block herauszulösen.\"\nSTH_policy.100.name:0 \"Protokollierung der Reichsdaten\"\nSTH_policy.100.desc:0 \"Hier können Sie die zusätzliche Protokollierung von Reichsdaten in der game.log ein- und ausschalten. \\n\\nDie Daten liegen auf Ihrem Computer unter: \\n§YDocuments/Paradox Interactive/Stellaris/logs/game.log§! (unter Windows). \\n\\nAuswerten lassen sie sich mit dem STNH Log Analyser im Wiki von Star Trek: New Horizons. §RAlle Protokolle und Spielstände werden dort nur lokal in Ihrem Browser verarbeitet. Es werden keine Daten an einen Server gesendet.§! \\n\\nEinen Link zum Wiki finden Sie im Spiel unter Kontakte. \\n\\nProtokolliert werden Spielstatistiken der verschiedenen Reiche, auch Ihres eigenen, die gewählte Karte und die Q-Einstellungen zum Spielstart. Außerdem wird eine zufällige Kennnummer für die Partie erzeugt.\"\nSTH_policy.100.a:0 \"Normale Protokollierung alle 10 Jahre einschalten.\"\nSTH_policy.100.b:0 \"Ausführliche Protokollierung alle 10 Jahre einschalten.\"\nSTH_policy.100.c:0 \"Normale Protokollierung jedes Jahr einschalten.\"\nSTH_policy.100.d:0 \"Ausführliche Protokollierung jedes Jahr einschalten.\"\nSTH_policy.100.e:0 \"Protokollierung der Reichsdaten ganz ausschalten.\"\n```\n\nTranslations for French, Polish, Spanish, and Portuguese (Brazil) are attached as a file (128 texts). They were created with AI and not proofread by native speakers.\n\nAttached files: see the Discord post.",
+  "fix": "Button: shorter text or wider button.\n```\nADV_DIPLOMACY:0 \"Diplomatie+\"\n```\n\n```\nSTH_policy.999.name:0 \"Menü Erweiterte Diplomatie\"\nSTH_policy.999.desc:0 \"Willkommen im Menü Erweiterte Diplomatie. Hier erreichen Sie Ihre Behörden und besonderen Kontakte und alle Optionen der galaktischen Politik auf einem Bildschirm. \\n\\nWenn Sie neue Behörden gründen oder besondere Vasallen gewinnen, erscheinen sie ebenfalls in diesem Menü.\"\nSTH_policy.999.q:0 \"Mit den Q sprechen\"\nSTH_policy.999.f:0 \"Menü Klingonisches Kriegsmuseum\"\nSTH_policy.999.gamelogging:0 \"Erweiterte Protokollierung der Reichsdaten.\"\nSTH_policy.999.gamelogging.tooltip:0 \"Entwickler und Tester können hier die zusätzliche Protokollierung von Reichsdaten in der game.log ein- und ausschalten.\"\nSTH_policy.999.coalition_outreach:0 \"Koalition umwerben.\"\nSTH_policy.999.coalition_outreach.tooltip:0 \"Bekannte Mitglieder der Koalition ansehen und versuchen, eines davon aus seinem jetzigen Block herauszulösen.\"\nSTH_policy.100.name:0 \"Protokollierung der Reichsdaten\"\nSTH_policy.100.desc:0 \"Hier können Sie die zusätzliche Protokollierung von Reichsdaten in der game.log ein- und ausschalten. \\n\\nDie Daten liegen auf Ihrem Computer unter: \\n§YDocuments/Paradox Interactive/Stellaris/logs/game.log§! (unter Windows). \\n\\nAuswerten lassen sie sich mit dem STNH Log Analyser im Wiki von Star Trek: New Horizons. §RAlle Protokolle und Spielstände werden dort nur lokal in Ihrem Browser verarbeitet. Es werden keine Daten an einen Server gesendet.§! \\n\\nEinen Link zum Wiki finden Sie im Spiel unter Kontakte. \\n\\nProtokolliert werden Spielstatistiken der verschiedenen Reiche, auch Ihres eigenen, die gewählte Karte und die Q-Einstellungen zum Spielstart. Außerdem wird eine zufällige Kennnummer für die Partie erzeugt.\"\nSTH_policy.100.a:0 \"Normale Protokollierung alle 10 Jahre einschalten.\"\nSTH_policy.100.b:0 \"Ausführliche Protokollierung alle 10 Jahre einschalten.\"\nSTH_policy.100.c:0 \"Normale Protokollierung jedes Jahr einschalten.\"\nSTH_policy.100.d:0 \"Ausführliche Protokollierung jedes Jahr einschalten.\"\nSTH_policy.100.e:0 \"Protokollierung der Reichsdaten ganz ausschalten.\"\n```\n\nTranslations for French, Polish, Spanish, and Portuguese (Brazil) are attached as a file (128 texts). They were created with AI and not proofread by native speakers.",
   "reporter": "Spock",
   "date": "2026-12-24",
-  "discord": "https://discord.com/channels/265897918752489472/1586040890022043689"
+  "discord": "https://discord.com/channels/265897918752489472/1586040890022043689",
+  "files": [
+   "files/2026-12-24_232830/Translations_STH_policy_999_100.txt"
+  ]
  },
  {
   "id": "2026-12-24_235002",
@@ -159,10 +177,13 @@
   "summary": "The title and text of the Undine start window (STH_undine_story.1000) are poorly translated. There are multiple names for „Fluidic Space“ in the German version. Which one should be used?",
   "problem": "1. Start a game as an Undine in German.\n2. The window „Meister des Fluidic Space“ appears (Event STH_undine_story.1000).\n3. The title mixes German and English, and the text is awkward and contains „, ... ...“.",
   "cause": "Title on line 19284, text on line 19283 of the German file. The long second sentence is a literal translation.\n\nThe German texts of the mod feature four names side by side: „Fluidraum“ (24 times), „Fluider Raum“ (9 times), „Fluidic Space“ (8 times) and „Fluidischer Raum“ (4 times).\n\nPortuguese (Brazil), French, Polish and Spanish still have the English text here.",
-  "fix": "„Fluidraum“ is used most frequently. My preference would be „Flüssigraum“, but then it must be consistent everywhere.\n\n```\nSTH_undine_story.1000.name:0 \"Meister des Fluidraums\"\nSTH_undine_story.1000.desc:0 \"Die Undine, die von den Borg später Spezies 8472 genannt werden, bieten ein einzigartiges Spielerlebnis und eine eigene Geschichte im Universum von New Horizons. Der große Streit über die biologische Perfektion hat die Undine in zwei Fraktionen gespalten. Die Andine, für die Wissen wichtiger ist als Reinheit, sind in unbekannte Gebiete aufgebrochen. Die Undine blieben zurück und begnügten sich damit, ihr eigenes Reich zu beherrschen, bis die Völker der Milchstraße sie störten. Diese Bedrohung ihrer biologischen Überlegenheit können sie nicht hinnehmen. Vorerst haben sie nur ein Ziel: die Galaxie von allen zu säubern, die sie für schwach halten. Denn wie alle Undine wissen ... die Schwachen müssen vergehen!\"\n```\n\nTranslations for French, Polish, Spanish and Portuguese (Brazil) are attached as a file (8 texts). They were created with AI and have not been proofread by native speakers.\n\nAttached files: see the Discord post.",
+  "fix": "„Fluidraum“ is used most frequently. My preference would be „Flüssigraum“, but then it must be consistent everywhere.\n\n```\nSTH_undine_story.1000.name:0 \"Meister des Fluidraums\"\nSTH_undine_story.1000.desc:0 \"Die Undine, die von den Borg später Spezies 8472 genannt werden, bieten ein einzigartiges Spielerlebnis und eine eigene Geschichte im Universum von New Horizons. Der große Streit über die biologische Perfektion hat die Undine in zwei Fraktionen gespalten. Die Andine, für die Wissen wichtiger ist als Reinheit, sind in unbekannte Gebiete aufgebrochen. Die Undine blieben zurück und begnügten sich damit, ihr eigenes Reich zu beherrschen, bis die Völker der Milchstraße sie störten. Diese Bedrohung ihrer biologischen Überlegenheit können sie nicht hinnehmen. Vorerst haben sie nur ein Ziel: die Galaxie von allen zu säubern, die sie für schwach halten. Denn wie alle Undine wissen ... die Schwachen müssen vergehen!\"\n```\n\nTranslations for French, Polish, Spanish and Portuguese (Brazil) are attached as a file (8 texts). They were created with AI and have not been proofread by native speakers.",
   "reporter": "Spock",
   "date": "2026-12-24",
-  "discord": "https://discord.com/channels/265897918752489472/1586039836639371424"
+  "discord": "https://discord.com/channels/265897918752489472/1586039836639371424",
+  "files": [
+   "files/2026-12-24_235002/Translations_STH_undine_story_1000.txt"
+  ]
  },
  {
   "id": "2026-12-25_000654",
@@ -174,10 +195,13 @@
   "summary": "In the Q menu at game start (sth_start.1001), 12 texts are untranslated in German, all are untranslated in four other languages, some show ON/OFF instead of ON/OFF, and a question mark appears instead of a long dash.",
   "problem": "1. Start a new game in German and let it run for one day.\n2. On 2.1.2150, „Eingehende Übertragung“ appears, the menu from Q (Event sth_start.1001).\n3. In English, for example, „Quadrant Contact Isolation“, „Quadrant Jump Restrictions“ and „Manage STNH Ethics and Pop Factions“ are present, the first two also in the tooltip.\n4. For „Flottenkapazitätsstrafe“, a question mark appears instead of a dash and OFF instead of OFF.",
   "cause": "1. Untranslated: Quadrant contact ban and jump restriction (lines 22511 to 22516), ethics and factions (22480), „Hybrid Voth Start“ (22539, 22540) and „Birth of the Federation“ (22442 to 22444). In French, Polish, Spanish and Portuguese (Brazil), all 106 texts of this window are still in English, 72 of which are used in the game. Russian is complete.\n\n2. Cause of the question marks: Several game fonts, e.g. cg_16b and standard, do not contain the characters „ “ and the long dash, displaying a ? instead. The German texts of the base game never use „ “, while the mod's German texts (STH files) contain it over 200 times. Affected here: naval1, naval2, combat1, combat2, storm1, storm2, trp1, trp2 and the tooltip of storm1.\n\nThe events sth_start.1003 to sth_start.1006 are fully translated in German.",
-  "fix": "Replace the long dash in combat1, combat2, storm1, storm2, trp1 and trp2 with a hyphen, and omit the quotation marks in storm1.tooltip. Additionally:\n\n```\nsth_start.1001.naval1:0 \"Flottenkapazitätsstrafe - §GEIN§!.\"\nsth_start.1001.naval2:0 \"Flottenkapazitätsstrafe - §RAUS§!.\"\nsth_start.1001.quadrant_isolation1:0 \"Kontaktsperre zwischen den Quadranten - §GEIN§!.\"\nsth_start.1001.quadrant_isolation2:0 \"Kontaktsperre zwischen den Quadranten - §RAUS§!.\"\nsth_start.1001.quadrant_isolation.tooltip:0 \"Hebt die anfänglichen Kontakte zwischen Reichen im Alpha-/Beta-Quadranten und denen im Gamma- und Delta-Quadranten auf. Beim Gamma-Quadranten bleibt der Kontakt gesperrt, bis das Bajoranische Wurmloch entdeckt wird oder das Jahr 2350 erreicht ist, beim Delta-Quadranten bis 2340. Danach laufen neue Kontakte wie ein normaler Erstkontakt ab.\"\nsth_start.1001.quadrant_jumps1:0 \"Sprungbeschränkung zwischen den Quadranten - §GEIN§!.\"\nsth_start.1001.quadrant_jumps2:0 \"Sprungbeschränkung zwischen den Quadranten - §RAUS§!.\"\nsth_start.1001.quadrant_jumps.tooltip:0 \"Verhindert direkte Reisen mit dem Sprungantrieb zwischen der Alpha-/Beta-Region, dem Gamma-Quadranten und dem Delta-Quadranten. Sprünge zwischen Alpha und Beta und innerhalb eines Quadranten bleiben möglich. Wurmlöcher, Tore und normaler Überlichtflug sind nicht betroffen.\"\nsth_start.1001.ethics:0 \"STNH-Ethiken und Bevölkerungsfraktionen verwalten\"\nsth_start.1001.voth_hybrid:0 \"§YHybrider Voth-Start§!.\"\nsth_start.1001.voth_hybrid.tooltip:0 \"Macht aus der Heimatwelt der KI-Voth zum Spielstart ein mächtiges hybrides Reich der Großen Reise. Ihr Stadtschiff wird zu einer zivilen Arche, die Nomaden-Systeme werden aktiviert, und die übrige Infrastruktur der Voth bleibt bestehen.\"\nsth_start.1001.birthexpansion1:0 \"Klassische Expansion der Föderationsgründung - §RAUS§!\"\nsth_start.1001.birthexpansion2:0 \"Klassische Expansion der Föderationsgründung - §GEIN§!\"\nsth_start.1001.birthexpansion:0 \"Nur die Länder der klassischen Föderationsgründung expandieren lassen.\"\n```\n\nTranslations for French, Polish, Spanish and Portuguese (Brazil) are attached as a file (288 texts). They were created with AI and have not been proofread by native speakers.\n\nAttached files: see the Discord post.",
+  "fix": "Replace the long dash in combat1, combat2, storm1, storm2, trp1 and trp2 with a hyphen, and omit the quotation marks in storm1.tooltip. Additionally:\n\n```\nsth_start.1001.naval1:0 \"Flottenkapazitätsstrafe - §GEIN§!.\"\nsth_start.1001.naval2:0 \"Flottenkapazitätsstrafe - §RAUS§!.\"\nsth_start.1001.quadrant_isolation1:0 \"Kontaktsperre zwischen den Quadranten - §GEIN§!.\"\nsth_start.1001.quadrant_isolation2:0 \"Kontaktsperre zwischen den Quadranten - §RAUS§!.\"\nsth_start.1001.quadrant_isolation.tooltip:0 \"Hebt die anfänglichen Kontakte zwischen Reichen im Alpha-/Beta-Quadranten und denen im Gamma- und Delta-Quadranten auf. Beim Gamma-Quadranten bleibt der Kontakt gesperrt, bis das Bajoranische Wurmloch entdeckt wird oder das Jahr 2350 erreicht ist, beim Delta-Quadranten bis 2340. Danach laufen neue Kontakte wie ein normaler Erstkontakt ab.\"\nsth_start.1001.quadrant_jumps1:0 \"Sprungbeschränkung zwischen den Quadranten - §GEIN§!.\"\nsth_start.1001.quadrant_jumps2:0 \"Sprungbeschränkung zwischen den Quadranten - §RAUS§!.\"\nsth_start.1001.quadrant_jumps.tooltip:0 \"Verhindert direkte Reisen mit dem Sprungantrieb zwischen der Alpha-/Beta-Region, dem Gamma-Quadranten und dem Delta-Quadranten. Sprünge zwischen Alpha und Beta und innerhalb eines Quadranten bleiben möglich. Wurmlöcher, Tore und normaler Überlichtflug sind nicht betroffen.\"\nsth_start.1001.ethics:0 \"STNH-Ethiken und Bevölkerungsfraktionen verwalten\"\nsth_start.1001.voth_hybrid:0 \"§YHybrider Voth-Start§!.\"\nsth_start.1001.voth_hybrid.tooltip:0 \"Macht aus der Heimatwelt der KI-Voth zum Spielstart ein mächtiges hybrides Reich der Großen Reise. Ihr Stadtschiff wird zu einer zivilen Arche, die Nomaden-Systeme werden aktiviert, und die übrige Infrastruktur der Voth bleibt bestehen.\"\nsth_start.1001.birthexpansion1:0 \"Klassische Expansion der Föderationsgründung - §RAUS§!\"\nsth_start.1001.birthexpansion2:0 \"Klassische Expansion der Föderationsgründung - §GEIN§!\"\nsth_start.1001.birthexpansion:0 \"Nur die Länder der klassischen Föderationsgründung expandieren lassen.\"\n```\n\nTranslations for French, Polish, Spanish and Portuguese (Brazil) are attached as a file (288 texts). They were created with AI and have not been proofread by native speakers.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586043133261774949"
+  "discord": "https://discord.com/channels/265897918752489472/1586043133261774949",
+  "files": [
+   "files/2026-12-25_000654/Translations_sth_start_1001.txt"
+  ]
  },
  {
   "id": "2026-12-25_002024",
@@ -192,7 +216,8 @@
   "fix": "Not tested in-game.\n\n1. Append the role to the name, e.g., Type-1 Neural Core (Picket).\n\n2. German: Align undine_01_bio_scout and undine_01_bio_scout_plural with Bio-Scout.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586122121233567834"
+  "discord": "https://discord.com/channels/265897918752489472/1586122121233567834",
+  "files": []
  },
  {
   "id": "2026-12-25_003943",
@@ -207,7 +232,8 @@
   "fix": "Not tested in-game.\n\nIn the three effects that set the building, also grant the technology:\nowner = { give_technology = { tech = tech_society_12703 message = no } }\n\nThe prerequisite tech_society_12705 is already a starting technology. If the technology is meant to be researched, the building should be removed at start instead.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586080686841004304"
+  "discord": "https://discord.com/channels/265897918752489472/1586080686841004304",
+  "files": []
  },
  {
   "id": "2026-12-25_004952",
@@ -222,7 +248,8 @@
   "fix": "German, same wording as in nomads_1_l_german.yml:\n```\nmod_arkship_harvest_resources_sr_boronite_produces_mult:0 \"$sr_boronite$ durch Ernteaktionen\"\nmod_arkship_harvest_resources_sr_deuterium_produces_mult:0 \"$sr_deuterium$ durch Ernteaktionen\"\nmod_arkship_harvest_resources_sr_dilithium_produces_mult:0 \"$sr_dilithium$ durch Ernteaktionen\"\nmod_arkship_harvest_resources_sr_duranium_produces_mult:0 \"$sr_duranium$ durch Ernteaktionen\"\nmod_arkship_harvest_resources_sr_kemocite_produces_mult:0 \"$sr_kemocite$ durch Ernteaktionen\"\nmod_arkship_harvest_resources_sr_magnesite_produces_mult:0 \"$sr_magnesite$ durch Ernteaktionen\"\nmod_arkship_harvest_resources_sr_pergium_produces_mult:0 \"$sr_pergium$ durch Ernteaktionen\"\nmod_arkship_harvest_resources_sr_tallonian_produces_mult:0 \"$sr_tallonian$ durch Ernteaktionen\"\nmod_arkship_harvest_resources_sr_time_crystal_produces_mult:0 \"$sr_time_crystal$ durch Ernteaktionen\"\nmod_arkship_harvest_resources_sr_topaline_produces_mult:0 \"$sr_topaline$ durch Ernteaktionen\"\nmod_arkship_harvest_resources_sr_trellium_produces_mult:0 \"$sr_trellium$ durch Ernteaktionen\"\nmod_arkship_harvest_resources_sr_water_produces_mult:0 \"$sr_water$ durch Ernteaktionen\"\n```\n\nOther languages, wording taken from the existing sr_zro entry of each language (replace X):\nBR: \"`$sr_X$` de Ações de Extração\"\nFR: \"`$sr_X$` obtenu des actions d'extraction\"\nPL: \"`$sr_X$` zdobyte poprzez akcje pozyskiwania\"\nES: \"`$sr_X$` por acciones de extracción\"",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586010172189319258"
+  "discord": "https://discord.com/channels/265897918752489472/1586010172189319258",
+  "files": []
  },
  {
   "id": "2026-12-25_005601",
@@ -234,10 +261,14 @@
   "summary": "The Eugenics tradition tree has missing letters and references, some texts are untranslated, and the Undine completion bonus likely affects no job.",
   "problem": "1. As an Undine, open the Eugenics tradition tree (tradition_eugenics).\n2. Inspect the individual traditions:\n- tr_eugenics_1: The text starts with\n\"as Genetiklabor\"\nand the effect is named\n\"erhöht um +5%\"\nwithout specifying what is increased.\n- tr_eugenics_2: The name refers to humans, even for Undine.\n- tr_eugenics_3: The text starts with\n\"enetische Überlegenheit\"\nand is green. The effect is named\n\"Pop Assemblers Society Forschung: +1\"\n- tr_eugenics_5: The effect is named\n\"Pop-Assemblers-Einheit: +2\"\n3. The tree completion promises +2 social research from livestock.",
   "cause": "1. Missing first letter, only in German: tr_eugenics_1_delayed, tr_eugenics_2_delayed and tr_eugenics_3_delayed (STH_main_l_german.yml, lines 18539, 18543, 18545) start with § without a colour letter. The game interprets the first letter of the text as a colour. At least 55 German and 72 Spanish texts have the same error, see list.\n\n2. Missing reference, in all seven languages: tr_eugenics_1_undine_desc uses `$planet_pop_assembly_organic$`. This key does not exist. The script states bonus_pop_growth_mult = 0.05 (STH_traditions.txt:3225).\n\n3. Untranslated: In German, three texts with Unlocks and the two modifiers mod_planet_pop_assemblers_society_research_produces_add and mod_planet_pop_assemblers_unity_produces_add. French, Spanish, Polish and Portuguese (Brazil) are still in English throughout the tree. In Polish, tr_eugenics_4_desc only contains %N/C%.\n\n4. The Undine completion gives planet_livestock_society_research_produces_add = 2 (STH_traditions.txt:3207). This applies to jobs in the planet_livestock category. No active job in common/pop_jobs uses it. The Undine job undine_livestock has planet_livestock_farmers (STH_jobs.txt:4715), and this category belongs to planet_farmers.",
-  "fix": "Not tested in-game.\n\n1. Add §L to the start of the three German texts, as in English.\n\n2. In tr_eugenics_1_undine_desc, replace the missing key with `$MOD_BONUS_POP_GROWTH_MULT$`, in all languages.\n\n3. Choose a neutral name for tr_eugenics_2, suggestion in the file.\n\n4. Change the completion bonus to a category used by undine_livestock, or replace it with another bonus.\n\n5. Corrected texts for all seven languages are attached as a file. They were created with AI and not checked by native speakers.\n\nQuestion: Normal joining of the tree gives country_vassal_naval_capacity_contribution_mult = 1 (STH_traditions.txt:3174). Does this fit Eugenics?\n\nAttached files: see the Discord post.",
+  "fix": "Not tested in-game.\n\n1. Add §L to the start of the three German texts, as in English.\n\n2. In tr_eugenics_1_undine_desc, replace the missing key with `$MOD_BONUS_POP_GROWTH_MULT$`, in all languages.\n\n3. Choose a neutral name for tr_eugenics_2, suggestion in the file.\n\n4. Change the completion bonus to a category used by undine_livestock, or replace it with another bonus.\n\n5. Corrected texts for all seven languages are attached as a file. They were created with AI and not checked by native speakers.\n\nQuestion: Normal joining of the tree gives country_vassal_naval_capacity_contribution_mult = 1 (STH_traditions.txt:3174). Does this fit Eugenics?",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586078773470826546"
+  "discord": "https://discord.com/channels/265897918752489472/1586078773470826546",
+  "files": [
+   "files/2026-12-25_005601/Translations_tradition_eugenics.txt",
+   "files/2026-12-25_005601/Colour_codes_eating_letters.csv"
+  ]
  },
  {
   "id": "2026-12-25_010241",
@@ -252,7 +283,8 @@
   "fix": "common/traditions/STH_traditions.txt, line 1660:\ncustom_tooltip_with_modifiers = BLANK_STRING\n\nThen the game should list the modifier itself. The text for it already exists in English and German (mod_pop_slave_happiness), so no new text is needed.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586010890866532363"
+  "discord": "https://discord.com/channels/265897918752489472/1586010890866532363",
+  "files": []
  },
  {
   "id": "2026-12-25_010506",
@@ -267,7 +299,8 @@
   "fix": "```\nmod_planet_administrators_unity_produces_add:0 \"£unity£ $unity$ von £job_bureaucrat£ Administratoren\"\n```",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1585851167240495135"
+  "discord": "https://discord.com/channels/265897918752489472/1585851167240495135",
+  "files": []
  },
  {
   "id": "2026-12-25_012001",
@@ -282,7 +315,8 @@
   "fix": "Following the pattern of mod_pop_cat_purge_political_power in each language:\n```\nDE mod_pop_cat_slave_political_power:0 \"Politische Macht ($pop_cat_slave_plural$)\"\nPT-BR mod_pop_cat_slave_political_power:0 \"Poder Político dos $pop_cat_slave_plural$\"\nFR mod_pop_cat_slave_political_power:0 \"Poids politique des esclaves\"\nPL mod_pop_cat_slave_political_power:0 \"$pop_cat_slave_plural$ - siła polityczna\"\nES mod_pop_cat_slave_political_power:0 \"Poder político de $pop_cat_slave_plural$\"\n```\nRussian is already translated. PT-BR, FR, PL and ES should be checked by a native speaker.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1585850800750465024"
+  "discord": "https://discord.com/channels/265897918752489472/1585850800750465024",
+  "files": []
  },
  {
   "id": "2026-12-25_015244",
@@ -297,7 +331,8 @@
   "fix": "Questions for the developers:\n1. Should Undine get the fighter hangar and the starbase technologies?\n2. Was tech_engineering_12901 intended as their own entry point into this chain?\n\nIf yes, not tested in-game: remove is_undine_empire = no from tech_engineering_12885 and tech_synchronized_defences. The first one is sufficient for the hangar alone.\n\nIf no: exclude the building and the eight technologies for Undine so they do not appear in the tech tree.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586123895688400906"
+  "discord": "https://discord.com/channels/265897918752489472/1586123895688400906",
+  "files": []
  },
  {
   "id": "2026-12-25_020023",
@@ -312,7 +347,8 @@
   "fix": "Add this to common/scripted_loc/00_scripted_loc.txt (copied from the base game):\n\n```\ndefined_text = {\n\tname = GetMindOverMatterDesc\n\ttext = {\n\t\ttrigger = { is_robot_empire = yes }\n\t\tlocalization_key = ap_mind_over_matter_desc_machine\n\t}\n\tdefault = ap_mind_over_matter_desc_organic\n}\n```",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586011976838942801"
+  "discord": "https://discord.com/channels/265897918752489472/1586011976838942801",
+  "files": []
  },
  {
   "id": "2026-12-25_020115",
@@ -327,7 +363,8 @@
   "fix": "Depends on what is intended:\n\nA) The district bonus was removed on purpose: describe the real effect. For the 6 research technologies with TECH_UNLOCK_ADD_RESEARCH_DISTRICT_MAX_2_DESC:\nEN: \"§HResearch§! \\nResearch districts produce §G+1%§! more physics, society and engineering research.\"\nDE: \"§HForschung§! \\nForschungsdistrikte produzieren §G+1%§! mehr Physik-, Gesellschafts- und Ingenieursforschung.\"\n\nB) The bonus got lost: add it again and write the number of districts without the percent sign.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1585862102269296810"
+  "discord": "https://discord.com/channels/265897918752489472/1585862102269296810",
+  "files": []
  },
  {
   "id": "2026-12-25_020501",
@@ -342,7 +379,8 @@
   "fix": "Adopt from base game, not tested in-game:\n\n1. common/traits/00_scientist_traits.txt: In the three tiers, replace the tooltip with\n```\nmodifier = { deposit_increase_on_survey_chance_mult = 0.2 }\n```\n(Tier II: 0.35, Tier III: 0.5)\n2. events/paragon_events_2.txt: Add events paragon_2.2000 and paragon_2.2001\n3. common/on_actions: Register paragon_2.2000 in on_survey\n4. common/scripted_effects/paragon_effects.txt: survey_deposit_increase_effect and survey_deposit_increase_roll_effect\n5. common/script_values/05_script_values_grand_archive.txt: deposit_increase_on_survey_guaranteed_count and deposit_increase_on_survey_chance\n\nNote: The effect grants base game deposits like d_minerals_2. It needs to be extended for the mod's own resources.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586074586980687972"
+  "discord": "https://discord.com/channels/265897918752489472/1586074586980687972",
+  "files": []
  },
  {
   "id": "2026-12-25_020510",
@@ -357,7 +395,8 @@
   "fix": "Not tested in-game.\n\nAdd has_country_flag = undine_vanguard to is_master_geneticist_country.\n\nQuestion: Should the trait remain without its own values? If so, a note in the text would help indicate which technologies it unlocks.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586103280310690014"
+  "discord": "https://discord.com/channels/265897918752489472/1586103280310690014",
+  "files": []
  },
  {
   "id": "2026-12-25_021908",
@@ -372,7 +411,8 @@
   "fix": "Question for the developers: Is the 2160-day fallback intended to ensure the story progresses?\n\nSuggestions, not tested in-game:\n1. If yes: add a second text for the no-victory case, selected via the fluidic_dwellers_crushed flag, which is only set after winning against all three fleets.\n2. Use simple straight quotation marks in the German text, as in the English version.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586103727339610243"
+  "discord": "https://discord.com/channels/265897918752489472/1586103727339610243",
+  "files": []
  },
  {
   "id": "2026-12-25_022352",
@@ -384,10 +424,13 @@
   "summary": "12 councilors lack effect text, showing raw keys in-game. Five have no effects. In the base game, old texts are replaced by actual modifiers.",
   "problem": "1. Click the species symbol top-left, then „Regierung reformieren“.\n2. Select the Trade Guilds government and view the Trade Director councilor.\n3. Instead of the effect, it shows councilor_merchant_guilds_custom_modifier_desc.\n\nThe other eleven were found in the script but not yet checked in-game. Additionally, four modifiers are not translated in the German text, e.g. Efficient Bureaucracy.",
   "cause": "1. custom_tooltip references texts that do not exist in any language. According to 000_councilor_documentation.txt, the base game uses custom_tooltip to replace automatic display, so existing modifiers are also missing.\n\n2. Those with no effects are councilor_anglers, councilor_barbaric_despoilers, councilor_reanimated_armies and councilor_trading_posts (common/governments/councilors/00_councilors.txt, lines 362, 407, 954, 1566) and councilor_galactic_curators (04_grand_archive_councilors.txt:1). For trading posts, the old value is commented out in common/starbase_modules/00_starbase_modules.txt:715.\n\n3. Have modifiers but do not display them: councilor_merchant_guilds, _corporate_anglers, _corporate_hedonism, _worker_coop, _dimensional_worship and _dimensional_worship_corporate. For councilor_cloner (sth_councilors.txt:501), only the additional text is missing.\n\n4. Four modifiers are not translated (STH_modifiers, lines 2523, 2533, 2534, 2537). In German, only the key name is sometimes shown; French, Polish, Spanish and Portuguese (Brazil) are in English. Russian is complete.",
-  "fix": "Not tested in-game.\n\n1. Delete the custom_tooltip line for all twelve; use custom_tooltip_with_modifiers for councilor_cloner. New texts are not needed.\n\n2. Give the five without effects the base game values:\nanglers: planet_farmers_food_produces_mult = 0.02 and planet_artisans_consumer_goods_produces_mult = 0.02\nbarbaric_despoilers: ship_orbital_bombardment_mult = 0.02\nreanimated_armies: planet_soldiers_produces_mult = 0.02\ntrading_posts: sm_trading_hubs_trade_produces_add = 0.5\ngalactic_curators: pop_entertainer_bonus_workforce_mult = 0.01\n\n3. Translations for German, French, Polish, Spanish and Portuguese (Brazil) are provided as a file. They were created with AI and not checked by native speakers.\n\nAttached files: see the Discord post.",
+  "fix": "Not tested in-game.\n\n1. Delete the custom_tooltip line for all twelve; use custom_tooltip_with_modifiers for councilor_cloner. New texts are not needed.\n\n2. Give the five without effects the base game values:\nanglers: planet_farmers_food_produces_mult = 0.02 and planet_artisans_consumer_goods_produces_mult = 0.02\nbarbaric_despoilers: ship_orbital_bombardment_mult = 0.02\nreanimated_armies: planet_soldiers_produces_mult = 0.02\ntrading_posts: sm_trading_hubs_trade_produces_add = 0.5\ngalactic_curators: pop_entertainer_bonus_workforce_mult = 0.01\n\n3. Translations for German, French, Polish, Spanish and Portuguese (Brazil) are provided as a file. They were created with AI and not checked by native speakers.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586079064370970684"
+  "discord": "https://discord.com/channels/265897918752489472/1586079064370970684",
+  "files": [
+   "files/2026-12-25_022352/Translations_councilor_modifiers.txt"
+  ]
  },
  {
   "id": "2026-12-25_022426",
@@ -399,10 +442,13 @@
   "summary": "In STH_undine_story.10 and .11, the narrative fails if Schima is already colonised. The Undine Temple tooltip has gaps, and the event technology is only partially translated.",
   "problem": "1. Undine vanguard colonises Schima before STH_undine_story.10 triggers.\n2. STH_undine_story.10 still describes Schima as an abandoned world and places an interesting position there.\n3. The next day, STH_undine_story.11 reports the recapture of Schima, despite a colony already being present.\n4. Hover over the button in STH_undine_story.11. The tooltip shows:\n\"Fügt dem Planeten das Gebäude Antiker Undine-Tempel in der des Distrikts hinzu\"\nZone and district are missing.\n5. Check the Bioplanet Modelling technology in research and hover over the new feature: the tooltip is in English.",
   "cause": "1. STH_undine_story.10 only checks for an existing colony in the trigger: it calls STH_undine_story.11 after one day (events/STH_undine_story_events.txt:353). The text and interesting position are identical to those for an unoccupied Schima.\n\n2. The tooltip text is generated automatically by the game for the command add_building = building_undine_temple (line 394). It specifies neither zone nor district, so both fields likely remain empty. They are specified elsewhere in the mod, e.g., in generate_undine_start1.\n\n3. TECH_UNLOCK_TERRAFORMING_FLUIDIC_DESC (STH_tech, line 1588) is only translated into Russian. The title TECH_UNLOCK_TERRAFORMING_FLUIDIC_TITLE is also still in English for Spanish, Polish, and Portuguese (Brazil).\n\n4. Additionally: tech_society_14048 has two different names in all seven languages (STH_tech, lines 5204 and 5205 in German). Only one can be valid.",
-  "fix": "Not tested in-game.\n\n1. Display custom texts in STH_undine_story.10 and .11 for an already colonised Schima and omit the interesting position.\n\n2. Specify zone and district for the Undine Temple or display custom text using custom_tooltip.\n\n3. Remove the duplicate entry tech_society_14048.\n\n4. Translations for five languages are provided as a file. They were created with AI and not proofread by native speakers.\n\nAttached files: see the Discord post.",
+  "fix": "Not tested in-game.\n\n1. Display custom texts in STH_undine_story.10 and .11 for an already colonised Schima and omit the interesting position.\n\n2. Specify zone and district for the Undine Temple or display custom text using custom_tooltip.\n\n3. Remove the duplicate entry tech_society_14048.\n\n4. Translations for five languages are provided as a file. They were created with AI and not proofread by native speakers.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586121553693773905"
+  "discord": "https://discord.com/channels/265897918752489472/1586121553693773905",
+  "files": [
+   "files/2026-12-25_022426/Translations_terraforming_fluidic.txt"
+  ]
  },
  {
   "id": "2026-12-25_042111",
@@ -414,10 +460,13 @@
   "summary": "Many texts have empty brackets or gaps because the Mod replaces files in common/scripted_loc with its own versions. This causes 444 base game text commands to be lost, 302 of which are still used in Mod texts.",
   "problem": "1. View the colony focus Dilithium Mining Colony: „Produzierte Ressourcen (): +10%“. The bracket is empty.\n2. View the ascension perk „Verstand über Materie“: The description is missing. There is already a separate report for this.\n\nOther instances were found in the script but not yet seen in-game.",
   "cause": "Texts use commands like [GetRefinerSwapPluralWithIcon]. They are defined in the base game in common/scripted_loc. The Mod replaces twelve of these files with its own versions of the same name, where they are missing.\n\nAffected texts per language: English 653, German 381, French 1671, Polish 575, Russian 319, Spanish 651, Portuguese (Brazil) 584. Many belong to base game content that may never appear in STNH.\n\nMost frequent:\n- GetPlanetMoon: 246 English texts, missing the word for planet or moon\n- French articles from 00_scripted_loc_fr.txt and scripted_loc_frloc.txt: 411 and 606 occurrences in French texts\n- Jobs with icons, e.g. GetRefinerSwapPluralWithIcon, GetTechnicianSwapPluralWithIcon and GetEngineerSwapPluralWithIcon",
-  "fix": "Not tested in-game: Copy the missing definitions from the base game into a new file, e.g. common/scripted_loc/zz_sth_restored_scripted_loc.txt. The replaced files do not need to be changed.\n\nThe attached list names all 302 commands with file, line, and number of texts. For some, the Mod is also missing the conditions or texts they refer to. This is noted in the last column.\n\nCommands from 00_scripted_loc.txt are likely the most useful, as they affect jobs and planets.\n\nAttached files: see the Discord post.",
+  "fix": "Not tested in-game: Copy the missing definitions from the base game into a new file, e.g. common/scripted_loc/zz_sth_restored_scripted_loc.txt. The replaced files do not need to be changed.\n\nThe attached list names all 302 commands with file, line, and number of texts. For some, the Mod is also missing the conditions or texts they refer to. This is noted in the last column.\n\nCommands from 00_scripted_loc.txt are likely the most useful, as they affect jobs and planets.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586078480314146907"
+  "discord": "https://discord.com/channels/265897918752489472/1586078480314146907",
+  "files": [
+   "files/2026-12-25_042111/Missing_text_commands.csv"
+  ]
  },
  {
   "id": "2026-12-25_190655",
@@ -432,7 +481,8 @@
   "fix": "Questions for the developers:\n1. Should the restriction remain if the player decides against war?\n2. Should Undine be able to jump to converted systems?\n3. Is it intentional that STH_undine_story.33 blocks the home system as a jump target?\n\nSuggestions, not tested in-game:\n1. Allow converted systems: additionally set set_star_flag = fluidic_sealed in STH_components.20.\n2. Trigger STH_fix.29 in STH_undine_story.59 also for the choice against war, if the restriction should end there.\n3. Add a custom tooltip for undine_cant_jump stating that the drive is unlocked later in the story.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586097116793667624"
+  "discord": "https://discord.com/channels/265897918752489472/1586097116793667624",
+  "files": []
  },
  {
   "id": "2026-12-25_205909",
@@ -447,6 +497,7 @@
   "fix": "Not tested in-game.\n\n1. Add a custom prereqfor_desc to tech_black_ops, as with other technologies, for example: Increases the chance to draw rare technologies.\n\n2. Question for the developers: What should tech_engineering_12901 unlock? If nothing, the technology can be removed.",
   "reporter": "Spock",
   "date": "2026-12-25",
-  "discord": "https://discord.com/channels/265897918752489472/1586121051434123365"
+  "discord": "https://discord.com/channels/265897918752489472/1586121051434123365",
+  "files": []
  }
 ]

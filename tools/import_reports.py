@@ -12,9 +12,9 @@ from pathlib import Path
 MARK = re.compile(r"<!-- report (\S+) -->")
 
 
-def body(r: dict) -> str:
+def body(r: dict, repo: str) -> str:
     parts = [("Edition", r["edition"]), ("Mod version", r["mod_version"]), ("Area", r["area"]), ("Summary", r["summary"]), ("Problem", r["problem"]), ("Cause", r["cause"]),
-             ("Suggested fix", r["fix"]), ("Reported by", r["reporter"]), ("Reported on", r["date"]), ("Discord", r["discord"])]
+             ("Suggested fix", r["fix"]), ("Attachments", "\n".join(f"- [{Path(f).name}](https://github.com/{repo}/blob/main/{f})" for f in r.get("files", []))), ("Reported by", r["reporter"]), ("Reported on", r["date"]), ("Discord", r["discord"])]
     return f"<!-- report {r['id']} -->\n" + "\n\n".join(f"### {h}\n\n{t.strip()}" for h, t in parts if t.strip()) + "\n"
 
 
@@ -25,13 +25,13 @@ def call(url: str, token: str, data: dict | None = None):
         return json.load(r)
 
 
-def run(rows: list[dict], count: int, list_issues, create) -> list[str]:
+def run(rows: list[dict], count: int, repo: str, list_issues, create) -> list[str]:
     """count: at most this many new reports, 0 = all."""
     there = {m[1] for i in list_issues() if (m := MARK.search(i.get("body") or ""))}
     todo = [r for r in rows if r["id"] not in there]
     todo = todo[:count] if count else todo
     for r in todo:
-        create({"title": f"[Bug] {r['title']}", "body": body(r), "labels": [f"status: {r['status']}", f"edition: {r['edition']}", f"area: {r['area']}"]})
+        create({"title": f"[Bug] {r['title']}", "body": body(r, repo), "labels": [f"status: {r['status']}", f"edition: {r['edition']}", f"area: {r['area']}"]})
     return [r["id"] for r in todo]
 
 
@@ -51,4 +51,4 @@ if __name__ == "__main__":
         print("#", call(api, token, data)["number"], data["title"])
         time.sleep(3)                                        # GitHub slows down accounts that write too fast
 
-    print(len(run(json.loads(Path("import/reports.json").read_text(encoding="utf-8")), a.count, every, create)), "new reports")
+    print(len(run(json.loads(Path("import/reports.json").read_text(encoding="utf-8")), a.count, os.environ["GITHUB_REPOSITORY"], every, create)), "new reports")

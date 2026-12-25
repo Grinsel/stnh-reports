@@ -1,5 +1,7 @@
 name: Create labels
-on: {workflow_dispatch: {}}
+on:
+  push: {branches: [main], paths: [labels.json]}            # runs by itself whenever the list changes
+  workflow_dispatch:
 permissions: {issues: write}
 jobs:
   labels:
@@ -13,3 +15,4 @@ jobs:
           for l in json.load(open("labels.json")):
               subprocess.run(["gh", "label", "create", l["name"], "--color", l["color"], "--description", l["description"], "--force"], check=True)
           PY
+          gh label delete "status: intended" --yes || true      # replaced by "status: rejected"

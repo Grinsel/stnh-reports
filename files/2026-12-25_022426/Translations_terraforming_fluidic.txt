@@ -1,0 +1,20 @@
+﻿# Suggested translations, made with AI and not proofread by a native speaker.
+# Target files: localisation/<language>/STH_tech_l_<language>.yml
+
+l_german:
+ TECH_UNLOCK_TERRAFORMING_FLUIDIC_DESC:0 "§HBio-Proto-Planeten terraformen§! \nErmöglicht es uns, £planet£ §YProto-Biowelten§! zu terraformen und in vollständig bewohnbare §YBiowelten§! umzuwandeln."
+
+l_french:
+ TECH_UNLOCK_TERRAFORMING_FLUIDIC_DESC:0 "§HSculpture de proto-bio-mondes§! \nNous permet de terraformer les £planet£ §Yproto-bio-mondes§! et de les convertir en §Ybio-mondes§! pleinement habitables."
+
+l_spanish:
+ TECH_UNLOCK_TERRAFORMING_FLUIDIC_TITLE:0 "§HDesbloquea función:§! Terraformar protobiomundos"
+ TECH_UNLOCK_TERRAFORMING_FLUIDIC_DESC:0 "§HTerraformar protobiomundos§! \nNos permite terraformar £planet£ §Yprotobiomundos§! y convertirlos en §Ybiomundos§! plenamente habitables."
+
+l_polish:
+ TECH_UNLOCK_TERRAFORMING_FLUIDIC_TITLE:0 "§HOdblokowuje funkcję:§! Terraformowanie protobioświatów"
+ TECH_UNLOCK_TERRAFORMING_FLUIDIC_DESC:0 "§HTerraformowanie protobioświatów§! \nPozwala terraformować £planet£ §Yprotobioświaty§! i przekształcać je w w pełni nadające się do zamieszkania §Ybioświaty§!."
+
+l_braz_por:
+ TECH_UNLOCK_TERRAFORMING_FLUIDIC_TITLE:0 "§HDesbloqueia recurso:§! Terraformar protobiomundos"
+ TECH_UNLOCK_TERRAFORMING_FLUIDIC_DESC:0 "§HTerraformar protobiomundos§! \nPermite terraformar £planet£ §Yprotobiomundos§! e convertê-los em §Ybiomundos§! totalmente habitáveis."

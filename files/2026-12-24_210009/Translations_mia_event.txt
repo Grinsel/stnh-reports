@@ -1,0 +1,35 @@
+﻿# Suggested translations, made with AI and not proofread by a native speaker.
+# Target files: localisation/<language>/STH_events_l_<language>.yml
+
+l_english:
+ STH_mia_event.5.name:0 "Repair ship arrives at [STH_mia_fleet_1.GetName]"
+
+l_german:
+ STH_mia_event.5.name:0 "Reparaturschiff erreicht [STH_mia_fleet_1.GetName]"
+ STH_mia_event.5.desc:0 "Das Schiff [This.GetName] ist bei [STH_mia_fleet_1.GetName] eingetroffen, und die nötigen Reparaturen an der Flotte laufen."
+ STH_mia_event.6.name:0 "[STH_mia_fleet_1.GetName] repariert"
+ STH_mia_event.6.desc:0 "Die Reparaturen an [STH_mia_fleet_1.GetName] sind abgeschlossen. Die Flotte und das Reparaturschiff kehren nach Hause zurück. Ihre voraussichtliche Ankunft ist in 90 Tagen."
+
+l_french:
+ STH_mia_event.5.name:0 "Le vaisseau de réparation rejoint [STH_mia_fleet_1.GetName]"
+ STH_mia_event.5.desc:0 "Le vaisseau [This.GetName] a rejoint [STH_mia_fleet_1.GetName] et les réparations nécessaires de la flotte sont en cours."
+ STH_mia_event.6.name:0 "[STH_mia_fleet_1.GetName] : réparations terminées"
+ STH_mia_event.6.desc:0 "Les réparations de [STH_mia_fleet_1.GetName] sont terminées. La flotte et le vaisseau de réparation rentrent chez eux. Leur arrivée est prévue dans 90 jours."
+
+l_spanish:
+ STH_mia_event.5.name:0 "La nave de reparación llega a [STH_mia_fleet_1.GetName]"
+ STH_mia_event.5.desc:0 "La nave [This.GetName] ha llegado a [STH_mia_fleet_1.GetName] y las reparaciones necesarias de la flota están en curso."
+ STH_mia_event.6.name:0 "[STH_mia_fleet_1.GetName]: reparación completada"
+ STH_mia_event.6.desc:0 "Las reparaciones de [STH_mia_fleet_1.GetName] han terminado. La flota y la nave de reparación regresan a casa. Se estima que llegarán en 90 días."
+
+l_polish:
+ STH_mia_event.5.name:0 "Statek naprawczy dotarł do: [STH_mia_fleet_1.GetName]"
+ STH_mia_event.5.desc:0 "Statek [This.GetName] dotarł do: [STH_mia_fleet_1.GetName]. Trwają niezbędne naprawy floty."
+ STH_mia_event.6.name:0 "[STH_mia_fleet_1.GetName]: naprawa zakończona"
+ STH_mia_event.6.desc:0 "Naprawy zakończone: [STH_mia_fleet_1.GetName]. Flota i statek naprawczy wracają do domu. Przewidywany czas przybycia to 90 dni."
+
+l_braz_por:
+ STH_mia_event.5.name:0 "Nave de reparo chega a [STH_mia_fleet_1.GetName]"
+ STH_mia_event.5.desc:0 "A nave [This.GetName] chegou a [STH_mia_fleet_1.GetName] e os reparos necessários na frota estão em andamento."
+ STH_mia_event.6.name:0 "[STH_mia_fleet_1.GetName]: reparo concluído"
+ STH_mia_event.6.desc:0 "Os reparos de [STH_mia_fleet_1.GetName] foram concluídos. A frota e a nave de reparo estão voltando para casa. A chegada está prevista para daqui a 90 dias."

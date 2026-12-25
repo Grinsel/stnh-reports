@@ -1,0 +1,151 @@
+﻿language;file;line;key;text
+braz_por;localisation/braz_por/apocalypse_l_braz_por.yml;53;enable_colossus_project;"§Emite Projeto Especial:§!\"" Projeto Colosso\n"
+braz_por;localisation/braz_por/events_1_l_braz_por.yml;1120;colony.107.a.tooltip;§HTodo §!§Pop não-Y$trait_mechanical$§! §Hsem§! §Y$tr
+braz_por;localisation/braz_por/main_2_l_braz_por.yml;381;TERRAFORM_PLANET_DOESNT_BELONG_TO_US;§Este planeta não está dentro de nossas front
+braz_por;localisation/braz_por/main_3_l_braz_por.yml;1321;ANOMALY_CHANGE_SCIENTIST_PORTRAIT_DESC;§Clique para designar esta §HAnomalia§! para um
+braz_por;localisation/braz_por/megacorp_l_braz_por.yml;684;building_mineral_purification_plant_effect_desc;minerals£ §Minerais§! produzindo empregos em §G1§!.
+braz_por;localisation/braz_por/megacorp_l_braz_por.yml;3343;fleet2product4_tooltip;ecnologia §Modelagem de Dados NumísticaY§! 
+french;localisation/french/STH_events_l_french.yml;17686;STH_technology.1006.q.response_borg;liers.\n\n§ship_stats_damage §GRayon à protons à effet 
+french;localisation/french/STH_events_l_french.yml;17789;STH_technology.1032.q.response;erses.\n\n§Torpilles à longue portée§! : Les charges des tor
+french;localisation/french/STH_events_l_french.yml;17847;STH_technology.1404.name;totype de §cuirassé§!
+french;localisation/french/STH_events_l_french.yml;23557;theFederation.6.desc.1;§Note des développeurs : \n\nLes autres fonda
+french;localisation/french/STH_events_l_french.yml;23558;theFederation.6.desc;§Note des développeurs : \n\nLes autres fonda
+french;localisation/french/STH_main_l_french.yml;1768;FEDERATION_VIEW_SHIP_DESIGNER_BUTTON_DESC;§Cliquez pour ouvrir le §Concepteur de Vaisseaux
+french;localisation/french/STH_main_l_french.yml;1768;FEDERATION_VIEW_SHIP_DESIGNER_BUTTON_DESC;ouvrir le §Concepteur de Vaisseaux§! Pour les Vaisseaux de la
+french;localisation/french/STH_main_l_french.yml;7715;building_orbital_capital_3_desc;re ligne. §Nous§! sommes une colonie à part entière, to
+french;localisation/french/STH_main_l_french.yml;9951;decision_abolish_penal_colony_kdf;S§Abolir la colonie pénitentiaire de Rura Penthe
+french;localisation/french/STH_main_l_french.yml;10105;decision_fabrication_configuration_effects_short; £energy£ §Crédits énergétiques§!
+french;localisation/french/STH_tech_l_french.yml;97;TECH_UNLOCK_ALLOYINDUSTRIAL_DISTRICT_TITLE;§Amélioration de districts§! Production d'alliages
+french;localisation/french/STH_tech_l_french.yml;239;TECH_UNLOCK_CGINDUSTRIAL_DISTRICT_TITLE;§Amélioration de districts§! Production de biens de c
+french;localisation/french/pop_factions_l_french.yml;892;faction.202.a.tooltip;§! envers §votre Empire§!
+french;localisation/french/pop_factions_l_french.yml;924;faction.501.a.tooltip;§! envers §votre Empire§!
+german;localisation/german/STH_events_l_german.yml;2636;STH_bajoran_story.1016.desc_02;ätig. \n\n§Feindlich. \n\n§RDer [the_emissary.GetName] ist e
+german;localisation/german/STH_events_l_german.yml;2923;STH_borg.8.desc_engineering;nik§! \n\n§Wähle die Analysestufe§!
+german;localisation/german/STH_events_l_german.yml;2925;STH_borg.8.desc_physics;sik§! \n\n§Auswahl der Analyseebene§!
+german;localisation/german/STH_events_l_german.yml;2926;STH_borg.8.desc_society;£society£ §Gesellschaft§! \n\n§Wähle die Analyseebene§!
+german;localisation/german/STH_events_l_german.yml;2926;STH_borg.8.desc_society;aft§! \n\n§Wähle die Analyseebene§!
+german;localisation/german/STH_events_l_german.yml;3271;STH_borg_story.312.desc;ssen, ... §Übertragung unterbrochen§!
+german;localisation/german/STH_events_l_german.yml;3303;STH_borg_story.56.desc;anten.\n\n§Alle anderen Schiffe erhalten den Auftrag, d
+german;localisation/german/STH_events_l_german.yml;4026;STH_caretaker.703.desc_01;§Persönliches Logbuch des Captains:§! \n\nWir haben e
+german;localisation/german/STH_events_l_german.yml;4027;STH_caretaker.703.desc_02;§Persönliches Logbuch des Captains:§! \n\nWir haben e
+german;localisation/german/STH_events_l_german.yml;15123;STH_qpedia.1.g.response;§Verfügbar für: Vereinigte Föderation der Planeten
+german;localisation/german/STH_events_l_german.yml;15832;STH_relics_flavour.105.desc;nfluence£ §Einfluss§§! können unsere Unternehmen wachsen. D
+german;localisation/german/STH_events_l_german.yml;15980;STH_relics_flavour.2032.c;(§Archäologe ODER Nur Vulkanier§!) Die drei Symbole 
+german;localisation/german/STH_events_l_german.yml;16172;STH_resolute.4.desc;thium ein §Fehlschlag§ waren! Innerhalb weniger Minuten nach 
+german;localisation/german/STH_events_l_german.yml;16625;STH_shipyards.120.tooltip;Die §Wissenschaftsversion§! des Constitution Flagship erfordert d
+german;localisation/german/STH_events_l_german.yml;17802;STH_technology.1104.q.response;ten§!)\n\n§Verstärkter Rumpf:§! Erste Tests zeigen einige schw
+german;localisation/german/STH_events_l_german.yml;19201;STH_undine_first_contact.5.tooltip;§Wir werden versuchen, unsere mächtigen psio
+german;localisation/german/STH_events_l_german.yml;21403;borg_first_contact.4.desc_attack_initial;t.4.desc$ §Rote Alarmstufe§! \n\nSchreckliche Nachricht
+german;localisation/german/STH_events_l_german.yml;21420;borg_first_contact.abort_fc.tooltip;§Wir werden zu diesem Zeitpunkt keine weiter
+german;localisation/german/STH_events_l_german.yml;21423;borg_first_contact.boarding.tooltip;§Wir werden versuchen, ihr Schiff zu deaktiv
+german;localisation/german/STH_events_l_german.yml;21427;borg_first_contact.hacking.tooltip;§Wir werden versuchen, ihr Hauptcomputernetz
+german;localisation/german/STH_events_l_german.yml;22116;sth_q_events.6300_desc.01; erleidet §Kriegsmüdigkeit§! Je nach Kriegsverlauf sinkt die Berei
+german;localisation/german/STH_events_l_german.yml;22116;sth_q_events.6300_desc.01;ite einen §Status Quo§ erzwingen. Hier kannst du auch die
+german;localisation/german/STH_events_l_german.yml;22454;sth_start.1001.can.tooltip;uftreten. §Entwickler-Hinweis: Dies ist WIP. Entscheidungen w
+german;localisation/german/STH_events_l_german.yml;22572;sth_start.1005.e.tooltip;ldschirm. §Warnung:§Y! Einmal ausgewählt, kannst du nicht 
+german;localisation/german/STH_events_l_german.yml;22680;sth_start.999.desc_05;§Willkommen zu unserem §Y3.2 Compat Patch§! für die
+german;localisation/german/STH_events_l_german.yml;23045;theFederation.100.ao.tooltip;nologie: §§Vulkanische Expeditionsgruppe§!
+german;localisation/german/STH_events_l_german.yml;23059;theFederation.100.av.tooltip;§Schaltet die einzigartige §YPakled§!-Technologie
+german;localisation/german/STH_events_l_german.yml;23469;theFederation.153.desc;soll. \n\n§Hinweis: Systeme entlang der Grenze sowohl des 
+german;localisation/german/STH_events_l_german.yml;23473;theFederation.154.desc;soll. \n\n§Hinweis: Systeme entlang der Grenze von [Root.G
+german;localisation/german/STH_events_l_german.yml;23490;theFederation.170.desc;sind. \n\n§Hinweis: Systeme, die seit der ersten Vertragsu
+german;localisation/german/STH_main_l_german.yml;1525;EMPIRE_DESIGN_ElaurianAuditorium_desc;adrant§!\n§Sehr hoher Schwierigkeitsgrad§!\n\nSie waren
+german;localisation/german/STH_main_l_german.yml;2017;GLOSSARY_SHIPSET_TOOLTIP;§R§Diese Spezies hat einzigartige Modelle für ih
+german;localisation/german/STH_main_l_german.yml;5041;STH_galaxy_tng_mirror_galaxy_map;axie§!\n\n§Spiele im Spiegeluniversum aus dem 23. Jahrhun
+german;localisation/german/STH_main_l_german.yml;6859;bombardment_colony_harvest_desc;meen§!\n- §Schwerer§! Schaden an §YGebäuden§!\n- §RMassiver
+german;localisation/german/STH_main_l_german.yml;6868;bombardment_raiding_wholesale_desc;ringen.\n §Leichter§! Schaden an §YArmeen§!\n- §Leichter§! 
+german;localisation/german/STH_main_l_german.yml;6868;bombardment_raiding_wholesale_desc;meen§!\n- §Leichter§! Schaden an §YGebäuden§!\n §YModerater
+german;localisation/german/STH_main_l_german.yml;7522;building_machine_fabrication_1_desc;licht.\n\n§Fertigungsanlagen erlauben es dem Spieler, eine Reihe von
+german;localisation/german/STH_main_l_german.yml;8396;chroniton_desc;uden§!\n- §Schwerer§! Schaden an §YBewohner§!\n- Bombardier
+german;localisation/german/STH_main_l_german.yml;13172;kemocite_bombardment_desc;uden§!\n- §Schwerer§! Schaden an §YBewohner§!\n- Bombardier
+german;localisation/german/STH_main_l_german.yml;16108;policy_ufp_cultural_desc;er_goods£ §Konsumgüter§! zur Verfügung.
+german;localisation/german/STH_main_l_german.yml;16310;r_stone_of_gol_desc;Waffen§!\n§Herkunft: £planet£§WVulkan£system£§H40 Eridani§!
+german;localisation/german/STH_main_l_german.yml;16445;requires_no_truce;GGER_FAIL$§Benötigt 'Kein Waffenstillstand'
+german;localisation/german/STH_main_l_german.yml;18539;tr_eugenics_1_delayed;§Das Genetiklabor ist die Heimat aller Entdeckunge
+german;localisation/german/STH_main_l_german.yml;18543;tr_eugenics_2_delayed;§Der schnellste Weg zum Tod ist, still zu stehen u
+german;localisation/german/STH_main_l_german.yml;18545;tr_eugenics_3_delayed;§Genetische Überlegenheit entsteht aus dem Wissen, 
+german;localisation/german/STH_main_l_german.yml;18603;tr_federation_2_1_desc;§Geschwindigkeit des Schiffes§! um §G+5%§! erhöht.
+german;localisation/german/STH_main_l_german.yml;18609;tr_federation_2_3_desc;d, um die §Arbeitslose Bevölkerung§! zu degradieren, wird um §
+german;localisation/german/STH_main_l_german.yml;18755;tr_holographic_1_desc;altet das §Holografische Unterhaltungsprogramm§ frei!
+german;localisation/german/STH_main_l_german.yml;18758;tr_holographic_2_desc;altet das §Holografische Handwerkerprogramm§ frei! Und die Mögli
+german;localisation/german/STH_main_l_german.yml;18761;tr_holographic_3_desc;altet das §Holografische Arbeiterprogramm§ frei!
+german;localisation/german/STH_main_l_german.yml;18764;tr_holographic_4_desc;altet das §Holografische Sicherheitsprogramm§ frei! Und die holo
+german;localisation/german/STH_main_l_german.yml;18767;tr_holographic_5_desc;altet das §Holografische Arzt- und Wissenschaftlerprogramm§ frei
+german;localisation/german/STH_main_l_german.yml;19033;tr_purity_5_undine_delayed;§Wir werden ihre Reiche infiltrieren und sie
+german;localisation/german/STH_main_l_german.yml;19937;undine_bombardment_2_desc;uden§!\n- §Schwerer§! Schaden an §YBewohner§!\n- Bombardier
+german;localisation/german/STH_main_l_german.yml;19938;undine_bombardment_desc;uden§!\n- §Schwerer§! Schaden an §YGebäuden§!\n- Bombardier
+german;localisation/german/STH_modifiers_l_german.yml;3476;promoted_isolationist_desc;Die §isolationistische§ Ethik wird von der Regierung gefördert
+german;localisation/german/STH_tech_l_german.yml;98;TECH_UNLOCK_AMENITIES_ENERGY_DISTRICT_DESC;menities£ §Annehmlichkeiten§! um §G+1%§! pro Bezirk.
+german;localisation/german/STH_tech_l_german.yml;362;TECH_UNLOCK_COMPONENT_AURA_MINE_2_DESC;eilen.\n\n§Jeden Tag verursacht das Minenfeld einen Durc
+spanish;localisation/spanish/STH_events_l_spanish.yml;1359;STH_abronath.213.a;§Comprar§! la sección.
+spanish;localisation/spanish/STH_events_l_spanish.yml;1360;STH_abronath.213.b;§Rechazar§! la oferta.
+spanish;localisation/spanish/STH_events_l_spanish.yml;4285;STH_components.2006.desc;ito en el §Sabotaje§!
+spanish;localisation/spanish/STH_events_l_spanish.yml;4288;STH_components.2007.desc;onseguido §Desactivar§! [disabled_ship.GetName] una de nuestr
+spanish;localisation/spanish/STH_events_l_spanish.yml;5226;STH_dominion_flavour.1011.a.failtexta; tiene un §Admiral§WAY activo. Solo puedes infiltrarte si 
+spanish;localisation/spanish/STH_events_l_spanish.yml;5230;STH_dominion_flavour.1011.c.failtexta; tiene un §Gobernador§W activo. Solo puedes infiltrarte si ti
+spanish;localisation/spanish/STH_events_l_spanish.yml;5233;STH_dominion_flavour.1011.d.failtexta; tiene un §Científico§W activo. Solo puedes infiltrarte si ti
+spanish;localisation/spanish/STH_events_l_spanish.yml;5691;STH_dominion_flavour.6002.desc_01;frenda de §Créditos de energía§! para mantener la maquinari
+spanish;localisation/spanish/STH_events_l_spanish.yml;5692;STH_dominion_flavour.6002.desc_02;frenda de §Recursos valiosos§! para mantener la maquinaria 
+spanish;localisation/spanish/STH_events_l_spanish.yml;7687;STH_federation_flavour.605.desc;§Está empezando a sonar enojado de nuevo. Tal
+spanish;localisation/spanish/STH_events_l_spanish.yml;15828;STH_relics_flavour.101.a;§Grupo 34.§! La guerra es buena para los negoc
+spanish;localisation/spanish/STH_events_l_spanish.yml;15831;STH_relics_flavour.102.a;§Grupo 18.§! Un Ferengi sin ganancias no es Fe
+spanish;localisation/spanish/STH_events_l_spanish.yml;15834;STH_relics_flavour.103.a;§Grupo 23.§! Nada es más importante que su sal
+spanish;localisation/spanish/STH_events_l_spanish.yml;15837;STH_relics_flavour.104.a;§Grupo 214.§! Nunca comience una negociación c
+spanish;localisation/spanish/STH_events_l_spanish.yml;15840;STH_relics_flavour.105.a;§Grupo 45.§! Expandir o morir.
+spanish;localisation/spanish/STH_events_l_spanish.yml;15843;STH_relics_flavour.106.a;§Grupo 74.§! El conocimiento es igual a la gan
+spanish;localisation/spanish/STH_events_l_spanish.yml;17781;STH_technology.1030.desc_borg;§Protocolo de comunicación transwarp de apertura c
+spanish;localisation/spanish/STH_events_l_spanish.yml;17790;STH_technology.1031.q.response;seño. \n\n§Light Weapons§ !: La miniaturización de los c
+spanish;localisation/spanish/STH_events_l_spanish.yml;21923;sth_krenim_flavour.52.desc; un nuevo §Núcleo de Energía Temporal§ para alimentar la 
+spanish;localisation/spanish/STH_events_l_spanish.yml;21929;sth_krenim_flavour.54.desc;que si el §Escudo Temporal§! fallara o si nuestro enemigo
+spanish;localisation/spanish/STH_main_l_spanish.yml;1721;ETHIC_TOTAL_WAR;lítica de §Guerra total§!
+spanish;localisation/spanish/STH_main_l_spanish.yml;3087;LOADING_TIP_95;vlu'ta' - §Proverbio Klingon que significa - 'Un tonto y su 
+spanish;localisation/spanish/STH_main_l_spanish.yml;5675;TOTALITARIAN_CHANGELINGDET3_DESC;dad y las §Políticas§ de contraespionaje para detectar infil
+spanish;localisation/spanish/STH_main_l_spanish.yml;6648;army_maco_limit_tooltip;§Sólo puede ser construido por el §YTierra Un
+spanish;localisation/spanish/STH_main_l_spanish.yml;10006;decision_enact_auto_drone_transfer_effects_short;energía £ §Producción de energía§! mientras está activo.
+spanish;localisation/spanish/STH_main_l_spanish.yml;12129;ideological_wars_desc;ios de la §Conciencia de la Gestalt§! Casus Belli en todos lo
+spanish;localisation/spanish/STH_main_l_spanish.yml;13261;leader_trait_batleth_3_desc;§Título de LA que ostentan solo los guerreros k
+spanish;localisation/spanish/STH_main_l_spanish.yml;13383;leader_trait_genius_biology_desc;§Este líder tiene un talento poco común en el
+spanish;localisation/spanish/STH_main_l_spanish.yml;13385;leader_trait_genius_computing_desc;§Este líder es un talento poco común en el ca
+spanish;localisation/spanish/STH_main_l_spanish.yml;13387;leader_trait_genius_field_manipulation_desc;§Este líder tiene un talento excepcional en e
+spanish;localisation/spanish/STH_main_l_spanish.yml;13389;leader_trait_genius_industry_desc;§Este líder tiene un talento excepcional en e
+spanish;localisation/spanish/STH_main_l_spanish.yml;13391;leader_trait_genius_materials_desc;§Este líder tiene un talento poco común en el
+spanish;localisation/spanish/STH_main_l_spanish.yml;13393;leader_trait_genius_new_worlds_desc;§Este líder tiene un talento excepcional para
+spanish;localisation/spanish/STH_main_l_spanish.yml;13395;leader_trait_genius_particles_desc;§Este líder es un raro talento en el campo de
+spanish;localisation/spanish/STH_main_l_spanish.yml;13397;leader_trait_genius_propulsion_desc;§Este líder tiene un talento excepcional en e
+spanish;localisation/spanish/STH_main_l_spanish.yml;13399;leader_trait_genius_statecraft_desc;§Este líder tiene un talento excepcional en e
+spanish;localisation/spanish/STH_main_l_spanish.yml;13401;leader_trait_genius_voidcraft_desc;§Este líder es un talento excepcional en el c
+spanish;localisation/spanish/STH_main_l_spanish.yml;13493;leader_trait_nucleogenic_speed_boost_desc;§Empoderado por una forma de vida nucleogénica, est
+spanish;localisation/spanish/STH_main_l_spanish.yml;13565;leader_trait_retired_hero_desc;§Este líder ha llevado una carrera heroica, s
+spanish;localisation/spanish/STH_main_l_spanish.yml;13595;leader_trait_stressed_desc;§Este líder está sintiendo la presión después
+spanish;localisation/spanish/STH_main_l_spanish.yml;13670;leader_trait_well_rested_desc;§Este líder ha tenido la oportunidad de recar
+spanish;localisation/spanish/STH_main_l_spanish.yml;13971;mission_primitives_CAR_desc;n. \ N \ n§Cuando se complete, esto misión anexará el pla
+spanish;localisation/spanish/STH_main_l_spanish.yml;13973;mission_primitives_FED2_desc;p. \ N \ n§Cuando se complete, esta misión traerá al plan
+spanish;localisation/spanish/STH_main_l_spanish.yml;13975;mission_primitives_FED_desc;n. \ N \ n§Cuando se complete, esta misión llevará al pla
+spanish;localisation/spanish/STH_main_l_spanish.yml;13977;mission_primitives_FER_desc;r. \ N \ n§Cuando los mercados estén completamente domina
+spanish;localisation/spanish/STH_main_l_spanish.yml;13979;mission_primitives_ROM_desc;n. \ N \ n§Cuando se complete, esta misión anexará el pla
+spanish;localisation/spanish/STH_main_l_spanish.yml;13983;mission_terra_prime_reunification_desc;n. \ N \ n§Cuando se complete, esta misión anexará el pla
+spanish;localisation/spanish/STH_main_l_spanish.yml;16283;r_order_of_basai_desc;olonist £ §Banderas organizacionales§! \ N§M Origen: £ plan
+spanish;localisation/spanish/STH_main_l_spanish.yml;16285;r_order_of_batleth_desc;olonist £ §Banderas organizacionales§! \ N§M Origen: £ plan
+spanish;localisation/spanish/STH_main_l_spanish.yml;16335;r_yan_isleth_desc;olonist £ §Banderas organizacionales§! \ N§M Origen: £ plan
+spanish;localisation/spanish/STH_main_l_spanish.yml;16421;requires_no_existing_museum;struir un §Museo§!
+spanish;localisation/spanish/STH_main_l_spanish.yml;18272;tr_adaptability_2_delayed;§Nuestra mente colectiva es tan fuerte como el e
+spanish;localisation/spanish/STH_main_l_spanish.yml;18379;tr_cunning_5_delayed;§Nuestro mayor legado desde que dejamos Vulcano 
+spanish;localisation/spanish/STH_main_l_spanish.yml;18398;tr_discovery_databank_uplinks_delayed;§Nuestros métodos para estudiar cuerpos planetari
+spanish;localisation/spanish/STH_main_l_spanish.yml;18413;tr_discovery_polytechnic_education_delayed;§Nuestra civilización prospera gracias a la adap
+spanish;localisation/spanish/STH_main_l_spanish.yml;18416;tr_discovery_polytechnic_education_machine_delayed;§Nuestros creadores limitaron nuestra capacidad p
+spanish;localisation/spanish/STH_main_l_spanish.yml;18475;tr_domination_colonial_viceroys_delayed;§Nuestro control sobre las colonias depende de e
+spanish;localisation/spanish/STH_main_l_spanish.yml;18914;tr_perfection_undine_1_delayed;§Perfeccionar la mente y el cuerpo para crear el espé
+spanish;localisation/spanish/STH_main_l_spanish.yml;18974;tr_prophecy_3_delayed;§Nuestros grandes Kais nos dicen que la sabiduría
+spanish;localisation/spanish/STH_main_l_spanish.yml;19020;tr_purity_4_delayed;§Nuestros mundos son donde todos nacimos y crecim
+spanish;localisation/spanish/STH_main_l_spanish.yml;19022;tr_purity_5_delayed;§Nuestra población debe ser educada sobre los mu
+spanish;localisation/spanish/STH_main_l_spanish.yml;19317;tr_victory_2_desc;tener más §Mejoras genéticas§ !. ¡Además, ahora podemos pr
+spanish;localisation/spanish/STH_main_l_spanish.yml;19319;tr_victory_3_delayed;§Nuestra Voluntad no puede ser desafiada: somos 
+spanish;localisation/spanish/STH_main_l_spanish.yml;19326;tr_victory_5_desc;tener más §Mejoras genéticas§ !. Además, el §Y $ MOD_COUNT
+spanish;localisation/spanish/STH_main_l_spanish.yml;19539;trait_biosynthetic_desc;§Este es un androide biosintético, indistingu
+spanish;localisation/spanish/STH_main_l_spanish.yml;19652;trait_listener_desc;§Esta especie es conocida por su talento para
+spanish;localisation/spanish/STH_main_l_spanish.yml;20103;wg_civil_war_undine_accept.tooltip; poderoso §Undine§ !.
+spanish;localisation/spanish/STH_modifiers_l_spanish.yml;3076;pf_honoured_house;elicidad: §Influencia de la acción: §G+20%§!
+spanish;localisation/spanish/STH_modifiers_l_spanish.yml;3082;pf_striped_house_honour;elicidad: §Influencia de las facciones: §R-50%§!
+spanish;localisation/spanish/STH_modifiers_l_spanish.yml;3151;planetary_punishment_disease;§Castigo: Enfermedad mortal dirigida§!
+spanish;localisation/spanish/STH_modifiers_l_spanish.yml;3155;planetary_punishment_labour_camps;§Campos de trabajos forzados§!
+spanish;localisation/spanish/main_1_l_spanish.yml;1159;UPGRADE_BUILDING_CLICK_DESC;§Clic para mejorar a $BUILDING_TYPE$§!

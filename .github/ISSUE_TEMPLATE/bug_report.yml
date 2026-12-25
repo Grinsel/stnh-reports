@@ -41,3 +41,6 @@ body:
   - type: textarea
     id: images
     attributes: {label: Screenshots, description: Drag images into this field.}
+  - type: textarea
+    id: attachments
+    attributes: {label: Attachments, description: "Drag files into this field, e.g. .txt, .md, .csv or .zip. No save games."}

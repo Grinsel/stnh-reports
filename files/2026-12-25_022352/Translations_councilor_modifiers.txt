@@ -1,0 +1,32 @@
+﻿# Suggested translations, made with AI and not proofread by a native speaker.
+# Target file: localisation/<language>/STH_modifiers_l_<language>.yml
+
+l_german:
+ mod_legend_exp_gain:0 "Erfahrungsgewinn legendärer Anführer"
+ mod_planet_administrators_produces_mult:0 "Ressourcenproduktion von £job_bureaucrat£ Administratoren"
+ mod_planet_administrators_trade_produces_add:0 "£trade£ $trade$ von £job_bureaucrat£ Administratoren"
+ mod_planet_administrators_upkeep_mult:0 "Unterhalt für £job_bureaucrat£ Administratoren"
+
+l_french:
+ mod_legend_exp_gain:0 "Gain d'expérience des dirigeants légendaires"
+ mod_planet_administrators_produces_mult:0 "Ressources produites par les £job_bureaucrat£ administrateurs"
+ mod_planet_administrators_trade_produces_add:0 "£trade£ $trade$ des £job_bureaucrat£ administrateurs"
+ mod_planet_administrators_upkeep_mult:0 "Entretien des £job_bureaucrat£ administrateurs"
+
+l_polish:
+ mod_legend_exp_gain:0 "Zdobywanie doświadczenia przez legendarnych przywódców"
+ mod_planet_administrators_produces_mult:0 "Zasoby wytwarzane przez £job_bureaucrat£ administratorów"
+ mod_planet_administrators_trade_produces_add:0 "£trade£ $trade$ od £job_bureaucrat£ administratorów"
+ mod_planet_administrators_upkeep_mult:0 "Utrzymanie £job_bureaucrat£ administratorów"
+
+l_spanish:
+ mod_legend_exp_gain:0 "Experiencia obtenida por líderes legendarios"
+ mod_planet_administrators_produces_mult:0 "Recursos producidos por £job_bureaucrat£ administradores"
+ mod_planet_administrators_trade_produces_add:0 "£trade£ $trade$ de £job_bureaucrat£ administradores"
+ mod_planet_administrators_upkeep_mult:0 "Mantenimiento de £job_bureaucrat£ administradores"
+
+l_braz_por:
+ mod_legend_exp_gain:0 "Ganho de experiência de líderes lendários"
+ mod_planet_administrators_produces_mult:0 "Recursos produzidos por £job_bureaucrat£ administradores"
+ mod_planet_administrators_trade_produces_add:0 "£trade£ $trade$ de £job_bureaucrat£ administradores"
+ mod_planet_administrators_upkeep_mult:0 "Manutenção de £job_bureaucrat£ administradores"

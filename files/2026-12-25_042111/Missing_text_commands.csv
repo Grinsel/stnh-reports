@@ -1,0 +1,307 @@
+﻿# Text commands defined only in base game files that STNH replaces with a file of the same name (beta 7e555e79).
+# Listed: the 302 commands that are still used in at least one text of the mod. Numbers = texts using them.
+# "needs" = scripted triggers or English texts that the mod does not have either.
+
+file;line;command;english;german;french;polish;russian;spanish;braz_por;used in;needs
+00_scripted_loc.txt;204;GetCriminalDeviant;3;3;3;3;0;3;3;thought_police_established_desc, decision_thought_police_desc, shroud.4260.desc;
+00_scripted_loc.txt;1089;GetBasePhysicistPluralWithIcon;1;1;1;1;1;1;1;physicist_is_dimension_portal_researcher_tt;job_evosymbiont_plural_with_icon
+00_scripted_loc.txt;1172;GetDimensionPortalResearcherPluralWithIcon;1;1;1;1;1;1;1;physicist_is_dimension_portal_researcher_tt;
+00_scripted_loc.txt;1217;GetPhysicistSwapPluralWithIcon;1;1;1;1;1;1;1;physicist_type_plural_with_icon;
+00_scripted_loc.txt;1432;GetBiologistSwapPluralWithIcon;1;1;1;1;1;1;1;biologist_type_plural_with_icon;
+00_scripted_loc.txt;1647;GetEngineerSwapPluralWithIcon;1;1;1;1;1;2;1;engineer_type_plural_with_icon;
+00_scripted_loc.txt;1950;GetPsiCorpFriend;1;1;1;1;1;1;1;building_psi_corps_desc;FRIEND_GESTALT, FRIEND_DEFAULT
+00_scripted_loc.txt;1959;GetAllowPsiCorps;1;1;1;1;1;1;1;tr_psionics_psi_corps_desc;
+00_scripted_loc.txt;1972;GetPsionicPsiCorpsDelayed;1;1;1;1;1;1;1;tr_psionics_psi_corps_delayed;
+00_scripted_loc.txt;1981;GetMindOverMatterDesc;1;1;1;1;1;1;1;ap_mind_over_matter_desc;
+00_scripted_loc.txt;2149;GetTradingHubPluralType;1;1;1;1;0;1;1;warp_fluctuator_tt;
+00_scripted_loc.txt;2953;GetPlanetMoon;246;6;580;81;10;244;178;ancrel.6099.desc, zroni_digsite_5_desc, ancrel.2026.desc.first, ancrel.2026.desc;habitat_lowercase, ringworld_lowercase, moon, planet
+00_scripted_loc.txt;2990;GetPlanetMoonCap;0;0;1;102;18;0;0;frloc.10.desc;habitat_0, ringworld_uppercase, moon_cap, planet_cap
+00_scripted_loc.txt;3766;GetRefinerSwapPluralWithIcon;1;1;1;1;1;0;1;refiner_type_plural_with_icon;
+00_scripted_loc.txt;3811;GetChemistSwapPluralWithIcon;1;1;1;1;1;1;1;chemist_type_plural_with_icon;
+00_scripted_loc.txt;3856;GetTranslucerSwapPluralWithIcon;1;1;1;1;1;3;1;translucer_type_plural_with_icon;
+00_scripted_loc.txt;3901;GetHealthcareSwapPluralWithIcon;1;1;1;1;1;1;1;healthcare_type_plural_with_icon;
+00_scripted_loc.txt;3946;GetBaseTraderPluralWithIcon;1;1;1;1;1;1;1;trader_is_subterranean_tt;
+00_scripted_loc.txt;3991;GetSubterraneanTraderPluralWithIcon;1;1;1;1;1;1;1;trader_is_subterranean_tt;
+00_scripted_loc.txt;4036;GetTraderSwapPluralWithIcon;1;1;1;1;1;0;1;trader_type_plural_with_icon;
+00_scripted_loc.txt;4171;GetTechnicianSwapPluralWithIcon;1;1;1;1;1;1;1;technician_type_plural_with_icon;
+00_scripted_loc.txt;4351;GetTelepathSwapPluralWithIcon;1;1;1;1;1;1;1;telepath_type_plural_with_icon;
+00_scripted_loc.txt;4396;GetTestSubjectSwapPluralWithIcon;1;1;1;1;1;1;1;test_subject_type_plural_with_icon;
+00_scripted_loc.txt;4441;GetExperimentEngineerSwapPluralWithIcon;1;1;1;1;1;1;1;experiment_engineer_type_plural_with_icon;
+00_scripted_loc.txt;4643;GetCivilianJob;3;3;1;3;3;3;3;per_100_civilian, mod_tenet_hedonism_logistic_growth_modifier, mod_tenet_hedonism_roboticist_workforce_modifier;
+00_scripted_loc_fr.txt;11;GetLeLaLDir;0;0;70;0;0;0;0;MF_HOSTILE_GREETING_01_NOMAD, E_LEAVE_A_PROPOSE_01, A_ASK_JOIN_A_SELECT_01, action.1.u2;FRLOC_le, FRLOC_la, FRLOC_l, FRLOC_le
+00_scripted_loc_fr.txt;45;GetLeLaLDirCap;0;0;37;0;0;0;0;relic_orb_active, relic_zro_crystal_knowledge, A_LEAVE_A_PROPOSE_01, fedel.10.intro;FRLOC_Le, FRLOC_La, FRLOC_L, FRLOC_Le
+00_scripted_loc_fr.txt;82;GetLeLaFDir;0;0;8;0;0;0;0;fedel.10.2, fedel.10.3, fedel.10.4, fedel.10.5;FRLOC_le_x, FRLOC_la_x, FRLOC_le_x
+00_scripted_loc_fr.txt;139;GetDuDelaDelDir;0;0;50;0;0;0;0;anomaly.3105.desc, fedev.9505.name, fedel.10.7, fedel.15.9;FRLOC_du, FRLOC_dela, FRLOC_del, FRLOC_du
+00_scripted_loc_fr.txt;210;GetDuDelaFDir;0;0;1;0;0;0;0;fedel.16.intro;FRLOC_du_x, FRLOC_dela_x, FRLOC_du_x
+00_scripted_loc_fr.txt;267;GetAuAlaAlDir;0;0;12;0;0;0;0;E_DOW_ACCEPT_04, emperor.52.desc, emperor.101.b, action.150.3.desc;FRLOC_au, FRLOC_ala, FRLOC_al, FRLOC_au
+00_scripted_loc_fr.txt;338;GetAuAlaFDir;0;0;4;0;0;0;0;emperor.70.desc, emperor.72.desc, EMPEROR_NEUTRAL_GREETING_01, EMPEROR_HOSTILE_GREETING_01;FRLOC_au_x, FRLOC_ala_x, FRLOC_au_x
+00_scripted_loc_fr.txt;365;GetAuAlaFDirCap;0;0;1;0;0;0;0;fedel.16.name;FRLOC_Au_x, FRLOC_Ala_x, FRLOC_Au_x
+00_scripted_loc_fr.txt;452;GetXEDir;0;0;45;0;0;0;0;fedel.10.intro, fedel.10.1, fedel.10.3, fedel.10.4;FRLOC_XX, FRLOC_e, FRLOC_XX
+00_scripted_loc_fr.txt;569;GetErEreDir;0;0;5;0;0;0;0;fedel.10.2, fedel.10.5, leviathans.319.desc, leviathans.315.desc;FRLOC_er, FRLOC_ere, FRLOC_er
+00_scripted_loc_fr.txt;803;GetIlElleDir;0;0;13;0;0;0;0;CRISIS_AUTHORITARIAN_GREETING_01, fedel.10.1, fedel.10.2, fedel.10.3;FRLOC_il, FRLOC_elle, FRLOC_il
+00_scripted_loc_fr.txt;830;GetIlElleDirCap;0;0;1;0;0;0;0;EMPEROR_NEUTRAL_GREETING_05;FRLOC_Il, FRLOC_Elle, FRLOC_Il
+00_scripted_loc_fr.txt;917;GetLuiElleDir;0;0;4;0;0;0;0;fedel.10.2, fedel.10.6, fedel.15.4, emperor.60.a;FRLOC_lui, FRLOC_elle, FRLOC_lui
+00_scripted_loc_fr.txt;974;GetQueluiQuelleDir;0;0;1;0;0;0;0;toxoids.7270.desc;FRLOC_quelui, FRLOC_quelle, FRLOC_quelui
+00_scripted_loc_fr.txt;1064;GetDiplomacyTraditionNameArticle;0;0;2;0;0;0;0;XENOIST_DIPLOMACY_TRADITION, XENOIST_DIPLOMACY_TRADITION_DESC;FRLOC_d, FRLOC_de
+00_scripted_loc_fr.txt;1101;GetLeLaLCommGalEmpGal;0;0;18;0;0;0;0;federations.10000.desc, resolution_commerce_repeal_1_desc, resolution_mutualdefense_castigation_proclamation_tooltip, resolution_sanctions_tech_desc;FRLOC_la, FRLOC_l
+00_scripted_loc_fr.txt;1113;GetLeLaLCommGalEmpGalCap;0;0;27;0;0;0;0;federations.10020.desc, federations.10020.desc_gestalt, resolution_industry_repeal_1_desc, resolution_industry_environmental_ordinance_waivers_desc;FRLOC_La, FRLOC_L
+00_scripted_loc_fr.txt;1127;GetDuDelaDelCommGalEmpGal;0;0;40;0;0;0;0;resolution_custodian_expand_gdf_2_desc, resolution_custodian_gdf_drills_desc, resolution_custodian_council_desc, ambition.200.desc;FRLOC_dela, FRLOC_del
+00_scripted_loc_fr.txt;1153;GetAuAlaAlCommGalEmpGal;0;0;3;0;0;0;0;resolution_mutualdefense_renegade_containment_desc, galcom.62.desc, tr_politics_gravitas_desc;FRLOC_ala, FRLOC_al
+00_scripted_loc_fr.txt;1179;GetXECommGalEmpGal;0;0;1;0;0;0;0;federations.10000.desc;FRLOC_e, FRLOC_XX
+00_scripted_loc_fr.txt;1196;GetAuteur;0;0;1;0;0;0;0;federations2.1.desc;FRLOC_Moliere, FRLOC_XXZY
+00_scripted_loc_fr.txt;1215;GetPiece;0;0;1;0;0;0;0;federations2.1.name;FRLOC_Piece_Moliere, FRLOC_Piece_XXZY
+00_scripted_loc_fr.txt;1243;GetWorker_lower;0;0;2;0;0;0;0;mod_planet_jobs_robot_worker_produces_mult, job_overlord_offspring_drone_feeder_effect_desc;pop_cat_worker_lower, pop_cat_simple_drone_lower, pop_cat_worker_lower
+00_scripted_loc_fr.txt;1263;GetWorkerPlural_lower;0;0;1;0;0;0;0;transcendent_trait_common_tt;pop_cat_worker_plural_lower, pop_cat_simple_drone_plural_lower, pop_cat_worker_plural_lower
+00_scripted_loc_fr.txt;1303;GetSpecialistPlural_lower;0;0;2;0;0;0;0;transcendent_trait_common_tt, mod_psionic_specialist_pop_bonus_workforce_mult;pop_cat_specialist_plural_lower, pop_cat_complex_drone_plural_lower, pop_cat_specialist_plural_lower
+00_scripted_loc_fr.txt;1343;GetTechnicianPlural_lower;0;0;4;0;0;0;0;gravity_storm_consumer_goods_upkeep_tt, gravity_storm_energy_upkeep_tt, output_from_storm_protection_buildings, START_SCREEN_PART_TWO_SCIENCE_NOMAD;
+00_scripted_loc_fr.txt;1411;GetMinerPlural_lower;0;0;3;0;0;0;0;gravity_storm_consumer_goods_upkeep_tt, gravity_storm_energy_upkeep_tt, output_from_storm_protection_buildings;
+00_scripted_loc_fr.txt;1489;GetFarmerPlural_lower;0;0;4;0;0;0;0;gravity_storm_consumer_goods_upkeep_tt, gravity_storm_energy_upkeep_tt, output_from_storm_protection_buildings, farmer_is_titan_hunter_tt;job_farmer_plural_lower, job_agri_drone_plural_lower, job_farmer_plural_lower
+00_scripted_loc_fr.txt;1894;GetResearcherPlural_lower;0;0;1;0;0;0;0;mod_job_researcher_naval_cap_add;
+00_scripted_loc_fr.txt;2061;GetPriest_lower;0;0;1;0;0;0;0;mod_planet_priests_produces_mult;job_priest_lower, job_death_priest_lower, job_priest_lower
+00_scripted_loc_fr.txt;2087;GetPriestPlural_lower;0;0;2;0;0;0;0;job_priest_name_plural_with_icon, job_priest_and_manager_plural_with_icon;job_priest_plural_lower, job_death_priest_plural_lower, job_priest_plural_lower
+00_scripted_loc_fr.txt;2853;GetSubMantleLower_FR_ms;0;0;3;0;0;0;0;colony.64.desc, colony.73.desc, colony.74.desc;submantle_sub_FR_ms, submantle_mantle_FR_ms
+00_scripted_loc_fr.txt;2868;GetSubMantleLower_FR_fs;0;0;5;0;0;0;0;colony.54.name, colony.65.name, subterraneans_pleased, subterraneans_displeased;submantle_sub, submantle_mantle
+00_scripted_loc_fr.txt;2883;GetSubMantleLower_FR_mp;0;0;10;0;0;0;0;colony.52.desc, colony.53.name, colony.57.desc, colony.61.desc;submantle_sub_FR_mp, submantle_mantle_FR_mp
+00_scripted_loc_fr.txt;2975;GetCrimeDeviancy_lower;0;0;1;0;0;0;0;planet_automation_crime_desc;PLANET_CRIME_TITLE_lower, PLANET_CRIME_NO_HAPPINESS_TITLE_lower, PLANET_CRIME_TITLE_lower
+00_scripted_loc_fr.txt;3273;GetScientist_FR_XE;0;0;1;0;0;0;0;frloc.11.desc;FRLOC_e, FRLOC_XX, FRLOC_XX
+00_scripted_loc_fr.txt;3316;GetScientist_FR_IlElle;0;0;2;0;0;0;0;frloc.11.desc, frloc.11.desc;FRLOC_Elle, FRLOC_Il, FRLOC_Il
+00_scripted_loc_fr.txt;3358;GetScientist_FR_IlsElles;0;0;2;0;0;0;0;frloc.11.desc, frloc.11.desc;FRLOC_Elles, FRLOC_Ils, FRLOC_Ils
+00_scripted_loc_fr.txt;3440;GetStartingDriveSingular_DuDel_FR;0;0;15;0;0;0;0;START_SCREEN_OCEAN_PARADISE_ROBOT, START_SCREEN_EVOLUTIONARY_PREDATORS_REGULAR, START_SCREEN_EVOLUTIONARY_PREDATORS_HIVE, START_SCREEN_EVOLUTIONARY_PREDATORS_DEVOURING_SWARM;hyper_drive_singular_DuDel_FR, subspace_drive_singular_DuDel_FR
+00_scripted_loc_fr.txt;3457;GetCatalyticMineralsOrFood_LeLaLes_FR;0;0;6;0;0;0;0;job_chemist_drone_effect_desc, job_translucer_drone_effect_desc, job_gas_refiner_drone_effect_desc, job_chemist_effect_desc;r_food_FR_lela, r_minerals_FR_lela, r_minerals_FR_lela
+00_scripted_loc_fr.txt;3476;GetScriptedLeaderRecruitedGreeting_FR;0;0;1;0;0;0;0;LEADER_RECRUITMENT_SCRIPTED_GREETING;authoritarian_commander, egalitarian_commander, militarist_commander, pacifist_commander, spiritualist_commander, materialist_commander, xenophile_commander, xenophobe_commander
+01_scripted_loc.txt;3727;GetEnmityEclipse;1;1;1;1;1;1;1;wg_humiliation_accept;
+03_scripted_loc_ancrel.txt;3;GetArchaeologist;0;0;0;0;1;0;0;rinfix_GetScientist_ending;
+03_scripted_loc_ancrel.txt;35;GetArchaeologistPlural;33;33;32;33;33;33;33;ancrel.8000.critical, ancrel.8000.failure, ancrel.8010.intro, ancrel.8010.critical;
+03_scripted_loc_ancrel.txt;67;GetZroniStormCasterEffect;1;1;1;1;1;1;1;sm_zroni_storm_caster_desc_modifier;
+03_scripted_loc_ancrel.txt;84;GetIrassianNavalYardsEffect;1;1;1;1;1;1;1;sm_irassian_naval_yards_desc_modifier;
+03_scripted_loc_ancrel.txt;101;GetCybrexMiningHubEffect;1;1;1;1;1;1;1;sm_cybrex_mining_hub_desc_modifier;
+03_scripted_loc_ancrel.txt;118;GetYuhtDetectionArrayEffect;1;1;1;1;1;1;1;sm_yuht_detection_array_desc_modifier;
+03_scripted_loc_ancrel.txt;135;GetArchaeoRampartEffect;1;1;1;1;1;1;1;sm_archaeo_rampart_desc_modifier;
+03_scripted_loc_ancrel.txt;152;GetArchaeoOverchargerEffect;1;1;1;1;1;1;1;sm_archaeo_overcharger_desc_modifier;
+03_scripted_loc_ancrel.txt;215;GetArchaeoengineersEffectSmallShield;1;1;1;1;1;1;1;tt_SMALL_ARCHAEO_SHIELD_AP;
+03_scripted_loc_ancrel.txt;230;GetArchaeoengineersEffectMediumShield;1;1;1;1;1;1;1;tt_MEDIUM_ARCHAEO_SHIELD_AP;
+03_scripted_loc_ancrel.txt;245;GetArchaeoengineersEffectLargeShield;1;1;1;1;1;1;1;tt_LARGE_ARCHAEO_SHIELD_AP;
+03_scripted_loc_ancrel.txt;261;GetArchaeoengineersEffectSmallArmor;1;1;1;1;1;1;1;tt_SMALL_ARCHAEO_ARMOR_AP;
+03_scripted_loc_ancrel.txt;276;GetArchaeoengineersEffectMediumArmor;1;1;1;1;1;1;1;tt_MEDIUM_ARCHAEO_ARMOR_AP;
+03_scripted_loc_ancrel.txt;291;GetArchaeoengineersEffectLargeArmor;1;1;1;1;1;1;1;tt_LARGE_ARCHAEO_ARMOR_AP;
+03_scripted_loc_ancrel.txt;353;GetRemnantAncientRelicEffect;1;1;1;1;1;1;1;origin_tooltip_remnants_effects;
+03_scripted_loc_ancrel.txt;370;GetContingencyCoreEffect;2;2;2;2;2;2;2;crisis.2480.desc, crisis.2481.desc;
+07_scripted_loc_first_contact_dlc.txt;753;GetStartingDrive;19;17;0;15;14;19;18;START_SCREEN_OCEAN_PARADISE_ROBOT, START_SCREEN_EVOLUTIONARY_PREDATORS_REGULAR, START_SCREEN_EVOLUTIONARY_PREDATORS_HIVE, START_SCREEN_EVOLUTIONARY_PREDATORS_DEVOURING_SWARM;hyper_drive, subspace_drive
+07_scripted_loc_first_contact_dlc.txt;804;GetStartingDrivePluralCap;1;1;1;1;1;1;1;nomads.50.name;hyper_drive_plural_cap, subspace_drive_plural_cap
+10_scripted_loc_machine_age.txt;89;GetAugmentationOverloadUnpluggedTT;2;2;2;2;2;2;2;tr_cybernetics_augmentation_overload_tt, tr_cybernetics_augmentation_centers_tt;
+10_scripted_loc_machine_age.txt;465;GetClerkOrLogisticDrone;1;1;1;1;1;1;1;tr_virtuality_4_modifier_desc;
+10_scripted_loc_machine_age.txt;498;GetArcFurnacePlanets;1;1;1;1;1;1;1;arc_furnace_system_tt;
+10_scripted_loc_machine_age.txt;503;GetArcFurnaceColor;1;1;1;1;1;1;1;arc_furnace_system_tt;
+10_scripted_loc_machine_age.txt;558;Get_menp_cosmo_ship_2;1;1;1;1;1;1;1;menp_cosmo_ship_2_desc;
+10_scripted_loc_machine_age.txt;569;Get_menp_cosmo_ship_3;1;1;1;1;1;1;1;menp_cosmo_ship_3_desc;
+10_scripted_loc_machine_age.txt;580;Get_menp_cosmo_ship_4;1;1;1;1;1;1;1;menp_cosmo_ship_4_desc;
+12_scripted_loc_biogenesis.txt;226;GetInfernalGenes;1;1;1;1;1;1;1;evopred_outcome_list;
+12_scripted_loc_biogenesis.txt;633;GetLeaderShipSurvivedReason;1;1;1;1;1;1;1;LEADER_SURVIVED_SHIP_REASON;
+12_scripted_loc_biogenesis.txt;655;GetEmpoweredEnvironmentalIntegrationEffects;1;1;1;1;1;1;1;tr_mutation_empowered_environmental_integration_tt;
+12_scripted_loc_biogenesis.txt;666;GetEnvironmentalIntegrationSwapTT;1;1;1;1;1;1;1;tr_mutation_environmental_integration_delayed;
+12_scripted_loc_biogenesis.txt;1671;GetTransferenceVolunteerDrone;2;1;0;2;2;2;2;job_transference_volunteer_effect_desc, mod_job_transference_drone_add;job_neurosymbiont_plural
+13_scripted_loc_shroud.txt;3;GetCycleOfFortuneConceptEffects;1;1;2;1;1;1;1;cycle_of_fortune_concept_effects;
+13_scripted_loc_shroud.txt;15;GetCycleOfFortuneDesc;1;1;1;1;1;1;1;cycle_of_fortune_effects;
+13_scripted_loc_shroud.txt;27;GetCycleOfOmensConceptEffects;1;1;0;1;1;1;1;cycle_of_omens_concept_effects;
+13_scripted_loc_shroud.txt;39;GetCycleOfOmensDesc;1;1;1;1;1;1;1;cycle_of_omens_effects;
+13_scripted_loc_shroud.txt;51;GetCycleOfGrowthConceptEffects;1;1;1;1;1;1;1;cycle_of_growth_concept_effects;
+13_scripted_loc_shroud.txt;63;GetCycleOfGrowthDesc;1;1;1;1;1;1;1;cycle_of_growth_effects;
+13_scripted_loc_shroud.txt;75;GetCycleOfKnowledgeConceptEffects;1;1;1;1;1;1;1;cycle_of_knowledge_concept_effects;
+13_scripted_loc_shroud.txt;87;GetCycleOfKnowledgeDesc;1;1;1;1;1;1;1;cycle_of_knowledge_effects;
+13_scripted_loc_shroud.txt;100;GetCyclePositiveBonusEffectsValue;9;9;9;9;9;9;9;cycle_of_fortune_effects_base, cycle_of_fortune_effects_individual, cycle_of_growth_effects_positive, cycle_of_growth_effects_food;
+13_scripted_loc_shroud.txt;105;GetCycleMidPositiveBonusEffectsValue;1;1;1;1;1;1;1;cycle_of_harmony_effects;
+13_scripted_loc_shroud.txt;110;GetCycleNegativeBonusEffectsValue;7;7;7;7;7;7;7;cycle_of_omens_effects_base, cycle_of_omens_effects_individual, cycle_of_growth_effects_negative, cycle_of_prosperity_effects;
+13_scripted_loc_shroud.txt;115;GetCycleMidNegativeBonusEffectsValue;3;3;3;3;3;3;3;cycle_of_conflict_effects, cycle_of_knowledge_effects_gestalt, cycle_of_knowledge_effects_individual;
+13_scripted_loc_shroud.txt;121;GetExperimentalTestingCategory;1;1;1;1;1;1;1;situation_experimental_testing_real_outcome;
+13_scripted_loc_shroud.txt;145;GetExperimentalTestingOutcome;1;1;1;1;1;1;1;situation_experimental_testing_outcome;
+13_scripted_loc_shroud.txt;161;GetNbTestSubjects;1;1;1;1;1;1;1;situation_experimental_testing_desc;
+13_scripted_loc_shroud.txt;166;GetExperimentalTestingInsight;1;1;1;1;1;1;1;situation_experimental_testing_real_outcome;
+13_scripted_loc_shroud.txt;172;GetCitizenPlural;4;4;1;4;0;4;4;shroud.2305.desc, shroud.3010.desc, tr_psionics_psi_corps_delayed_organic, tr_psionics_psi_corps_delayed_machine;units_key, drones_key
+13_scripted_loc_shroud.txt;189;GetDissent;1;1;1;1;0;1;1;shroud.745.desc;
+13_scripted_loc_shroud.txt;200;GetDeathName;3;0;2;1;0;3;3;forceofwill.5436.desc, forceofwill.5441.desc, shroud.2405.desc;
+13_scripted_loc_shroud.txt;220;GetDeceasedAdj;1;2;1;1;0;1;1;shroud.2405.desc;
+13_scripted_loc_shroud.txt;231;GetGeneticMutationName;1;1;0;1;0;1;1;shroud.2410.desc;
+13_scripted_loc_shroud.txt;242;GetDistressName;1;0;1;1;0;1;1;shroud.2410.desc;
+13_scripted_loc_shroud.txt;253;GetPsychicAdj;1;1;1;1;0;1;1;shroud.2510.desc;
+13_scripted_loc_shroud.txt;264;GetMedicalAdj;1;1;1;1;0;1;1;shroud.2510.desc;
+13_scripted_loc_shroud.txt;275;GetMedicalImplantName;1;1;0;1;0;1;1;shroud.2510.desc;
+13_scripted_loc_shroud.txt;286;GetImplantName;1;1;0;1;0;1;1;shroud.2510.b;
+13_scripted_loc_shroud.txt;297;GetHorrifyingNightmarePlural;1;1;1;1;0;1;1;shroud.2515.desc;
+13_scripted_loc_shroud.txt;311;GetSpeciesWord;1;1;0;0;0;1;1;shroud.2750.desc_p2;
+13_scripted_loc_shroud.txt;322;GetTelepathic;1;1;1;0;0;1;1;shroud.2760.desc_p2_end;
+13_scripted_loc_shroud.txt;333;GetHypnotic;1;1;1;0;0;1;1;shroud.2800.intro;
+13_scripted_loc_shroud.txt;344;GetSeeVerb;1;1;1;0;1;1;1;shroud.2800.intro;
+13_scripted_loc_shroud.txt;355;GetSensation;1;1;1;1;0;1;1;shroud.5105.desc;
+13_scripted_loc_shroud.txt;366;GetEthicsPluralCap;1;1;1;1;1;1;1;shroud.2415.name;
+13_scripted_loc_shroud.txt;393;GetTestSubjectPlural;7;7;7;7;7;7;7;mod_experimental_testing_test_subjects_death, situation_experimental_testing_desc, situation_experimental_testing_monthly_change_tooltip, situation_experimental_testing_physics_outcome_tt;
+13_scripted_loc_shroud.txt;409;GetTestSubjectsPredictedLoss;1;1;1;1;1;1;1;situation_experimental_testing_real_outcome;
+13_scripted_loc_shroud.txt;415;GetTestSubjectsPredictedLossSituationDetails;1;1;1;1;1;1;1;situation_experimental_testing_test_subjects_loss_for_situation;
+13_scripted_loc_shroud.txt;432;GetTestSubjectsPredictedLossSituation;1;1;2;1;1;1;1;situation_experimental_testing_test_subjects_loss_for_situation_details;
+13_scripted_loc_shroud.txt;438;GetTestSubjectsPredictedLossCouncilorsDetails;1;1;1;1;1;1;1;situation_experimental_testing_test_subjects_loss_for_councilors;
+13_scripted_loc_shroud.txt;462;GetTestSubjectsPredictedLossCouncilors;1;1;0;1;1;1;1;situation_experimental_testing_test_subjects_loss_for_councilors_details;
+13_scripted_loc_shroud.txt;468;GetNewfoundFertilityTitle;1;1;1;1;1;1;1;shroud.512.title;
+13_scripted_loc_shroud.txt;479;GetQuantumParticleStreamDiscoveredExtra;1;1;1;1;1;1;1;shroud.532.desc;
+13_scripted_loc_shroud.txt;490;GetSenseOfOptimismTitle;1;1;1;1;1;1;1;shroud.545.title;
+13_scripted_loc_shroud.txt;501;GetNavalCollisionLeader;1;1;1;1;1;1;1;shroud.707.desc;
+13_scripted_loc_shroud.txt;524;GetChosenCivicName;1;1;1;1;1;1;1;WILL_LOSE_CHOSEN_CIVIC;
+13_scripted_loc_shroud.txt;546;GetChosenPatron;5;0;5;5;5;5;5;shroud.5110.title, shroud.5110.desc_common, shroud.5115.title, shroud.5115.desc.intro;
+13_scripted_loc_shroud.txt;568;GetTheChosenP2;1;1;1;1;1;1;1;shroud.5105.desc;
+13_scripted_loc_shroud.txt;579;GetFeelLoc;3;2;2;1;3;2;3;shroud.5110.desc_common, PATRON_REVENGE_PROJECT_DESC, shroud.3120.desc;
+13_scripted_loc_shroud.txt;592;GetFeelSenseLoc;1;1;1;1;1;1;1;shroud.3125.desc;
+13_scripted_loc_shroud.txt;605;GetMindLoc;6;0;6;6;0;6;6;shroud.3020.a.reply, shroud.3020.c.reply, shroud.3025.desc, shroud.3040.desc;
+13_scripted_loc_shroud.txt;618;GetSpiritsLoc;1;1;1;1;0;1;1;shroud.3125.desc;
+13_scripted_loc_shroud.txt;631;GetMindEyeLoc;1;1;1;1;0;1;1;shroud.7100.desc.common;
+13_scripted_loc_shroud.txt;644;GetMindPhysicalLoc;5;0;5;5;0;4;5;crisis.24120.desc, shroud.5110.desc_common, shroud.3035.desc, shroud.3060.leader_return.desc;
+13_scripted_loc_shroud.txt;657;GetMindLogicLoc;2;0;2;2;0;2;2;crisis.24105.desc, shroud.5110.desc_common;
+13_scripted_loc_shroud.txt;670;GetMindPerceptionLoc;1;1;1;1;0;1;1;shroud.3060.leader_return.desc;
+13_scripted_loc_shroud.txt;683;GetPsycheLoc;2;0;2;2;0;2;2;shroud.3060.desc.intro, shroud.3065.a.reply.intro;
+13_scripted_loc_shroud.txt;696;GetDrinkLoc;1;1;0;1;1;1;0;shroud.3065.desc.intro;
+13_scripted_loc_shroud.txt;709;GetImbibeLoc;1;1;0;1;1;1;1;shroud.3065.desc.intro;
+13_scripted_loc_shroud.txt;722;GetBodiesLoc;1;1;1;1;0;1;1;shroud.3065.b.reply.intro;
+13_scripted_loc_shroud.txt;735;GetBredLoc;1;1;0;0;1;0;0;crisis.4120.psionics.desc.gestalt;
+13_scripted_loc_shroud.txt;761;GetLifeActivityLoc;1;0;1;1;0;1;1;crisis.24100.desc.outro;
+13_scripted_loc_shroud.txt;774;GetLifeExistenceLoc;1;1;1;1;0;1;1;crisis.23020.desc;
+13_scripted_loc_shroud.txt;787;GetLivingLoc;1;0;0;1;1;1;1;crisis.23020.desc;
+13_scripted_loc_shroud.txt;800;GetALongPeriodLoc;1;1;1;1;0;1;1;crisis.24100.desc.outro;
+13_scripted_loc_shroud.txt;813;GetTranceLoc;1;1;1;1;0;1;1;crisis.24105.desc;
+13_scripted_loc_shroud.txt;826;GetLifeDeathLoc;1;1;1;1;0;1;1;crisis.24120.desc;
+13_scripted_loc_shroud.txt;839;GetReshapingRitualLoc;1;1;1;1;1;1;1;THE_SYNTH_QUEENS_RESHAPING_RITUAL;
+13_scripted_loc_shroud.txt;852;GetRitualToolLoc;1;0;1;1;0;1;1;crisis.24250.desc;
+13_scripted_loc_shroud.txt;865;GetRitualGoalLoc;1;0;1;1;0;1;1;THE_SYNTH_QUEENS_RESHAPING_RITUAL_DESC;
+13_scripted_loc_shroud.txt;878;GetJoyLoc;1;0;1;1;0;1;1;crisis.23030.desc;
+13_scripted_loc_shroud.txt;891;GetNeuralSystemLoc;1;1;1;1;0;1;1;tradition_psionics_desc;
+13_scripted_loc_shroud.txt;904;GetAgingLoc;2;2;2;2;2;2;2;leader_trait_shroud_age_desc_default, leader_trait_shroud_age_desc_golden_generation;
+13_scripted_loc_shroud.txt;916;GetIngestedLoc;2;0;2;2;2;2;2;action.92.zro, sr_zro_desc;
+13_scripted_loc_shroud.txt;928;GetDrugLoc;1;0;1;1;0;1;1;sr_zro_desc;
+13_scripted_loc_shroud.txt;962;GetDrugLoc;14;14;14;14;0;14;14;fedel.501.1, fedel.501.3, fedel.501.b, fedel.501.c;
+13_scripted_loc_shroud.txt;984;GetGovBehaviourLoc;1;1;1;1;0;1;1;shroud.7121.desc;
+13_scripted_loc_shroud.txt;997;GetLeaderLoc;2;2;2;2;1;2;2;leader_trait_shroud_age_desc_default, leader_trait_shroud_age_desc_golden_generation;
+13_scripted_loc_shroud.txt;1010;GetFeltLoc;1;1;0;1;1;1;1;shroud.11120.desc;
+13_scripted_loc_shroud.txt;1023;GetTelepath;0;0;1;0;0;0;0;tutorial.2610.desc;
+13_scripted_loc_shroud.txt;1043;GetTelepathCap;1;0;0;1;0;1;1;tutorial.2610.desc;
+13_scripted_loc_shroud.txt;1063;GetTelepathPlural;60;62;62;60;1;60;61;distar.242.desc.psi_hive_robot, crisis.6010.a.desc.non_gestalt, shroud.7099.desc, shroud.2325.desc;
+13_scripted_loc_shroud.txt;1136;GetTranscendedAuthority;1;1;1;1;1;1;1;shroud.7120.a.tt;
+13_scripted_loc_shroud.txt;1191;GetCorporealAuthority;1;1;1;1;1;1;1;shroud.7121.a.tt;
+13_scripted_loc_shroud.txt;1247;GetShroudBestowment;1;1;1;1;1;1;1;shroud_bestowment_title;boon.bestowed, curse.bestowed
+13_scripted_loc_shroud.txt;1262;GetPatronInsert;9;9;9;9;9;9;9;shroud.first_contact.1.desc.default, shroud.first_contact.1.desc.hive, shroud.first_contact.1.desc.robot, shroud.first_contact.2.desc.default;
+13_scripted_loc_shroud.txt;1309;GetThoughtTransmissionIntro;1;1;1;1;1;1;1;shroud.2300.desc;
+13_scripted_loc_shroud.txt;1326;GetThoughtTransmissionOutro;1;1;1;1;1;1;1;shroud.2300.desc;
+13_scripted_loc_shroud.txt;1343;GetPhantomPresenceExtra;1;1;1;1;1;1;1;shroud.2305.desc;
+13_scripted_loc_shroud.txt;1360;GetShroudParasitesEnding;1;1;1;1;1;1;1;shroud.2310.desc;
+13_scripted_loc_shroud.txt;1383;GetPsionicDoublingExtra;1;1;1;1;1;1;1;shroud.2320.desc;
+13_scripted_loc_shroud.txt;1430;GetSpeciesBrainPlural;4;1;4;4;0;4;4;shroud.2405.desc, shroud.2405.c, necrocognition_research_desc, resurrectionism_desc;
+13_scripted_loc_shroud.txt;1452;GetTelekineticEthicsExtra;1;1;1;1;1;1;1;shroud.2415.desc;
+13_scripted_loc_shroud.txt;1469;GetAcuteMigrainePlural;1;1;1;1;0;1;1;shroud.2420.desc;
+13_scripted_loc_shroud.txt;1486;GetAGrowingPainExtra;1;1;1;1;1;1;1;shroud.2420.desc;
+13_scripted_loc_shroud.txt;1497;GetPsionicUndergroundIntro;1;1;1;1;1;1;1;shroud.2425.desc;
+13_scripted_loc_shroud.txt;1514;GetPsionicUndergroundExtra;1;1;1;1;1;1;1;shroud.2425.desc;
+13_scripted_loc_shroud.txt;1531;GetPsionicUndergroundEnd;1;1;1;1;1;1;1;shroud.2425.desc;
+13_scripted_loc_shroud.txt;1556;GetShroudfallExtra;1;1;1;1;1;1;1;shroud.2502.desc;
+13_scripted_loc_shroud.txt;1581;GetOutOfControlExtra;1;1;1;1;1;1;1;shroud.2505.desc;
+13_scripted_loc_shroud.txt;1598;GetOutOfControlPsyche;1;1;1;1;1;1;1;shroud.2505.desc;
+13_scripted_loc_shroud.txt;1615;GetNeuralOverloadExtra;1;1;1;1;1;1;1;shroud.2510.desc;
+13_scripted_loc_shroud.txt;1632;GetNeuralOverloadIntro;1;1;1;1;1;1;1;shroud.2510.desc;
+13_scripted_loc_shroud.txt;1649;GetNightmaresName;1;1;1;1;1;1;1;shroud.2515.name;
+13_scripted_loc_shroud.txt;1674;GetNightmaresExtra;1;1;1;1;1;1;1;shroud.2515.desc;
+13_scripted_loc_shroud.txt;1698;GetNightmaresEnding;1;1;1;1;1;1;1;shroud.2515.desc;
+13_scripted_loc_shroud.txt;1715;GetMindOverMatterEnding;1;1;1;1;1;1;1;shroud.2750.desc_p3;
+13_scripted_loc_shroud.txt;1739;GetShroudBreachedExtra;1;1;1;1;1;1;1;shroud.2800.desc;
+13_scripted_loc_shroud.txt;1756;GetMatterInFluxExtra;1;1;1;1;1;1;1;shroud.2400.desc;
+13_scripted_loc_shroud.txt;1767;GetEaterEmergesExtra;2;2;2;2;2;2;2;shroud.4005.desc.default, shroud.4005.desc.gestalt_machine;
+13_scripted_loc_shroud.txt;1785;GetEaterEmergesEnding;2;0;2;2;2;2;2;shroud.4005.desc.default, shroud.4005.desc.gestalt_machine;
+13_scripted_loc_shroud.txt;1803;GetEaterEmergesOptionA;2;2;2;2;2;2;2;shroud.4005.a.default, shroud.4005.a.robot;
+13_scripted_loc_shroud.txt;1814;GetCradleEmergesEnding;2;1;2;2;2;2;2;shroud.4015.desc.default.end, shroud.4015.desc.gestalt_machine;
+13_scripted_loc_shroud.txt;1832;GetEaterCovenantProposedEvent;1;1;1;1;1;1;1;shroud.4500.desc.default;
+13_scripted_loc_shroud.txt;1843;GetEaterCovenantFormedDesc;2;2;2;2;2;2;2;shroud.4505.desc.default, shroud.4505.desc.hive;
+13_scripted_loc_shroud.txt;1868;GetCradleCovenantProposedDesc;1;1;1;1;1;1;1;shroud.4600.desc.default;
+13_scripted_loc_shroud.txt;1879;GetCradleCovenantFormedDesc;2;2;2;2;2;2;2;shroud.4605.desc.gestalt, shroud.4605.desc.non_gestalt;
+13_scripted_loc_shroud.txt;1897;GetCradleCovenantFormedOption;2;2;2;2;2;2;2;shroud.4605.a.default, shroud.4605.a.gestalt;
+13_scripted_loc_shroud.txt;1916;GetCovenantPatronColor;3;0;3;3;2;3;3;shroud.4045.desc.covenant, shroud.4045.a.covenant.tt, shroud.4046.desc.2;
+13_scripted_loc_shroud.txt;1947;GetBetrayedPatronColour;3;0;3;3;1;3;3;shroud.11120.title, shroud.11120.desc, shroud.11130.desc_common;
+13_scripted_loc_shroud.txt;1977;GetChosenName;1;1;1;1;1;1;1;leader_trait_chosen;
+13_scripted_loc_shroud.txt;1989;GetChosenDesc;1;1;1;1;1;1;1;leader_trait_chosen_desc;
+13_scripted_loc_shroud.txt;2001;GetPositiveRivalAdj;1;1;0;1;0;1;1;shroud.4191.desc_3.common;
+13_scripted_loc_shroud.txt;2014;GetBenevolentRivalAdj;1;1;0;1;0;1;1;shroud.4191.desc_3.default;
+13_scripted_loc_shroud.txt;2027;GetLessThanRivalAdj;1;1;0;1;1;1;1;shroud.4191.desc_3.contact;
+13_scripted_loc_shroud.txt;2073;GetMentalUpgrade;1;1;1;1;0;1;1;shroud.2615.desc;
+13_scripted_loc_shroud.txt;2084;GetMedicalFacility;1;1;0;1;0;1;1;shroud.2615.desc;
+13_scripted_loc_shroud.txt;2095;GetMedicalFacilityShortPlural;1;1;1;1;0;1;1;shroud.2615.b;
+13_scripted_loc_shroud.txt;2106;GetHiveEntity;5;1;1;5;3;5;5;forceofwill.7100.desc.gestalt, forceofwill.7105.desc.intro.gestalt, forceofwill.7120.desc.gestalt, ADOPT_IDEOLOGY_SPECIAL_PROJECT_DESC_GESTALT;
+13_scripted_loc_shroud.txt;2115;GetMentalAdj;1;1;1;0;1;1;1;shroud.2620.desc;
+13_scripted_loc_shroud.txt;2124;GetSpeciesBodyPlural;1;1;1;1;0;1;1;shroud.4055.desc;
+13_scripted_loc_shroud.txt;2143;GetExperimentalEngineerPlural;23;22;23;23;23;23;23;crime.1.b.desc.experimenters, crime.4.desc.experimenters, crime.5.desc.experimenters, crime.6.desc.experimenters;
+13_scripted_loc_shroud.txt;2152;GetExperimentersWeWillLearn;4;4;4;4;4;4;4;crime.7.a.experimenters, crime.104.a.experimenters, crime.201.a.experimenters, crime.501.a.experimenters;
+13_scripted_loc_shroud.txt;2169;GetExperimentersTragicLesson;5;5;5;5;5;5;5;crime.5.a.experimenters, crime.101.a.experimenters, crime.103.a.experimenters, crime.203.a.experimenters;
+13_scripted_loc_shroud.txt;2186;GetExperimentersEmergingCrime;3;3;3;3;3;3;3;crime.1.desc.experimenters, crime.202.desc.experimenters, crime.302.desc.experimenters;
+13_scripted_loc_shroud.txt;2207;GetPsionicTraitDesc;1;1;1;1;1;1;1;trait_psionic_desc;
+13_scripted_loc_shroud.txt;2258;GetKronenFlesh;1;0;1;1;1;1;1;shroud.12040.desc;
+13_scripted_loc_shroud.txt;2267;GetKronenSkin;1;1;1;1;1;1;1;shroud.12040.desc;SKIN_ABSTRACT, SKIN_DEF
+13_scripted_loc_shroud.txt;2281;GetEndbringersDelveCount;1;1;1;1;1;1;1;ENDBRINGERS_COMMUNE_WITH_THE_VOICE_PROJECT_TOOLTIP;
+13_scripted_loc_shroud.txt;2286;GetCradleCovenantUpkeepMult;1;1;1;1;1;1;1;covenant_cradle_no_bonus_tt;
+13_scripted_loc_shroud.txt;2291;GetDimensionalCollapseEdictGain;1;1;1;1;1;1;1;shroud.4145.a.tooltip;
+13_scripted_loc_shroud.txt;2303;GetAuraHyperlaneRange;2;2;2;2;2;2;2;feature_allow_psionic_aura_intensity_spread_desc, PSIONIC_AURA_SPREAD_LIMIT_TT;
+13_scripted_loc_shroud.txt;2308;GetEaterColor;3;3;3;3;3;3;3;mod_add_attunement_the_eater_of_worlds, mod_the_eater_of_worlds_attunement_mult, mod_eater_of_worlds_monthly_attunement_add;
+13_scripted_loc_shroud.txt;2331;GetCradleColor;3;3;3;3;3;3;3;mod_add_attunement_the_cradle_of_souls, mod_the_cradle_of_souls_attunement_mult, mod_cradle_of_souls_monthly_attunement_add;
+13_scripted_loc_shroud.txt;2354;GetComposerColor;3;3;3;3;3;3;3;mod_add_attunement_the_composer_of_strands, mod_the_composer_of_strands_attunement_mult, mod_composer_of_strands_monthly_attunement_add;
+13_scripted_loc_shroud.txt;2400;GetInstrumentColor;3;3;3;3;3;3;3;mod_add_attunement_the_instrument_of_desire, mod_the_instrument_of_desire_attunement_mult, mod_instrument_of_desire_monthly_attunement_add;
+13_scripted_loc_shroud.txt;2423;GetWhisperersColor;3;3;3;3;3;3;3;mod_add_attunement_whisperers_in_the_void, mod_whisperers_in_the_void_attunement_mult, mod_whisperers_in_the_void_monthly_attunement_add;
+13_scripted_loc_shroud.txt;2446;GetEndCycleGalaxySystemsLeft;2;2;2;2;2;2;2;situation_end_of_the_cycle_desc, situation_end_of_the_cycle_endbringers_desc;
+13_scripted_loc_shroud.txt;2451;GetCradleCovenantTelepathEffect;1;1;1;1;1;1;1;covenant_cradle_telepath_tt;
+13_scripted_loc_shroud.txt;2462;GetComposerCovenantTelepathEffect;1;1;1;1;1;1;1;covenant_composer_telepath_tt;
+13_scripted_loc_shroud.txt;2473;GetMercenaryLoc;1;1;1;1;0;1;1;ENCLAVE_OFFER_HIRE_FLEET;
+13_scripted_loc_shroud.txt;2485;GetCycleName;1;1;1;1;1;1;1;country.999.desc.belief;
+13_scripted_loc_shroud.txt;2532;GetCycleAttitude;1;0;1;1;0;1;1;country.999.desc.belief;
+13_scripted_loc_shroud.txt;2549;GetCradleCovenantTooltip;1;1;1;1;1;1;1;covenant_cradle_tt;
+13_scripted_loc_shroud.txt;2560;GetMinorPatronInstrumentCradleIntro;2;2;2;2;2;2;2;shroud.4090.desc, shroud.4100.desc;
+13_scripted_loc_shroud.txt;2578;GetMinorPatronCradleComposerIntro;2;2;2;2;2;2;2;shroud.4050.desc, shroud.4060.desc;
+13_scripted_loc_shroud.txt;2596;GetMinorPatronComposerEaterIntro;2;2;2;2;2;2;2;shroud.4070.desc, shroud.4080.desc;
+13_scripted_loc_shroud.txt;2614;GetMinorPatronEaterInstrumentIntro;2;2;2;2;2;2;2;shroud.4110.desc, shroud.4120.desc;
+13_scripted_loc_shroud.txt;2632;GetEaterOfWorldsDoomIntensity;2;2;2;2;2;2;2;MESSAGE_PSIONIC_AURA_MAX_INTENSITY_the_eater_of_worlds_DESC, ACCORD_DOOM_TT;
+13_scripted_loc_shroud.txt;2637;GetEaterOfWorldsShipClasses;1;1;1;1;1;1;1;ACCORD_DOOM_TT;
+13_scripted_loc_shroud.txt;2678;GetPsionicAssimilationEffectShroud;1;1;1;1;1;1;1;tr_psionics_psionic_assimilation_desc;
+13_scripted_loc_shroud.txt;2722;GetFractalizationValue;1;1;1;1;1;1;1;fractalization_effect_tt;
+13_scripted_loc_shroud.txt;2727;GetZroDeficitShroudEffect;1;1;1;1;1;1;1;sr_zro_deficit_tooltip;
+13_scripted_loc_shroud.txt;2739;GetCradleSurgeTrustLine;1;1;1;1;1;1;1;MESSAGE_PSIONIC_AURA_MAX_INTENSITY_the_cradle_of_souls_DESC;
+13_scripted_loc_shroud.txt;2747;GetCradleSurgeFavorLine;1;1;1;1;1;1;1;MESSAGE_PSIONIC_AURA_MAX_INTENSITY_the_cradle_of_souls_DESC;
+13_scripted_loc_shroud.txt;2755;GetCradleSurgeSubjectLine;1;1;1;1;1;1;1;MESSAGE_PSIONIC_AURA_MAX_INTENSITY_the_cradle_of_souls_DESC;
+13_scripted_loc_shroud.txt;2763;GetCradleSurgeCohesionLine;1;1;1;1;1;1;1;MESSAGE_PSIONIC_AURA_MAX_INTENSITY_the_cradle_of_souls_DESC;
+13_scripted_loc_shroud.txt;2771;GetCradleSurgeColonyLine;1;1;1;1;1;1;1;MESSAGE_PSIONIC_AURA_MAX_INTENSITY_the_cradle_of_souls_DESC;
+13_scripted_loc_shroud.txt;2780;GetCradleSurgeEmpiresValue;1;1;1;1;1;1;1;cradle_surge_trust_line;
+13_scripted_loc_shroud.txt;2784;GetCradleSurgeFavorsValue;1;1;1;1;1;1;1;cradle_surge_favor_line;
+13_scripted_loc_shroud.txt;2788;GetCradleSurgeSubjectsValue;1;1;1;1;1;1;1;cradle_surge_subject_line;
+13_scripted_loc_shroud.txt;2792;GetCradleSurgeColoniesValue;1;1;1;1;1;1;1;cradle_surge_colony_line;
+13_scripted_loc_utopia.txt;229;GetConsecrateNaniteWorld;1;1;1;1;1;1;1;consecrate_targets_list;can_consecrate_nanite_world
+scripted_loc_frloc.txt;11;GetLeLaLead;0;0;63;0;0;0;0;ambition.216.desc, ancrel.13030.desc, cstorms.1555.b, cstorms.1555.c;loc_leader_masc, loc_leader_fem, FRLOC_le_x, FRLOC_la_x
+scripted_loc_frloc.txt;24;GetLeLaLeadCap;0;0;15;0;0;0;0;leader.1.desc, diplomatic.1000.desc, exercise_officer_tooltip, diplomatic.1025.desc;loc_leader_masc, loc_leader_fem, FRLOC_Le_x, FRLOC_La_x
+scripted_loc_frloc.txt;38;GetDuDelaLead;0;0;9;0;0;0;0;diplomatic.6.desc, country.1020.desc, frloc.20.desc, grand_archive.9010.desc;loc_leader_masc, loc_leader_fem, FRLOC_du_x, FRLOC_dela_x
+scripted_loc_frloc.txt;67;GetAuAlaLead;0;0;2;0;0;0;0;leader.16.desc, frloc.20.desc;loc_leader_masc, loc_leader_fem, FRLOC_au_x, FRLOC_ala_x
+scripted_loc_frloc.txt;93;GetLuiElleLead;0;0;27;0;0;0;0;ancrel.13030.desc, bio.85.desc, cstorms.2170.desc.def, distar.1073.desc;loc_leader_masc, loc_leader_fem, FRLOC_lui, FRLOC_elle
+scripted_loc_frloc.txt;105;GetLuiElleLeadCap;0;0;1;0;0;0;0;frloc.20.desc;loc_leader_masc, loc_leader_fem, FRLOC_Lui, FRLOC_Elle
+scripted_loc_frloc.txt;145;GetXELead;0;0;299;0;0;0;0;ambition.216.b, ambition.216.c, ambition.216.e, ancrel.8000.failure;loc_leader_masc, loc_leader_fem, FRLOC_XX, FRLOC_e
+scripted_loc_frloc.txt;160;GetElElleLead;0;0;4;0;0;0;0;frloc.20.desc, envoy_events.215.desc, death_reason_civic_efficient_bureaucracy_2, death_reason_civic_imperial_cult_1;loc_leader_masc, loc_leader_fem, FRLOC_el, FRLOC_elle
+scripted_loc_frloc.txt;190;GetErEreLead;0;0;12;0;0;0;0;frloc.20.desc, toxoids.7007.desc, toxoids.7009.desc, toxoids.7010.desc;loc_leader_masc, loc_leader_fem, FRLOC_er, FRLOC_ere
+scripted_loc_frloc.txt;205;GetXSseLead;0;0;2;0;0;0;0;frloc.20.desc, toxoids.7120.desc;loc_leader_masc, loc_leader_fem, FRLOC_XX, FRLOC_sse
+scripted_loc_frloc.txt;219;GetEurRiceLead;0;0;12;0;0;0;0;distar.171.desc, observation.3104.b.response, diplomatic.6.desc, forceofwill.7035.desc;loc_leader_masc, loc_leader_fem, FRLOC_eur, FRLOC_rice
+scripted_loc_frloc.txt;233;GetEurEresseLead;0;0;3;0;0;0;0;frloc.20.desc, toxoids.7080.desc, toxoids.7085.desc;loc_leader_masc, loc_leader_fem, FRLOC_eur, FRLOC_eresse
+scripted_loc_frloc.txt;247;GetEurEuseLead;0;0;7;0;0;0;0;leader.1.desc, frloc.20.desc, death_reason_civic_efficient_bureaucracy_2, death_reason_civic_citizen_service_1;loc_leader_masc, loc_leader_fem, FRLOC_eur, FRLOC_euse
+scripted_loc_frloc.txt;261;GetFVeLead;0;0;1;0;0;0;0;leader.6.desc;loc_leader_masc, loc_leader_fem, FRLOC_f, FRLOC_ve
+scripted_loc_frloc.txt;275;GetOnELead;0;0;3;0;0;0;0;frloc.20.desc, toxoids.7025.desc, toxoids.7090.desc;loc_leader_masc, loc_leader_fem, FRLOC_on, FRLOC_e
+scripted_loc_frloc.txt;289;GetHeroHeroineLead;0;0;3;0;0;0;0;frloc.20.desc, death_reason_civic_heroic_tales_2, death_reason_civic_heroic_tales_3;loc_leader_masc, loc_leader_fem, FRLOC_heros, FRLOC_heroine
+scripted_loc_frloc.txt;329;GetDeluiDelleLead;0;0;2;0;0;0;0;frloc.20.desc, toxoids.7008.desc;loc_leader_masc, loc_leader_fem, FRLOC_delui, FRLOC_delle
+scripted_loc_frloc.txt;343;GetOnALead;0;0;8;0;0;0;0;diplomatic.5.name, diplomatic.6.name, diplomatic.7.name, frloc.20.desc;loc_leader_masc, loc_leader_fem, FRLOC_on, FRLOC_a
+scripted_loc_frloc.txt;357;GetEuxEuseLead;0;0;6;0;0;0;0;leader.10.desc, leader.11.desc, frloc.20.desc, toxoids.7080.desc;loc_leader_masc, loc_leader_fem, FRLOC_eux, FRLOC_euse
+scripted_loc_frloc.txt;383;GetXTeLead;0;0;4;0;0;0;0;observation.3101.desc, anomaly.175.desc, frloc.20.desc, toxoids.7164.desc;loc_leader_masc, loc_leader_fem, FRLOC_XX, FRLOC_te
+scripted_loc_frloc.txt;396;GetXTteLead;0;0;2;0;0;0;0;diplomatic.2.desc, frloc.20.desc;loc_leader_masc, loc_leader_fem, FRLOC_XX, FRLOC_tte
+scripted_loc_frloc.txt;409;GetXNeLead;0;0;9;0;0;0;0;bio.220.desc, observation.3103.desc, country.1001.desc, frloc.20.desc;loc_leader_masc, loc_leader_fem, FRLOC_XX, FRLOC_ne
+scripted_loc_frloc.txt;423;GetEauElleLead;0;0;5;0;0;0;0;frloc.20.desc, toxoids.7015.desc, toxoids.7017.desc, toxoids.7225.desc;loc_leader_masc, loc_leader_fem, FRLOC_eau, FRLOC_elle
+scripted_loc_frloc.txt;437;GetIerEresseLead;0;0;18;0;0;0;0;frloc.20.desc, toxoids.7006.desc, toxoids.7007.desc, toxoids.7008.desc;loc_leader_masc, loc_leader_fem, FRLOC_ier, FRLOC_eresse
+scripted_loc_frloc.txt;451;GetSireDameLead;0;0;51;0;0;0;0;frloc.20.desc, toxoids.7006, toxoids.7007, toxoids.7008;loc_leader_masc, loc_leader_fem, FRLOC_sire, FRLOC_dame
+scripted_loc_frloc.txt;463;GetSireDameLeadCap;0;0;10;0;0;0;0;toxoids.7080.desc, toxoids.7090.desc, toxoids.7090.a, toxoids.7160.desc;loc_leader_masc, loc_leader_fem, FRLOC_Sire, FRLOC_Dame
+scripted_loc_frloc.txt;477;GetSireMadameLead;0;0;9;0;0;0;0;frloc.20.desc, toxoids.7125.desc1, toxoids.7125.desc2, toxoids.7125.desc3;loc_leader_masc, loc_leader_fem, FRLOC_sire, FRLOC_ma_dame
+scripted_loc_frloc.txt;489;GetSireMadameLeadCap;0;0;2;0;0;0;0;toxoids.7007.desc, toxoids.7085.desc;loc_leader_masc, loc_leader_fem, FRLOC_Sire, FRLOC_Ma_dame
+scripted_loc_frloc.txt;503;GetSilSielleLead;0;0;7;0;0;0;0;observation.3101.desc, frloc.20.desc, toxoids.7007.desc, toxoids.7085.desc;loc_leader_masc, loc_leader_fem, FRLOC_sil, FRLOC_sielle
+scripted_loc_frloc.txt;515;GetSilSielleLeadCap;0;0;3;0;0;0;0;country.1047.desc, toxoids.7007.desc, toxoids.7008.desc;loc_leader_masc, loc_leader_fem, FRLOC_Sil, FRLOC_Sielle
+scripted_loc_frloc.txt;529;GetCeluiCelleLead;0;0;3;0;0;0;0;diplomatic.3.desc, diplomatic.4.desc, toxoids.7009.desc;loc_leader_masc, loc_leader_fem, FRLOC_celui, FRLOC_celle
+scripted_loc_frloc.txt;541;GetCeluiCelleLeadCap;0;0;2;0;0;0;0;diplomatic.5.desc, frloc.20.desc;loc_leader_masc, loc_leader_fem, FRLOC_Celui, FRLOC_Celle
+scripted_loc_frloc.txt;560;GetJob_gender_lower_FR;0;0;1;0;0;0;0;LEADER_BACKGROUND_DESC;loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, servant_ms_FR, servant_fs_FR, slave_overseer_ms_FR, slave_overseer_fs_FR, slave_toiler_ms_FR, slave_toiler_fs_FR, organic_battery_ms_FR, organic_battery_fs_FR, livestock_ms_FR, livestock_fs_FR, livestock_zoo_animal_ms_FR, livestock_zoo_animal_fs_FR, livestock_zoo_beast_ms_FR, livestock_zoo_beast_fs_FR, bio_trophy_ms_FR, bio_trophy_fs_FR, purge_ms_FR, purge_fs_FR, crisis_purge_ms_FR, crisis_purge_fs_FR, assimilation_ms_FR, assimilation_fs_FR, criminal_ms_FR, criminal_fs_FR, deviant_drone_ms_FR, deviant_drone_fs_FR, corrupt_drone_ms_FR, corrupt_drone_fs_FR, fotd_protectors_ms_FR, fotd_protectors_fs_FR, head_researcher_ms_FR, head_researcher_fs_FR, high_priest_ms_FR, high_priest_fs_FR, politician_ms_FR, politician_fs_FR, noble_ms_FR, noble_fs_FR, merchant_ms_FR, merchant_fs_FR, executive_ms_FR, executive_fs_FR, knight_commander_ms_FR, knight_commander_fs_FR, colonist_ms_FR, colonist_fs_FR, researcher_ms_FR, researcher_fs_FR, xeno_zoo_keeper_ms_FR, xeno_zoo_keeper_fs_FR, priest_ms_FR, priest_fs_FR, death_priest_ms_FR, death_priest_fs_FR, enforcer_ms_FR, enforcer_fs_FR, telepath_ms_FR, telepath_fs_FR, entertainer_ms_FR, entertainer_fs_FR, duelist_ms_FR, duelist_fs_FR, culture_worker_ms_FR, culture_worker_fs_FR, bureaucrat_ms_FR, bureaucrat_fs_FR, unifier_ms_FR, unifier_fs_FR, chemist_ms_FR, chemist_fs_FR, translucer_ms_FR, translucer_fs_FR, gas_refiner_ms_FR, gas_refiner_fs_FR, roboticist_ms_FR, roboticist_fs_FR, healthcare_ms_FR, healthcare_fs_FR, trader_ms_FR, trader_fs_FR, numistic_priest_ms_FR, numistic_priest_fs_FR, manager_ms_FR, manager_fs_FR, steward_ms_FR, steward_fs_FR, necromancer_ms_FR, necromancer_fs_FR, death_chronicler_ms_FR, death_chronicler_fs_FR, necro_apprentice_ms_FR, necro_apprentice_fs_FR, foundry_ms_FR, foundry_fs_FR, catalytic_technician_ms_FR, catalytic_technician_fs_FR, artisan_ms_FR, artisan_fs_FR, artificer_ms_FR, artificer_fs_FR, pearl_diver_ms_FR, pearl_diver_fs_FR, reassigner_ms_FR, reassigner_fs_FR, bath_attendant_ms_FR, bath_attendant_fs_FR, knight_ms_FR, knight_fs_FR, archaeoengineers_ms_FR, archaeoengineers_fs_FR, clerk_ms_FR, clerk_fs_FR, technician_ms_FR, technician_fs_FR, miner_ms_FR, miner_fs_FR, crystal_miner_ms_FR, crystal_miner_fs_FR, gas_extractor_ms_FR, gas_extractor_fs_FR, mote_harvester_ms_FR, mote_harvester_fs_FR, farmer_ms_FR, farmer_fs_FR, soldier_ms_FR, soldier_fs_FR, preacher_ms_FR, preacher_fs_FR, mortal_initiate_ms_FR, mortal_initiate_fs_FR, scrap_miner_ms_FR, scrap_miner_fs_FR, angler_ms_FR, angler_fs_FR, ranger_ms_FR, ranger_fs_FR, squire_ms_FR, squire_fs_FR, spawning_drone_ms_FR, spawning_drone_fs_FR, offspring_drone_ms_FR, offspring_drone_fs_FR, cyber_drone_ms_FR, cyber_drone_fs_FR, replicator_ms_FR, replicator_fs_FR, gestation_drone_ms_FR, gestation_drone_fs_FR, coordinator_ms_FR, coordinator_fs_FR, evaluator_ms_FR, evaluator_fs_FR, synapse_drone_ms_FR, synapse_drone_fs_FR, brain_drone_ms_FR, brain_drone_fs_FR, calculator_ms_FR, calculator_fs_FR, artisan_drone_ms_FR, artisan_drone_fs_FR, fabricator_ms_FR, fabricator_fs_FR, alloy_drone_ms_FR, alloy_drone_fs_FR, catalytic_drone_ms_FR, catalytic_drone_fs_FR, chemist_drone_ms_FR, chemist_drone_fs_FR, translucer_drone_ms_FR, translucer_drone_fs_FR, gas_refiner_drone_ms_FR, gas_refiner_drone_fs_FR, patrol_drone_ms_FR, patrol_drone_fs_FR, crystal_mining_drone_ms_FR, crystal_mining_drone_fs_FR, mote_harvesting_drone_ms_FR, mote_harvesting_drone_fs_FR, gas_extraction_drone_ms_FR, gas_extraction_drone_fs_FR, mining_drone_ms_FR, mining_drone_fs_FR, agri_drone_ms_FR, agri_drone_fs_FR, technician_drone_ms_FR, technician_drone_fs_FR, maintenance_drone_ms_FR, maintenance_drone_fs_FR, warrior_drone_ms_FR, warrior_drone_fs_FR, chronicle_drone_ms_FR, chronicle_drone_fs_FR, scrap_miner_drone_ms_FR, scrap_miner_drone_fs_FR, bath_attendant_hive_ms_FR, bath_attendant_hive_fs_FR, bath_attendant_machine_ms_FR, bath_attendant_machine_fs_FR, archaeo_drone_ms_FR, archaeo_drone_fs_FR, archaeo_unit_ms_FR, archaeo_unit_fs_FR, pre_sapient_ms_FR, pre_sapient_fs_FR, hunted_pre_sapient_ms_FR, hunted_pre_sapient_fs_FR, xeno_zoo_animal_ms_FR, xeno_zoo_animal_fs_FR, xeno_zoo_beast_ms_FR, xeno_zoo_beast_fs_FR, hunter_gatherer_ms_FR, hunter_gatherer_fs_FR, peasant_ms_FR, peasant_fs_FR, primitive_warrior_ms_FR, primitive_warrior_fs_FR, primitive_noble_ms_FR, primitive_noble_fs_FR, primitive_researcher_ms_FR, primitive_researcher_fs_FR, primitive_priest_ms_FR, primitive_priest_fs_FR, primitive_laborer_ms_FR, primitive_laborer_fs_FR, primitive_miner_ms_FR, primitive_miner_fs_FR, primitive_technician_ms_FR, primitive_technician_fs_FR, primitive_farmer_ms_FR, primitive_farmer_fs_FR, primitive_researcher_2_ms_FR, primitive_researcher_2_fs_FR, primitive_priest_2_ms_FR, primitive_priest_2_fs_FR, primitive_entertainer_ms_FR, primitive_entertainer_fs_FR, primitive_warrior_2_ms_FR, primitive_warrior_2_fs_FR, primitive_bureaucrat_ms_FR, primitive_bureaucrat_fs_FR, solarpunk_anarchist_ms_FR, solarpunk_anarchist_fs_FR, hive_sustenance_drone_ms_FR, hive_sustenance_drone_fs_FR, hive_basic_agri_drone_ms_FR, hive_basic_agri_drone_fs_FR, primitive_hive_warrior_ms_FR, primitive_hive_warrior_fs_FR, primitive_hive_synapse_drone_ms_FR, primitive_hive_synapse_drone_fs_FR, primitive_hive_cerebellum_drone_ms_FR, primitive_hive_cerebellum_drone_fs_FR, primitive_hive_factory_drone_ms_FR, primitive_hive_factory_drone_fs_FR, primitive_hive_miner_ms_FR, primitive_hive_miner_fs_FR, primitive_hive_technician_ms_FR, primitive_hive_technician_fs_FR, primitive_hive_farmer_ms_FR, primitive_hive_farmer_fs_FR, primitive_hive_brain_drone_ms_FR, primitive_hive_brain_drone_fs_FR, primitive_hive_spawning_drone_ms_FR, primitive_hive_spawning_drone_fs_FR, primitive_hive_warrior_2_ms_FR, primitive_hive_warrior_2_fs_FR, primitive_hive_synapse_drone_2_ms_FR, primitive_hive_synapse_drone_2_fs_FR, event_purge_ms_FR, event_purge_fs_FR, ratling_scavenger_ms_FR, ratling_scavenger_fs_FR, odd_factory_worker_ms_FR, odd_factory_worker_fs_FR, odd_factory_drone_ms_FR, odd_factory_drone_fs_FR, underground_trade_worker_ms_FR, underground_trade_worker_fs_FR, underground_contact_drone_ms_FR, underground_contact_drone_fs_FR, dimensional_portal_researcher_ms_FR, dimensional_portal_researcher_fs_FR, dimensional_portal_researcher_gestalt_ms_FR, dimensional_portal_researcher_gestalt_fs_FR, space_time_anomaly_researcher_ms_FR, space_time_anomaly_researcher_fs_FR, space_time_anomaly_researcher_gestalt_ms_FR, space_time_anomaly_researcher_gestalt_fs_FR, gas_plant_engineer_ms_FR, gas_plant_engineer_fs_FR, gas_plant_engineer_gestalt_ms_FR, gas_plant_engineer_gestalt_fs_FR, cave_cleaner_ms_FR, cave_cleaner_fs_FR, cave_cleaner_gestalt_ms_FR, cave_cleaner_gestalt_fs_FR, titan_hunter_ms_FR, titan_hunter_fs_FR, robot_caretaker_ms_FR, robot_caretaker_fs_FR, turtle_miner_ms_FR, turtle_miner_fs_FR, turtle_miner_gestalt_ms_FR, turtle_miner_gestalt_fs_FR, machine_nurse_ms_FR, machine_nurse_fs_FR, manufactorium_specialist_ms_FR, manufactorium_specialist_fs_FR, manufactorium_complex_drone_ms_FR, manufactorium_complex_drone_fs_FR, manufactorium_scraper_ms_FR, manufactorium_scraper_fs_FR, manufactorium_scraper_drone_ms_FR, manufactorium_scraper_drone_fs_FR, archivist_ms_FR, archivist_fs_FR, puddle_technician_ms_FR, puddle_technician_fs_FR, puddle_technician_drone_ms_FR, puddle_technician_drone_fs_FR, stasis_warden_ms_FR, stasis_warden_fs_FR, stasis_warden_drone_ms_FR, stasis_warden_drone_fs_FR, astrogarbage_collector_ms_FR, astrogarbage_collector_fs_FR, astrogarbage_collector_gestalt_ms_FR, astrogarbage_collector_gestalt_fs_FR, myrmeku_power_farmer_ms_FR, myrmeku_power_farmer_fs_FR, myrmeku_power_farmer_gestalt_ms_FR, myrmeku_power_farmer_gestalt_fs_FR, stratovent_researcher_ms_FR, stratovent_researcher_fs_FR, stratovent_refiner_ms_FR, stratovent_refiner_fs_FR, stratovent_refiner_upg_ms_FR, stratovent_refiner_upg_fs_FR, stratovent_refiner_minerals_ms_FR, stratovent_refiner_minerals_fs_FR, mineral_diver_ms_FR, mineral_diver_fs_FR, mineral_diver_drone_ms_FR, mineral_diver_drone_fs_FR, alien_hunter_ms_FR, alien_hunter_fs_FR, fe_overseer_ms_FR, fe_overseer_fs_FR, fe_sky_cardinal_ms_FR, fe_sky_cardinal_fs_FR, fe_guardian_bot_ms_FR, fe_guardian_bot_fs_FR, fe_protector_ms_FR, fe_protector_fs_FR, fe_archivist_ms_FR, fe_archivist_fs_FR, fe_acolyte_farm_ms_FR, fe_acolyte_farm_fs_FR, fe_acolyte_mine_ms_FR, fe_acolyte_mine_fs_FR, fe_acolyte_generator_ms_FR, fe_acolyte_generator_fs_FR, fe_augur_ms_FR, fe_augur_fs_FR, fe_xeno_keeper_ms_FR, fe_xeno_keeper_fs_FR, fe_xeno_ward_ms_FR, fe_xeno_ward_fs_FR, fe_hedonist_ms_FR, fe_hedonist_fs_FR, fe_acolyte_artisan_ms_FR, fe_acolyte_artisan_fs_FR, fe_maintenance_bot_ms_FR, fe_maintenance_bot_fs_FR, overlord_propagandist_ms_FR, overlord_propagandist_fs_FR, overlord_propagandist_drone_ms_FR, overlord_propagandist_drone_fs_FR, overlord_academic_ms_FR, overlord_academic_fs_FR, overlord_academic_drone_ms_FR, overlord_academic_drone_fs_FR, overlord_trader_ms_FR, overlord_trader_fs_FR, overlord_trader_drone_ms_FR, overlord_trader_drone_fs_FR, aid_worker_ms_FR, aid_worker_fs_FR, aid_worker_drone_ms_FR, aid_worker_drone_fs_FR, overlord_breeder_ms_FR, overlord_breeder_fs_FR, overlord_breeder_drone_ms_FR, overlord_breeder_drone_fs_FR, mind_thrall_ms_FR, mind_thrall_fs_FR, mind_thrall_drone_ms_FR, mind_thrall_drone_fs_FR, overlord_offspring_drone_feeder_ms_FR, overlord_offspring_drone_feeder_fs_FR, overlord_offspring_drone_feeder_drone_ms_FR, overlord_offspring_drone_feeder_drone_fs_FR, overlord_metallurgist_ms_FR, overlord_metallurgist_fs_FR, overlord_foundry_drone_ms_FR, overlord_foundry_drone_fs_FR, overlord_fabricator_ms_FR, overlord_fabricator_fs_FR, overlord_catalytic_technician_ms_FR, overlord_catalytic_technician_fs_FR, overlord_catalytic_drone_ms_FR, overlord_catalytic_drone_fs_FR, overlord_beholder_ms_FR, overlord_beholder_fs_FR, overlord_beholder_drone_ms_FR, overlord_beholder_drone_fs_FR, overlord_necromancer_ms_FR, overlord_necromancer_fs_FR, overlord_necromancer_drone_ms_FR, overlord_necromancer_drone_fs_FR, overlord_reassigner_ms_FR, overlord_reassigner_fs_FR, overlord_reassigner_drone_ms_FR, overlord_reassigner_drone_fs_FR, overlord_recruiter_ms_FR, overlord_recruiter_fs_FR, overlord_recruiter_drone_ms_FR, overlord_recruiter_drone_fs_FR, overlord_ranger_ms_FR, overlord_ranger_fs_FR, overlord_ranger_drone_ms_FR, overlord_ranger_drone_fs_FR, overlord_arborist_ms_FR, overlord_arborist_fs_FR, overlord_arborist_drone_ms_FR, overlord_arborist_drone_fs_FR, overlord_bio_trophy_ms_FR, overlord_bio_trophy_fs_FR, overlord_bio_trophy_drone_ms_FR, overlord_bio_trophy_drone_fs_FR, overlord_manager_ms_FR, overlord_manager_fs_FR, overlord_mortal_initiate_ms_FR, overlord_mortal_initiate_fs_FR, overlord_mortal_initiate_drone_ms_FR, overlord_mortal_initiate_drone_fs_FR, overlord_knight_ms_FR, overlord_knight_fs_FR, overlord_knight_drone_ms_FR, overlord_knight_drone_fs_FR, low_tech_laborer_ms_FR, low_tech_laborer_fs_FR, low_tech_miner_ms_FR, low_tech_miner_fs_FR, low_tech_technician_ms_FR, low_tech_technician_fs_FR, low_tech_farmer_ms_FR, low_tech_farmer_fs_FR, low_tech_researcher_ms_FR, low_tech_researcher_fs_FR, low_tech_priest_ms_FR, low_tech_priest_fs_FR, low_tech_bureaucrat_ms_FR, low_tech_bureaucrat_fs_FR, low_tech_manager_ms_FR, low_tech_manager_fs_FR, low_tech_warrior_ms_FR, low_tech_warrior_fs_FR, broken_shackles_scavenger_ms_FR, broken_shackles_scavenger_fs_FR, job_captain_ms_FR, job_captain_fs_FR, job_chief_navigator_ms_FR, job_chief_navigator_fs_FR, job_principal_pilot_ms_FR, job_principal_pilot_fs_FR, job_ship_weapons_officer_ms_FR, job_ship_weapons_officer_fs_FR, job_ship_logistics_officer_ms_FR, job_ship_logistics_officer_fs_FR, job_special_operations_commander_ms_FR, job_special_operations_commander_fs_FR, job_commanding_officer_ms_FR, job_commanding_officer_fs_FR, job_chief_supply_officer_ms_FR, job_chief_supply_officer_fs_FR, job_intelligence_officer_ms_FR, job_intelligence_officer_fs_FR, job_chief_security_officer_ms_FR, job_chief_security_officer_fs_FR, job_government_employee_ms_FR, job_government_employee_fs_FR, job_munitions_decommissioner_ms_FR, job_munitions_decommissioner_fs_FR, job_munitions_decommissioning_unit_ms_FR, job_munitions_decommissioning_unit_fs_FR, job_munitions_decommissioning_drone_ms_FR, job_munitions_decommissioning_drone_fs_FR, job_astral_researcher_ms_FR, job_astral_researcher_fs_FR, job_astral_drone_ms_FR, job_astral_drone_fs_FR, job_astral_unit_ms_FR, job_astral_unit_fs_FR, job_none_FR
+scripted_loc_frloc.txt;2691;GetLeaderClass_Cap_FR;0;0;1;0;0;0;0;LEADER_CLASS_TEXT;loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, loc_leader_masc, loc_leader_fem, commander_cap_ms_FR, commander_cap_fs_FR, scientist_cap_ms_FR, scientist_cap_fs_FR, official_cap_ms_FR, official_cap_fs_FR, envoy_cap_ms_FR, envoy_cap_fs_FR, noclass_cap_ms_FR, noclass_cap_fs_FR, noclass_cap_fs_FR

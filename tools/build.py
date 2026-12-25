@@ -9,10 +9,12 @@ import re
 import urllib.request
 from pathlib import Path
 
-STATUS = ("open", "confirmed", "fixed", "intended")
+STATUS = ("open", "needs info", "confirmed", "accepted", "fixed", "rejected", "duplicate")
+WAITING = STATUS[:4]                                         # not decided yet, a closed issue cannot have one of these
 EDITION = ("release", "beta")
 ALIAS = {"events / code": "events", "ships / graphics": "ships"}
 IMAGE = re.compile(r'!\[[^\]]*\]\((https://[^)\s]+)\)|<img[^>]*?src="(https://[^"]+)"[^>]*>')
+LINK = re.compile(r"\[([^\]\n]+)\]\((https://github\.com/(?:user-attachments/files/|[\w.\-]+/[\w.\-]+/(?:blob|files)/)[\w./%\-]+)\)")
 DATE = re.compile(r"\d{4}-\d\d-\d\d\Z")
 DISCORD = re.compile(r"https://discord\.com/channels/[\d/]+\Z")
 SAFE_IMAGE = re.compile(r"https://(?:github\.com/user-attachments/|user-images\.githubusercontent\.com/|raw\.githubusercontent\.com/)[\w./%\-?=&]+\Z")
@@ -47,8 +49,9 @@ def label(issue: dict, kind: str) -> str:
 def report(issue: dict) -> dict:
     s = sections(issue.get("body") or "")
     status = label(issue, "status")
-    if status not in STATUS or status in ("open", "confirmed") and issue["state"] == "closed":
-        status = ("intended" if issue.get("state_reason") == "not_planned" else "fixed") if issue["state"] == "closed" else "open"
+    status = "rejected" if status == "intended" else status
+    if status not in STATUS or status in WAITING and issue["state"] == "closed":
+        status = ("rejected" if issue.get("state_reason") == "not_planned" else "fixed") if issue["state"] == "closed" else "open"
     login = (issue.get("user") or {}).get("login", "")
     bot = login == "github-actions[bot]"                     # only imported reports may name another reporter
     area = s.get("area", "").lower()
@@ -58,7 +61,8 @@ def report(issue: dict) -> dict:
             "reporter": s["reported by"][:60] if bot and s.get("reported by") else login, "created": s["reported on"] if bot and DATE.match(s.get("reported on", "")) else issue["created_at"][:10], "updated": issue["updated_at"][:10],
             "comments": issue.get("comments", 0), "url": issue["html_url"],
             "discord": s.get("discord", "") if DISCORD.match(s.get("discord", "")) else "",
-            **{k: s.get(n, "") for k, n in (("summary", "summary"), ("problem", "problem"), ("cause", "cause"), ("fix", "suggested fix"), ("images", "screenshots"))}}
+            **{k: s.get(n, "") for k, n in (("summary", "summary"), ("problem", "problem"), ("cause", "cause"), ("fix", "suggested fix"), ("images", "screenshots"))},
+            "files": [{"name": m[1], "url": m[2]} for m in LINK.finditer(s.get("attachments", ""))]}
 
 
 def text(s: str) -> str:
@@ -82,9 +86,9 @@ h1{margin:0 0 4px;font-size:1.6rem;overflow-wrap:anywhere}a{color:var(--acc)}.mu
 input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);max-width:100%}input{flex:1 1 240px}
 .item{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0;text-decoration:none;color:inherit}.item:hover{border-color:var(--acc)}
 .item b{overflow-wrap:anywhere}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 9px;font-size:.85rem;margin-right:6px;white-space:nowrap}
-.open{border-color:#d73a4a}.confirmed{border-color:#c99700}.fixed{border-color:#1a9c3a}.intended{border-color:#7a828b}section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.open{border-color:#d73a4a}.needs-info{border-color:#a371f7}.confirmed{border-color:#c99700}.accepted{border-color:#2f81f7}.fixed{border-color:#1a9c3a}.rejected,.duplicate{border-color:#7a828b}section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
 h2{font-size:1.05rem;margin:0 0 6px}.text{white-space:pre-wrap;overflow-wrap:anywhere}code{background:var(--bg);padding:1px 4px;border-radius:4px}pre{background:var(--bg);padding:10px;border-radius:6px;overflow-x:auto;font-size:.88rem}img{max-width:100%;border-radius:6px;margin-top:8px}[hidden]{display:none!important}"""
-MARK = {"open": "● open", "confirmed": "◐ confirmed", "fixed": "✓ fixed", "intended": "– intended"}
+MARK = {"open": "● open", "needs info": "? needs info", "confirmed": "! confirmed", "accepted": "→ accepted", "fixed": "✓ fixed", "rejected": "✗ rejected", "duplicate": "= duplicate"}
 
 
 def shell(title: str, body: str, css: str) -> str:
@@ -93,7 +97,7 @@ def shell(title: str, body: str, css: str) -> str:
 
 
 def tags(r: dict) -> str:
-    return (f'<span class="tag {r["status"]}">{MARK[r["status"]]}</span><span class="tag">{html.escape(r["area"])}</span><span class="tag">{r["edition"] or "edition unknown"}</span>'
+    return (f'<span class="tag {r["status"].replace(" ", "-")}">{MARK[r["status"]]}</span><span class="tag">{html.escape(r["area"])}</span><span class="tag">{r["edition"] or "edition unknown"}</span>'
             f'<span class="mut">#{r["number"]} · {html.escape(r["mod_version"] or "version unknown")} · {html.escape(r["reporter"])} · {r["created"]}</span>')
 
 
@@ -103,8 +107,8 @@ def index(rows: list[dict], repo: str) -> str:
     uniq = lambda k: sorted({r[k] for r in rows if r[k]})
     items = "".join(f'<a class="item" href="report/{r["number"]}.html" data-status="{r["status"]}" data-area="{esc(r["area"])}" data-edition="{r["edition"]}" data-version="{esc(r["mod_version"])}" data-reporter="{esc(r["reporter"])}" '
                     f'data-find="{esc(" ".join((r["title"], r["summary"], r["cause"], str(r["number"]))).lower())}"><b>{esc(r["title"])}</b><br>{tags(r)}</a>' for r in rows)
-    return shell("STNH Reports", f'''<h1>STNH Reports</h1><p class="mut">Bug reports for Star Trek New Horizons. <a href="https://github.com/{esc(repo)}/issues/new/choose">Report a bug</a></p>
-<div class="bar"><input id="find" type="search" placeholder="Search title, event ID, key …" aria-label="Search">{choice("status", STATUS)}{choice("area", uniq("area"))}{choice("edition", EDITION)}{choice("version", uniq("mod_version"))}{choice("reporter", uniq("reporter"))}</div>
+    return shell("STNH Reports", f'''<h1>STNH Reports</h1><p class="mut">Bug reports for Star Trek New Horizons. <a href="https://github.com/{esc(repo)}/issues/new/choose">Report a bug</a> · <a href="https://github.com/{esc(repo)}/blob/main/HOWTO.md">How to report</a></p>
+<div class="bar"><input id="find" type="search" placeholder="Words from title, event ID, key …" aria-label="Search">{choice("status", STATUS)}{choice("area", uniq("area"))}{choice("edition", EDITION)}{choice("version", uniq("mod_version"))}{choice("reporter", uniq("reporter"))}</div>
 <p class="mut" id="count" aria-live="polite">{len(rows)} reports</p><div id="list">{items}</div>
 <script>const q=i=>document.getElementById(i),S=["status","area","edition","version","reporter"];function f(){{const w=q("find").value.toLowerCase().split(/\\s+/).filter(Boolean);let n=0;
 for(const e of document.querySelectorAll(".item")){{const ok=w.every(x=>e.dataset.find.includes(x))&&S.every(s=>!q(s).value||e.dataset[s]===q(s).value);e.hidden=!ok;n+=ok}}q("count").textContent=n+" reports"}}
@@ -114,6 +118,8 @@ for(const i of ["find",...S])q(i).addEventListener("input",f);f()</script>''', "
 def page(r: dict) -> str:
     discord = f' · <a href="{html.escape(r["discord"], quote=True)}">Discord</a>' if r["discord"] else ""
     body = "".join(f"<section><h2>{h}</h2>{t}</section>" for h, k in (("Summary", "summary"), ("Problem", "problem"), ("Cause", "cause"), ("Suggested fix", "fix"), ("Screenshots", "images")) if (t := text(r[k])))
+    if r["files"]:
+        body += "<section><h2>Attachments</h2>" + "<br>".join(f'<a href="{html.escape(f["url"], quote=True)}">{html.escape(f["name"])}</a>' for f in r["files"]) + "</section>"
     return shell(f'#{r["number"]} {r["title"]}', f'<p><a href="../index.html">← All reports</a></p><h1>{html.escape(r["title"])}</h1><p>{tags(r)}</p>{body}'
                  f'<p><a href="{html.escape(r["url"], quote=True)}">Open on GitHub</a> <span class="mut">({r["comments"]} comments)</span>{discord}</p>', "../style.css")
 

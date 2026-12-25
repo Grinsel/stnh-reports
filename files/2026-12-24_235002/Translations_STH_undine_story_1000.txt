@@ -1,0 +1,18 @@
+﻿# Suggested translations, made with AI and not proofread by a native speaker.
+# Keys, colour codes and line breaks match the English text. Target file: localisation/<language>/STH_events_l_<language>.yml
+
+l_french:
+ STH_undine_story.1000.desc:0 "Les Undines, que les Borgs appelleront plus tard Espèce 8472, offrent une expérience et une histoire uniques dans l'univers de New Horizons. Le grand désaccord sur la perfection biologique a divisé les Undines en deux factions. Les Andines, pour qui la pureté passe après le savoir, sont partis vers des régions inconnues. Les Undines se sont contentés de régner sur leur propre domaine, jusqu'à ce que les peuples de la Voie lactée viennent les troubler. Cette menace envers leur supériorité biologique leur est insupportable. Pour l'instant, ils n'ont qu'un désir : purger la galaxie de tous ceux qu'ils jugent faibles. Et comme tous les Undines le savent... les faibles périront !"
+ STH_undine_story.1000.name:0 "Maîtres de l'espace fluidique"
+
+l_polish:
+ STH_undine_story.1000.desc:0 "Undine, nazwani później przez Borga Gatunkiem 8472, oferują wyjątkową rozgrywkę i historię w świecie New Horizons. Wielki spór o biologiczną doskonałość podzielił Undine na dwie frakcje. Andine, dla których czystość jest mniej ważna niż wiedza, odeszli w nieznane. Undine poprzestali na panowaniu we własnej domenie, dopóki nie zakłóciły im spokoju rasy Drogi Mlecznej. Takiego zagrożenia dla swojej biologicznej wyższości nie mogą znieść. Na razie kieruje nimi wyłącznie pragnienie oczyszczenia galaktyki ze wszystkich, których uważają za słabych. A jak wiedzą wszyscy Undine... słabi zginą!"
+ STH_undine_story.1000.name:0 "Władcy przestrzeni płynnej"
+
+l_spanish:
+ STH_undine_story.1000.desc:0 "Los Undine, a los que los Borg llamarían más tarde Especie 8472, ofrecen una experiencia y una historia únicas en el universo de New Horizons. La gran división sobre la perfección biológica separó a los Undine en dos facciones. Los Andine, para quienes la pureza es menos importante que el conocimiento, partieron hacia lugares desconocidos. Los Undine se conformaron con dominar su propio territorio, hasta que las razas de la Vía Láctea los perturbaron. No pueden tolerar esta amenaza a su superioridad biológica. Por ahora solo los mueve el deseo de purgar la galaxia de todos los que consideran débiles. Y como saben todos los Undine... ¡los débiles perecerán!"
+ STH_undine_story.1000.name:0 "Amos del espacio fluídico"
+
+l_braz_por:
+ STH_undine_story.1000.desc:0 "Os Undine, que mais tarde seriam chamados pelos Borg de Espécie 8472, oferecem uma experiência e uma história únicas no universo de New Horizons. A grande divisão sobre a perfeição biológica separou os Undine em duas facções. Os Andine, para quem a pureza é menos importante que o conhecimento, partiram para lugares desconhecidos. Os Undine se contentaram em dominar o próprio território, até serem perturbados pelas raças da Via Láctea. Eles não conseguem tolerar essa ameaça à sua superioridade biológica. Por enquanto, só os move o desejo de purgar a galáxia de todos os que consideram fracos. E, como todos os Undine sabem... os fracos perecerão!"
+ STH_undine_story.1000.name:0 "Mestres do Espaço Fluídico"
