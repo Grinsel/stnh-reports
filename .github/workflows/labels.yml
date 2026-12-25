@@ -1,0 +1,15 @@
+name: Create labels
+on: {workflow_dispatch: {}}
+permissions: {issues: write}
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          for l in json.load(open("labels.json")):
+              subprocess.run(["gh", "label", "create", l["name"], "--color", l["color"], "--description", l["description"], "--force"], check=True)
+          PY

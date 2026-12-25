@@ -1,0 +1,59 @@
+[
+ {
+  "number": 1,
+  "title": "[Bug] Sample: fleet name is empty in STH_mia_event.5",
+  "state": "closed",
+  "state_reason": null,
+  "user": {
+   "login": "tester"
+  },
+  "labels": [
+   {
+    "name": "status: fixed"
+   }
+  ],
+  "created_at": "2026-12-11T10:00:00Z",
+  "updated_at": "2026-12-11T11:00:00Z",
+  "comments": 1,
+  "html_url": "https://github.com/owner/stnh-reports/issues/1",
+  "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79\n\n### Area\n\nlocalisation\n\n### Summary\n\nThe title shows no fleet name.\n\n### Problem\n\n1. Lose a fleet.\n2. Finish the rescue project.\n\n### Cause\n\n`TH_mia_fleet_1` instead of `STH_mia_fleet_1`.\n\n### Suggested fix\n\n_No response_"
+ },
+ {
+  "number": 2,
+  "title": "[Bug] Sample: Undine can build Borg buildings",
+  "state": "open",
+  "state_reason": null,
+  "user": {
+   "login": "tester"
+  },
+  "labels": [
+   {
+    "name": "status: confirmed"
+   }
+  ],
+  "created_at": "2026-12-12T10:00:00Z",
+  "updated_at": "2026-12-12T11:00:00Z",
+  "comments": 2,
+  "html_url": "https://github.com/owner/stnh-reports/issues/2",
+  "body": "### Edition\n\nrelease\n\n### Mod version\n\n7e555e79\n\n### Area\n\nbalance\n\n### Summary\n\nThree research labs per planet instead of one.\n\n### Problem\n\nOpen the building list as Undine."
+ },
+ {
+  "number": 3,
+  "title": "[Bug] Sample: <script>alert(1)</script> & \"quotes\"",
+  "state": "open",
+  "state_reason": null,
+  "user": {
+   "login": "tester"
+  },
+  "labels": [
+   {
+    "name": "status: open"
+   }
+  ],
+  "created_at": "2026-12-13T10:00:00Z",
+  "updated_at": "2026-12-13T11:00:00Z",
+  "comments": 3,
+  "html_url": "https://github.com/owner/stnh-reports/issues/3",
+  "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79\n\n### Area\n\nevents / code\n\n### Summary\n\n<img src=x onerror=alert(1)> stays text.\n\n### Screenshots\n\n![a](https://github.com/user-attachments/assets/abc-123)\n![b](https://evil.example/x.png)\n![c](https://github.com/user-attachments/a\"onerror=1)"
+ }
+]

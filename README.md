@@ -1,0 +1,24 @@
+# STNH Reports (draft)
+
+Bug reports for the Stellaris mod **Star Trek New Horizons**, collected as GitHub issues, with a readable overview page.
+It covers the **release** and the **beta**; the page can be filtered by edition.
+
+- **Report a bug:** *Issues* → *New issue* → *Bug report*
+- **Read reports:** the overview page (Settings → Pages shows its address)
+- **For tools and AI:** `index.json` and `llms.txt` next to the overview page
+
+This repository is **public**. Do not post save games, real names, or paths that contain your user name.
+
+## First setup (once)
+
+1. Upload these files to an empty repository, branch `main`.
+2. Settings → Pages → Source: **GitHub Actions**.
+3. Actions → **Create labels** → Run workflow.
+4. Actions → **Build overview** → Run workflow.
+
+## How it works
+
+Every report is an issue. Labels carry status and area. The edition comes from the form. When an issue changes, `tools/build.py` rebuilds the page. It has no dependencies.
+Reports are ordinary user text: the page escapes everything and shows images only from GitHub.
+
+Test locally: `python tools/build.py --sample tests/sample.json --out site`, then open `site/index.html`.

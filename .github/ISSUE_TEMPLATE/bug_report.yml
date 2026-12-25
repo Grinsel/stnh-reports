@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a bug in Star Trek New Horizons
+title: "[Bug] "
+labels: ["status: open"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This repository is public.** Please do not post save games, real names, or paths that contain your user name.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      description: Which version of the mod do you play?
+      options: [release, beta]
+    validations: {required: true}
+  - type: input
+    id: mod_version
+    attributes: {label: Mod version, placeholder: "e.g. 7e555e79"}
+    validations: {required: true}
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [events / code, localisation, ships / graphics, interface, balance, other]
+    validations: {required: true}
+  - type: textarea
+    id: summary
+    attributes: {label: Summary, description: One or two sentences.}
+    validations: {required: true}
+  - type: textarea
+    id: problem
+    attributes: {label: Problem, description: Steps to reproduce and what happens., placeholder: "1. \n2. \n3. "}
+    validations: {required: true}
+  - type: textarea
+    id: cause
+    attributes: {label: Cause, description: "If known: file, line, key or event ID."}
+  - type: textarea
+    id: fix
+    attributes: {label: Suggested fix}
+  - type: textarea
+    id: images
+    attributes: {label: Screenshots, description: Drag images into this field.}
