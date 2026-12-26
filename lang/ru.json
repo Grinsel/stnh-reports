@@ -139,7 +139,6 @@
  "Put this address into a feed reader. It tells you about new and solved reports.": "Добавьте этот адрес в программу для чтения лент. Она сообщит о новых и решённых сообщениях.",
  "Bug": "Ошибка",
  "Changed": "Изменено",
- "Continue": "Далее",
  "Empty the form": "Очистить форму",
  "Is it one of these?": "Это одно из этих?",
  "Mod version": "Версия мода",
@@ -147,7 +146,6 @@
  "New for you": "Новое для вас",
  "New or changed since your last visit": "Новое или изменённое с вашего последнего визита",
  "Other mod version": "Другая версия мода",
- "Please choose at least one tag.": "Выберите хотя бы один тег.",
  "Stellaris version": "Версия Stellaris",
  "Tags": "Теги",
  "Title": "Заголовок",
@@ -156,5 +154,10 @@
  "Then please open it and give it a 👍 or write a note there.": "Тогда откройте его и поставьте там 👍 или напишите заметку.",
  "This page is being tried out. It sends nothing itself: at the end GitHub opens with the finished text, and you create the report there.": "Эта страница пока проверяется. Сама она ничего не отправляет: в конце откроется GitHub с готовым текстом, и там вы создадите сообщение.",
  "With a crash we need your crash folder. Get it ready here, you can add it on GitHub:": "При сбое нам нужна папка сбоя. Подготовьте её здесь, добавить её можно на GitHub:",
- "Add pictures and files there, then click <b>Create</b>.": "Добавьте там картинки и файлы, затем нажмите <b>Create</b>."
+ "Fields with a red star are required.": "Поля с красной звёздочкой обязательны.",
+ "Something is still missing:": "Ещё чего-то не хватает:",
+ "Continue on GitHub": "Продолжить на GitHub",
+ "GitHub opens in a new tab with your text. There you can add pictures and files. The report is only sent when you click <b>Create</b> there.": "GitHub откроется в новой вкладке с вашим текстом. Там можно добавить картинки и файлы. Сообщение отправится, только когда вы нажмёте там <b>Create</b>.",
+ "Open GitHub": "Открыть GitHub",
+ "GitHub is open in a new tab. No new tab? Then click here:": "GitHub открыт в новой вкладке. Новой вкладки нет? Тогда нажмите здесь:"
 }

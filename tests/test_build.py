@@ -172,7 +172,7 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
     def test_every_language_is_complete(self):
         code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8") + (build.ROOT / "tools/stats.py").read_text(encoding="utf-8") + (build.ROOT / "tools/new.js").read_text(encoding="utf-8")
         need_js = set(re.findall(r'(?:say|add)\("([^"]+)"\)', (build.ROOT / "tools/files.js").read_text(encoding="utf-8")))
-        need = set(re.findall(r"""(?<![\w])(?:T|T_title|tr)\((?:"([^"]+)"|'([^']+)')""", code)) | {("_name", ""), ("Reports", ""), ("Still open", ""), ("Changed", ""), ("Solved", ""), ("People who helped", "")}
+        need = set(re.findall(r"""(?<![\w])(?:T|T_title|tr)\((?:"([^"]+)"|'([^']+)')""", code)) | {("_name", ""), ("Reports", ""), ("Still open", ""), ("Changed", ""), ("GitHub is open in a new tab. No new tab? Then click here:", ""), ("The text is long, so it was copied. On GitHub click into the field <b>Report</b> and press Ctrl + V.", ""), ("The text is too long and could not be copied. Please shorten it a little.", ""), ("Solved", ""), ("People who helped", "")}
         need = {a or b for a, b in need} | {n for _, n in build.FIELDS + build.FACTS} | {x["description"] for x in build.STATUS.values()} | {x.capitalize() for x in build.LIGHTS}
         for f in self.out.rglob("*.html"):
             need |= {html.unescape(x) for x in re.findall(r' data-t[tp]?="([^"]*)"', f.read_text(encoding="utf-8"))}

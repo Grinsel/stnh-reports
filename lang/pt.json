@@ -139,7 +139,6 @@
  "Put this address into a feed reader. It tells you about new and solved reports.": "Coloque este endereço em um leitor de feeds. Ele avisa sobre relatos novos e resolvidos.",
  "Bug": "Bug",
  "Changed": "Alterado",
- "Continue": "Continuar",
  "Empty the form": "Limpar o formulário",
  "Is it one of these?": "É um destes?",
  "Mod version": "Versão do mod",
@@ -147,7 +146,6 @@
  "New for you": "Novo para você",
  "New or changed since your last visit": "Novo ou alterado desde sua última visita",
  "Other mod version": "Outra versão do mod",
- "Please choose at least one tag.": "Escolha pelo menos uma tag.",
  "Stellaris version": "Versão do Stellaris",
  "Tags": "Tags",
  "Title": "Título",
@@ -156,5 +154,10 @@
  "Then please open it and give it a 👍 or write a note there.": "Então abra-o e dê um 👍 ou escreva uma nota lá.",
  "This page is being tried out. It sends nothing itself: at the end GitHub opens with the finished text, and you create the report there.": "Esta página está em teste. Ela não envia nada sozinha: no final, o GitHub abre com o texto pronto e você cria o relato lá.",
  "With a crash we need your crash folder. Get it ready here, you can add it on GitHub:": "Em caso de travamento, precisamos da sua pasta de falhas. Prepare-a aqui, você pode adicioná-la no GitHub:",
- "Add pictures and files there, then click <b>Create</b>.": "Adicione imagens e arquivos lá e clique em <b>Create</b>."
+ "Fields with a red star are required.": "Os campos com uma estrela vermelha são obrigatórios.",
+ "Something is still missing:": "Ainda falta algo:",
+ "Continue on GitHub": "Continuar no GitHub",
+ "GitHub opens in a new tab with your text. There you can add pictures and files. The report is only sent when you click <b>Create</b> there.": "O GitHub abre em uma nova aba com o seu texto. Lá você pode adicionar imagens e arquivos. O relato só é enviado quando você clica em <b>Create</b> lá.",
+ "Open GitHub": "Abrir o GitHub",
+ "GitHub is open in a new tab. No new tab? Then click here:": "O GitHub está aberto em uma nova aba. Não há nova aba? Então clique aqui:"
 }

@@ -139,7 +139,6 @@
  "Put this address into a feed reader. It tells you about new and solved reports.": "Añade esta dirección a un lector de feeds. Avisa de informes nuevos y resueltos.",
  "Bug": "Error",
  "Changed": "Cambiado",
- "Continue": "Continuar",
  "Empty the form": "Vaciar el formulario",
  "Is it one of these?": "¿Es uno de estos?",
  "Mod version": "Versión del mod",
@@ -147,7 +146,6 @@
  "New for you": "Nuevo para ti",
  "New or changed since your last visit": "Nuevo o cambiado desde tu última visita",
  "Other mod version": "Otra versión del mod",
- "Please choose at least one tag.": "Elige al menos una etiqueta.",
  "Stellaris version": "Versión de Stellaris",
  "Tags": "Etiquetas",
  "Title": "Título",
@@ -156,5 +154,10 @@
  "Then please open it and give it a 👍 or write a note there.": "Entonces ábrelo y dale un 👍 o escribe una nota allí.",
  "This page is being tried out. It sends nothing itself: at the end GitHub opens with the finished text, and you create the report there.": "Esta página está en pruebas. No envía nada por sí misma: al final se abre GitHub con el texto terminado y allí creas el informe.",
  "With a crash we need your crash folder. Get it ready here, you can add it on GitHub:": "Con un cierre inesperado necesitamos tu carpeta de fallos. Prepárala aquí, podrás añadirla en GitHub:",
- "Add pictures and files there, then click <b>Create</b>.": "Añade allí imágenes y archivos y haz clic en <b>Create</b>."
+ "Fields with a red star are required.": "Los campos con una estrella roja son obligatorios.",
+ "Something is still missing:": "Todavía falta algo:",
+ "Continue on GitHub": "Continuar en GitHub",
+ "GitHub opens in a new tab with your text. There you can add pictures and files. The report is only sent when you click <b>Create</b> there.": "GitHub se abre en una pestaña nueva con tu texto. Allí puedes añadir imágenes y archivos. El informe solo se envía cuando haces clic allí en <b>Create</b>.",
+ "Open GitHub": "Abrir GitHub",
+ "GitHub is open in a new tab. No new tab? Then click here:": "GitHub está abierto en una pestaña nueva. ¿No hay pestaña nueva? Entonces haz clic aquí:"
 }

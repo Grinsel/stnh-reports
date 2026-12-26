@@ -25,8 +25,8 @@ function start() {
     for (const e of form.querySelectorAll("[data-for]")) e.hidden = e.disabled = e.dataset.for !== form.kind.value;
     $("other").hidden = $("other").disabled = !form.version.value.startsWith("other");
     $("crash").hidden = !crash.checked;
-    tags[0].setCustomValidity(tags.some(t => t.checked) ? "" : tr("Please choose at least one tag."));
     $("ready").hidden = true;
+    if (!$("miss").hidden) check();                          // the list gets shorter while the missing fields are filled in
     const found = like(rows, ["title", "Summary", "Suggestion", "What / Where"].map(n => form.elements[n]).filter(e => !e.matches(":disabled")).map(e => e.value).join(" "));
     $("same").hidden = !found.length;
     $("like").replaceChildren(...found.map(r => {
@@ -36,6 +36,23 @@ function start() {
       li.append(a, " ", s);
       return li;
     }));
+  };
+  const check = () => {                                      // marks and lists what is missing, returns the first field
+    const empty = [...form.querySelectorAll("[required]")].filter(e => !e.matches(":disabled") && !e.value.trim());
+    for (const e of form.querySelectorAll(".wrong")) e.classList.remove("wrong");
+    if (!tags[0].matches(":disabled") && !tags.some(t => t.checked)) empty.push(tags[0]);
+    empty.sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+    $("miss").hidden = !empty.length;
+    $("miss").querySelector("ul").replaceChildren(...empty.map(e => {
+      const li = document.createElement("li"), b = document.createElement("button"), tag = e === tags[0];
+      (tag ? $("tags") : e).classList.add("wrong");
+      b.type = "button"; b.className = "plain";
+      b.textContent = tr(tag ? "Tags" : e.name === "title" ? "Title" : e.name);
+      b.addEventListener("click", () => { e.focus(); e.scrollIntoView({block: "center"}) });
+      li.append(b);
+      return li;
+    }));
+    return empty[0];
   };
   const keep = () => { try { localStorage.setItem("draft", JSON.stringify([...new FormData(form)])) } catch {} };
   try {
@@ -47,16 +64,18 @@ function start() {
   } catch {}
   form.addEventListener("input", () => { show(); keep() });
   addEventListener("spoken", show);
-  $("clear").addEventListener("click", () => { form.reset(); show(); keep() });
+  $("clear").addEventListener("click", () => { form.reset(); $("miss").hidden = true; for (const e of form.querySelectorAll(".wrong")) e.classList.remove("wrong"); show(); keep() });
   form.addEventListener("submit", async e => {
     e.preventDefault();
+    if (check()) return $("miss").scrollIntoView({block: "nearest"});
     const all = [...new FormData(form)].filter(([k]) => !["kind", "title", "Tags"].includes(k)).map(([k, v]) => [k === "version" ? "Mod version" : k, v]);
     const bug = form.kind.value === "bug", title = `[${bug ? "Bug" : "Suggestion"}] ${form.title.value.trim()}`;
     if (bug) all.push(["Tags", tags.filter(t => t.checked).map(t => t.value).join(", ")]);
     const text = write(all), short = address(form.dataset.repo, title, text), fits = encodeURIComponent(short).length <= LONG;
     let copied = true;
-    if (!fits) try { await navigator.clipboard.writeText(text) } catch { copied = false }
-    $("note").innerHTML = fits ? "" : copied ? tr("The text is long, so it was copied. On GitHub click into the field <b>Report</b> and press Ctrl + V.") : tr("The text is too long and could not be copied. Please shorten it a little.");
+    if (fits) open(short, "_blank", "noopener");
+    else try { await navigator.clipboard.writeText(text) } catch { copied = false }
+    $("note").innerHTML = tr(fits ? "GitHub is open in a new tab. No new tab? Then click here:" : copied ? "The text is long, so it was copied. On GitHub click into the field <b>Report</b> and press Ctrl + V." : "The text is too long and could not be copied. Please shorten it a little.");
     $("go").href = fits ? short : address(form.dataset.repo, title);
     $("go").hidden = !copied;
     $("ready").hidden = false;

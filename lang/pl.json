@@ -139,7 +139,6 @@
  "Put this address into a feed reader. It tells you about new and solved reports.": "Dodaj ten adres do czytnika kanałów. Poinformuje o nowych i rozwiązanych zgłoszeniach.",
  "Bug": "Błąd",
  "Changed": "Zmienione",
- "Continue": "Dalej",
  "Empty the form": "Wyczyść formularz",
  "Is it one of these?": "Czy to jedno z tych?",
  "Mod version": "Wersja moda",
@@ -147,7 +146,6 @@
  "New for you": "Nowe dla ciebie",
  "New or changed since your last visit": "Nowe lub zmienione od twojej ostatniej wizyty",
  "Other mod version": "Inna wersja moda",
- "Please choose at least one tag.": "Wybierz co najmniej jeden tag.",
  "Stellaris version": "Wersja Stellaris",
  "Tags": "Tagi",
  "Title": "Tytuł",
@@ -156,5 +154,10 @@
  "Then please open it and give it a 👍 or write a note there.": "W takim razie otwórz je i daj tam 👍 albo napisz notatkę.",
  "This page is being tried out. It sends nothing itself: at the end GitHub opens with the finished text, and you create the report there.": "Ta strona jest testowana. Sama niczego nie wysyła: na końcu otwiera się GitHub z gotowym tekstem i tam tworzysz zgłoszenie.",
  "With a crash we need your crash folder. Get it ready here, you can add it on GitHub:": "Przy awarii potrzebujemy twojego folderu awarii. Przygotuj go tutaj, dodasz go na GitHubie:",
- "Add pictures and files there, then click <b>Create</b>.": "Dodaj tam obrazy i pliki, a potem kliknij <b>Create</b>."
+ "Fields with a red star are required.": "Pola z czerwoną gwiazdką są wymagane.",
+ "Something is still missing:": "Jeszcze czegoś brakuje:",
+ "Continue on GitHub": "Dalej na GitHubie",
+ "GitHub opens in a new tab with your text. There you can add pictures and files. The report is only sent when you click <b>Create</b> there.": "GitHub otworzy się w nowej karcie z twoim tekstem. Możesz tam dodać obrazy i pliki. Zgłoszenie zostanie wysłane dopiero, gdy klikniesz tam <b>Create</b>.",
+ "Open GitHub": "Otwórz GitHub",
+ "GitHub is open in a new tab. No new tab? Then click here:": "GitHub jest otwarty w nowej karcie. Nie ma nowej karty? Kliknij tutaj:"
 }

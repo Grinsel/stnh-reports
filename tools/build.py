@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -16,6 +17,8 @@ import plans
 import stats
 
 ROOT = Path(__file__).resolve().parent.parent
+# Changes with every change of the design, the scripts or the languages. Otherwise browsers show a new page with the old files for a while
+NOW = hashlib.sha256(b"".join(f.read_bytes() for d, kind in (("tools", "*.py"), ("tools", "*.js"), ("lang", "*.json")) for f in sorted((ROOT / d).glob(kind)))).hexdigest()[:10]
 LABELS = json.loads((ROOT / "labels.json").read_text(encoding="utf-8"))          # the only list of status, traffic light and tags
 STATUS = {x["name"][8:]: x for x in LABELS if x["name"].startswith("status: ")}
 TAGS = [x["name"][5:] for x in LABELS if x["name"].startswith("tag: ")]
@@ -258,8 +261,8 @@ def shell(title: str, body: str, repo: str, up: str = "", path: str = "", about:
     card = {"og:type": "website", "og:site_name": "STNH Reports", "og:title": title, "og:description": about, "og:url": here + path, "og:image": image or here + "preview.jpg"}
     head = "".join(f'<meta property="{k}" content="{html.escape(v, quote=True)}">' for k, v in card.items()) + f'<meta name="description" content="{html.escape(about, quote=True)}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="{color}">'
     gh = f"https://github.com/{html.escape(repo, quote=True)}"
-    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>{head}<link rel="icon" href="{up}icon.svg" type="image/svg+xml"><script src="{up}lang.js"></script><script>{LANG_SCRIPT};{THEME}</script>'
-            f'<link rel="stylesheet" href="{up}style.css"><link rel="alternate" type="application/atom+xml" title="STNH Reports" href="{up}feed.xml"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports{T("Bugs and suggestions for Star Trek New Horizons", "small")}</a>'
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>{head}<link rel="icon" href="{up}icon.svg" type="image/svg+xml"><script src="{up}lang.js?v={NOW}"></script><script>{LANG_SCRIPT};{THEME}</script>'
+            f'<link rel="stylesheet" href="{up}style.css?v={NOW}"><link rel="alternate" type="application/atom+xml" title="STNH Reports" href="{up}feed.xml"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports{T("Bugs and suggestions for Star Trek New Horizons", "small")}</a>'
             f'<nav><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#sort=urgent">{T("Most urgent")}</a><a href="{up}versions.html">{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button><a class="go" href="{gh}/issues/new/choose">{T("New report")}</a></nav></div></header><main>{body}</main><footer class="foot"><a href="{up}stats.html">{T("Numbers and thanks")}</a><a href="{up}files.html">{T("Files for your report")}</a><a href="{up}feed.xml" {T_title("Put this address into a feed reader. It tells you about new and solved reports.")}>{T("Subscribe (feed)")}</a></footer></body></html>')
 
 
@@ -371,7 +374,7 @@ def files_page(repo: str) -> str:
 <p><b>{T("Crash folder")}</b><br><span class="mut">Documents/Paradox Interactive/Stellaris/crashes/stellaris_…</span><br><input type="file" id="folder" webkitdirectory></p><p id="state" role="status" data-t=""></p><ul class="short" id="list"></ul>
 <div id="done" hidden><h2>2. {T("Download the new file")}</h2><p><a class="big" id="get"></a></p><h2>3. {T("Drag it into your report")}</h2><p>{T("Use the field <b>Attachments</b>, or a note if the report is already there.")}</p></div></section>
 <p class="mut">{T("In the report everybody can download the file. The page finds user names in paths, mail addresses, Steam numbers and the names of the players. Names that you typed yourself, for example for your empire, stay in it.")}</p>
-<p class="mut">{T("For developers: unpack the .zip and put the .sav into a folder in <b>save games</b>.")}</p><script src="files.js"></script>''', repo, path="files.html", about="Takes names out of save games, logs and crash folders, in your browser.")
+<p class="mut">{T("For developers: unpack the .zip and put the .sav into a folder in <b>save games</b>.")}</p><script src="files.js?v={NOW}"></script>''', repo, path="files.html", about="Takes names out of save games, logs and crash folders, in your browser.")
 
 
 def page(r: dict, repo: str = "owner/stnh-reports", by: dict | None = None) -> str:
@@ -420,7 +423,7 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     for f in (ROOT / "assets").iterdir():
         (out / f.name).write_bytes(f.read_bytes())
     offered = [f"{v} ({e})" for e in EDITION for v in versions.get(e, [])[:10]] + [f"other ({e})" for e in EDITION]
-    (out / "new.html").write_text(shell("New report · STNH Reports", form.page(versions, repo, T, TAGS, ROOT, offered), repo, path="new.html", about="Report a bug or make a suggestion"), encoding="utf-8")
+    (out / "new.html").write_text(shell("New report · STNH Reports", form.page(versions, repo, T, TAGS, ROOT, offered, NOW), repo, path="new.html", about="Report a bug or make a suggestion"), encoding="utf-8")
     (out / "new.js").write_text((ROOT / "tools/new.js").read_text(encoding="utf-8"), encoding="utf-8")
     (out / "stats.html").write_text(shell("Numbers and thanks · STNH Reports", stats.page(rows, T), repo, path="stats.html", about="Numbers and thanks"), encoding="utf-8")
     (out / "feed.xml").write_text(stats.feed(rows, site(repo)), encoding="utf-8")

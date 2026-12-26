@@ -139,7 +139,6 @@
  "Put this address into a feed reader. It tells you about new and solved reports.": "Ajoutez cette adresse à un lecteur de flux. Il signale les rapports nouveaux et résolus.",
  "Bug": "Bug",
  "Changed": "Modifié",
- "Continue": "Continuer",
  "Empty the form": "Vider le formulaire",
  "Is it one of these?": "Est-ce l'un de ceux-ci ?",
  "Mod version": "Version du mod",
@@ -147,7 +146,6 @@
  "New for you": "Nouveau pour toi",
  "New or changed since your last visit": "Nouveau ou modifié depuis ta dernière visite",
  "Other mod version": "Autre version du mod",
- "Please choose at least one tag.": "Choisis au moins une étiquette.",
  "Stellaris version": "Version de Stellaris",
  "Tags": "Étiquettes",
  "Title": "Titre",
@@ -156,5 +154,10 @@
  "Then please open it and give it a 👍 or write a note there.": "Alors ouvre-le et mets-y un 👍 ou écris une note.",
  "This page is being tried out. It sends nothing itself: at the end GitHub opens with the finished text, and you create the report there.": "Cette page est à l'essai. Elle n'envoie rien elle-même : à la fin, GitHub s'ouvre avec le texte terminé et tu y crées le rapport.",
  "With a crash we need your crash folder. Get it ready here, you can add it on GitHub:": "Pour un plantage, il nous faut ton dossier de plantage. Prépare-le ici, tu pourras l'ajouter sur GitHub :",
- "Add pictures and files there, then click <b>Create</b>.": "Ajoutes-y des images et des fichiers, puis clique sur <b>Create</b>."
+ "Fields with a red star are required.": "Les champs avec une étoile rouge sont obligatoires.",
+ "Something is still missing:": "Il manque encore quelque chose :",
+ "Continue on GitHub": "Continuer sur GitHub",
+ "GitHub opens in a new tab with your text. There you can add pictures and files. The report is only sent when you click <b>Create</b> there.": "GitHub s'ouvre dans un nouvel onglet avec ton texte. Tu peux y ajouter des images et des fichiers. Le rapport n'est envoyé que lorsque tu y cliques sur <b>Create</b>.",
+ "Open GitHub": "Ouvrir GitHub",
+ "GitHub is open in a new tab. No new tab? Then click here:": "GitHub est ouvert dans un nouvel onglet. Pas de nouvel onglet ? Alors clique ici :"
 }
