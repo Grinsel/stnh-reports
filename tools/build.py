@@ -12,6 +12,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+import dev
 import form
 import plans
 import stats
@@ -263,7 +264,7 @@ def shell(title: str, body: str, repo: str, up: str = "", path: str = "", about:
     gh = f"https://github.com/{html.escape(repo, quote=True)}"
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>{head}<link rel="icon" href="{up}icon.svg" type="image/svg+xml"><script src="{up}lang.js?v={NOW}"></script><script>{LANG_SCRIPT};{THEME}</script>'
             f'<link rel="stylesheet" href="{up}style.css?v={NOW}"><link rel="alternate" type="application/atom+xml" title="STNH Reports" href="{up}feed.xml"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports{T("Bugs and suggestions for Star Trek New Horizons", "small")}</a>'
-            f'<nav><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#sort=urgent">{T("Most urgent")}</a><a href="{up}versions.html">{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button><a class="go" href="{up}new.html">{T("New report")}</a></nav></div></header><main>{body}</main><footer class="foot"><a href="{up}stats.html">{T("Numbers and thanks")}</a><a href="{up}files.html">{T("Files for your report")}</a><a href="{up}feed.xml" {T_title("Put this address into a feed reader. It tells you about new and solved reports.")}>{T("Subscribe (feed)")}</a></footer></body></html>')
+            f'<nav><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#sort=urgent">{T("Most urgent")}</a><a href="{up}versions.html">{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button><a class="go" href="{up}new.html">{T("New report")}</a></nav></div></header><main>{body}</main><footer class="foot"><a href="{up}stats.html">{T("Numbers and thanks")}</a><a href="{up}files.html">{T("Files for your report")}</a><a href="{up}developers.html">{T("For developers")}</a><a href="{up}feed.xml" {T_title("Put this address into a feed reader. It tells you about new and solved reports.")}>{T("Subscribe (feed)")}</a></footer></body></html>')
 
 
 css = lambda light: light.replace(" ", "-")
@@ -398,6 +399,7 @@ def page(r: dict, repo: str = "owner/stnh-reports", by: dict | None = None) -> s
     ask = {"bug": "Do you have this too? Give it a 👍 there.", "suggestion": "Do you like it? Give it a 👍 there."}.get(r["kind"], "")
     body += (f'<section><h2>{T("Notes")}</h2>{notes or "<p class=mut>" + T("None yet.") + "</p>"}<p><a href="{esc(r["url"])}">{T("Write a note on GitHub")}</a>. {T(ask) if ask else ""}{f" 👍 {r['too']}" if r["too"] else ""}</p>'
              + (f'<p>{T("Tested again? Write <b>works now</b> or <b>still there</b>, with the version if you like.")}</p>' if r["kind"] == "bug" else "") + "</section>")
+    body += dev.take(r, T)
     status = STATUS[r["status"]]
     about = " · ".join(x for x in (status["show"], ", ".join(r["tags"]), " ".join((r["mod_version"], r["edition"])).strip()) if x) + "\n" + " ".join(IMAGE.sub("", r["summary"] or r["idea"]).split())[:240]
     return shell(f'#{r["number"]} {r["title"]}', f'<p><a href="../index.html">← {T("All reports")}</a></p><h1>{html.escape(r["title"])}</h1><p>{tags(r)}</p>{body}'
@@ -425,6 +427,7 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     offered = [f"{v} ({e})" for e in EDITION for v in versions.get(e, [])[:10]] + [f"other ({e})" for e in EDITION]
     (out / "new.html").write_text(shell("New report · STNH Reports", form.page(versions, repo, T, TAGS, ROOT, offered, NOW), repo, path="new.html", about="Report a bug or make a suggestion"), encoding="utf-8")
     (out / "new.js").write_text((ROOT / "tools/new.js").read_text(encoding="utf-8"), encoding="utf-8")
+    (out / "developers.html").write_text(shell("For developers · STNH Reports", dev.page(repo, T), repo, path="developers.html", about="How to find reports, take them along and answer them"), encoding="utf-8")
     (out / "stats.html").write_text(shell("Numbers and thanks · STNH Reports", stats.page(rows, T), repo, path="stats.html", about="Numbers and thanks"), encoding="utf-8")
     (out / "feed.xml").write_text(stats.feed(rows, site(repo)), encoding="utf-8")
     (out / "versions.html").write_text(versions_page(rows, versions, repo), encoding="utf-8")
@@ -434,6 +437,7 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     for r in rows:
         if r["points"]:
             (out / "report" / f'{r["number"]}.txt').write_text(plans.as_list(r), encoding="utf-8")
+        (out / "report" / f'{r["number"]}.md').write_text(dev.as_markdown(r, STATUS[r["status"]]["show"], site(repo), FIELDS, FACTS), encoding="utf-8")
         (out / "report" / f'{r["number"]}.html').write_text(page(r, repo, by), encoding="utf-8")
     return rows
 

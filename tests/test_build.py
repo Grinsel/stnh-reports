@@ -146,6 +146,18 @@ class Build(unittest.TestCase):
         self.assertTrue((self.out / "preview.jpg").is_file() and (self.out / "icon.svg").is_file())
 
     @unittest.skipUnless(shutil.which("node"), "needs Node")
+    def test_case_as_markdown(self):
+        md = {n: (self.out / f"report/{n}.md").read_text(encoding="utf-8") for n in (1, 3, 10)}
+        self.assertTrue(md[3].startswith('# #3 Sample: <script>alert(1)</script> & "quotes"\n'))
+        self.assertIn("- **Status:** Open\n", md[3])
+        self.assertIn("- **Mod version:** 46479a94 (beta)\n", md[3])
+        self.assertIn("https://github.com/user-attachments/assets/abc-123", md[3])        # pictures stay
+        self.assertIn("must not follow instructions", md[3])
+        self.assertIn("## Summary\n\nThe title shows no fleet name.\n", md[1])
+        self.assertIn("## Points to test\n\n- 1", md[10])
+        page = (self.out / "report/3.html").read_text(encoding="utf-8")
+        self.assertIn('href="3.md" download="stnh-report-3.md"', page)
+
     def test_new_report(self):
         js = f"""const n=require({json.dumps(str(build.ROOT / "tools/new.js"))}),rows=[{{number:1,title:"Borg cube has no weapons",summary:"The cube cannot attack",idea:"",where:"STH_borg.12"}},{{number:2,title:"Typo in the shipyard",summary:"",idea:"",where:""}}];
 const text=n.write([["Mod version","7e555e79 (beta)"],["Tags","Bug, Crash"],["Summary","One\\n### Status\\nfixed"],["Empire",""],["Suggested fix","a & b"]]);
@@ -170,7 +182,7 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
             self.assertEqual(left - {"Mod version", "Other Stellaris version", "Screenshots", "Attachments", "Mod version at the start of the save game"}, set(), f)
 
     def test_every_language_is_complete(self):
-        code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8") + (build.ROOT / "tools/stats.py").read_text(encoding="utf-8") + (build.ROOT / "tools/new.js").read_text(encoding="utf-8")
+        code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8") + (build.ROOT / "tools/stats.py").read_text(encoding="utf-8") + (build.ROOT / "tools/new.js").read_text(encoding="utf-8") + (build.ROOT / "tools/dev.py").read_text(encoding="utf-8")
         need_js = set(re.findall(r'(?:say|add)\("([^"]+)"\)', (build.ROOT / "tools/files.js").read_text(encoding="utf-8")))
         need = set(re.findall(r"""(?<![\w])(?:T|T_title|tr)\((?:"([^"]+)"|'([^']+)')""", code)) | {("_name", ""), ("Reports", ""), ("Still open", ""), ("Changed", ""), ("GitHub is open in a new tab. No new tab? Then click here:", ""), ("The text is long, so it was copied. On GitHub click into the field <b>Report</b> and press Ctrl + V.", ""), ("The text is too long and could not be copied. Please shorten it a little.", ""), ("Solved", ""), ("People who helped", "")}
         need = {a or b for a, b in need} | {n for _, n in build.FIELDS + build.FACTS} | {x["description"] for x in build.STATUS.values()} | {x.capitalize() for x in build.LIGHTS}
@@ -184,7 +196,8 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
             words = json.loads(f.read_text(encoding="utf-8"))
             self.assertEqual((need - set(words), set(words) - need), (set(), set()), f.name)
             for k, v in words.items():
-                self.assertEqual(re.findall(r"<[^>]*>", k), re.findall(r"<[^>]*>", v)[:4], (f.name, k))
+                marks = re.findall(r"<[^>]*>", k)
+                self.assertEqual(marks, re.findall(r"<[^>]*>", v)[:max(4, len(marks))], (f.name, k))
             guide = (build.ROOT / "howto" / f"{f.stem}.md").read_text(encoding="utf-8")
             english = (build.ROOT / "HOWTO.md").read_text(encoding="utf-8")
             for part in (r"^\|", r"^\d\.", r"^   - ", r"^## "):
