@@ -8,8 +8,10 @@ import os
 import re
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
+import form
 import plans
 import stats
 
@@ -154,7 +156,7 @@ def report(issue: dict) -> dict:
             "status": status, "light": STATUS[status]["light"], "tags": [x["name"][5:] for x in issue.get("labels", []) if x["name"].startswith("tag: ")] or tags_in(issue.get("body") or ""),
             "edition": edition if edition in EDITION else "", "mod_version": pick(version, "other mod version")[:60], "game_version": pick(s.get("stellaris version", ""), "other stellaris version")[:30],
             "fixed_in": s.get("fixed in", "")[:60] if status in ("fixed", "fixed in dev", "pending beta testing") else "", "closed": (issue.get("closed_at") or "")[:10] if closed else "",
-            "reporter": s["reported by"][:60] if bot and s.get("reported by") else login, "bot": bot, "created": s["reported on"] if bot and DATE.match(s.get("reported on", "")) else issue["created_at"][:10], "updated": issue["updated_at"][:10],
+            "reporter": s["reported by"][:60] if bot and s.get("reported by") else login, "bot": bot, "at": [issue["created_at"], issue["updated_at"]], "created": s["reported on"] if bot and DATE.match(s.get("reported on", "")) else issue["created_at"][:10], "updated": issue["updated_at"][:10],
             "comments": issue.get("comments", 0), "too": (issue.get("reactions") or {}).get("+1", 0), "history": way, "again": retests(issue, way) if kind == "bug" else [], "points": plans.read(s.get("points", ""), issue.get("notes", [])) if kind == "test plan" else [], "url": issue["html_url"],
             "discord": s.get("discord", "") if DISCORD.match(s.get("discord", "")) else "",
             **{k: s.get(n.lower(), "") for k, n in FIELDS + FACTS},
@@ -184,6 +186,10 @@ def pictures(s: str) -> list[str]:
     return [u for m in IMAGE.finditer(s) if SAFE_IMAGE.match(u := m[1] or m[2])]
 
 
+def first_picture(r: dict) -> str:
+    return next(iter(pictures("\n".join(r[k] for k in ("images", "problem", "summary", "now", "idea")))), "")
+
+
 def text(s: str) -> str:
     """User text as HTML: everything escaped, only code, bold, line breaks and GitHub images survive."""
     out = ""
@@ -210,7 +216,8 @@ h1{margin:12px 0 8px;font-size:1.55rem;line-height:1.3;overflow-wrap:anywhere}h2
 input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);max-width:100%}#find{flex:1 1 260px}.bad{border-color:#d1242f}label.rx{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--light);border-radius:10px;box-shadow:var(--sh);padding:12px 16px;margin:10px 0;text-decoration:none;color:inherit}.item:hover{border-color:var(--acc);border-left-color:var(--light)}
 .item b.t{overflow-wrap:anywhere;font-size:1.04rem}.item .side{grid-row:1/3;grid-column:2;text-align:right;white-space:nowrap;color:var(--mut);font-size:.9rem}.item .say{grid-column:1;color:var(--mut);overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow-wrap:anywhere}.item .meta{grid-column:1/3;margin-top:4px}.item.pic{grid-template-columns:1fr auto 104px}.item .thumb{grid-row:1/4;grid-column:3;align-self:center;width:104px;height:72px;object-fit:cover;margin:0;background:var(--soft)}
-#list.rank{counter-reset:r}.rank .item:not([hidden]) b.t:before{counter-increment:r;content:counter(r) ". ";color:var(--mut)}
+#list.rank{counter-reset:r}.fresh{background:var(--acc);color:var(--card);border-radius:6px;padding:1px 7px;font-size:.8rem;font-weight:700}
+.rank .item:not([hidden]) b.t:before{counter-increment:r;content:counter(r) ". ";color:var(--mut)}
 .tag{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:0 9px;font-size:.85rem;margin:2px 6px 2px 0;white-space:nowrap}.warn{border-style:dashed;border-color:var(--mut)}
 .light{background:var(--light);border-color:var(--light);color:#fff;font-weight:600}.l-new{--light:#b34700}.l-seen{--light:#f2c200}.l-question{--light:#1f3fa8}.l-in-progress{--light:#7cc8f5}.l-solved{--light:#1a7f37}.l-rejected{--light:#8c1c3a}.l-duplicate{--light:#6b747d}
 .light.l-seen,.light.l-in-progress{color:#1b1f24}.lights{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.lights button{font:inherit;font-weight:600;padding:6px 14px;border:0;border-radius:99px;cursor:pointer}.lights button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}.lights button.none{opacity:.5}
@@ -245,9 +252,13 @@ def T_title(s: str) -> str:
     return f'title="{html.escape(s, quote=True)}" data-tt="{html.escape(s, quote=True)}"'
 
 
-def shell(title: str, body: str, repo: str, up: str = "") -> str:
+def shell(title: str, body: str, repo: str, up: str = "", path: str = "", about: str = "Bugs and suggestions for Star Trek New Horizons", image: str = "", color: str = "#14224a") -> str:
+    """The rest is for the preview when somebody shares the link: path of the page, text, picture, colour of the stripe on Discord."""
+    here = site(repo)
+    card = {"og:type": "website", "og:site_name": "STNH Reports", "og:title": title, "og:description": about, "og:url": here + path, "og:image": image or here + "preview.jpg"}
+    head = "".join(f'<meta property="{k}" content="{html.escape(v, quote=True)}">' for k, v in card.items()) + f'<meta name="description" content="{html.escape(about, quote=True)}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="{color}">'
     gh = f"https://github.com/{html.escape(repo, quote=True)}"
-    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><script src="{up}lang.js"></script><script>{LANG_SCRIPT};{THEME}</script>'
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>{head}<link rel="icon" href="{up}icon.svg" type="image/svg+xml"><script src="{up}lang.js"></script><script>{LANG_SCRIPT};{THEME}</script>'
             f'<link rel="stylesheet" href="{up}style.css"><link rel="alternate" type="application/atom+xml" title="STNH Reports" href="{up}feed.xml"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports{T("Bugs and suggestions for Star Trek New Horizons", "small")}</a>'
             f'<nav><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#sort=urgent">{T("Most urgent")}</a><a href="{up}versions.html">{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button><a class="go" href="{gh}/issues/new/choose">{T("New report")}</a></nav></div></header><main>{body}</main><footer class="foot"><a href="{up}stats.html">{T("Numbers and thanks")}</a><a href="{up}files.html">{T("Files for your report")}</a><a href="{up}feed.xml" {T_title("Put this address into a feed reader. It tells you about new and solved reports.")}>{T("Subscribe (feed)")}</a></footer></body></html>')
 
@@ -274,19 +285,23 @@ def tags(r: dict) -> str:
 
 
 SCRIPT = r"""const q=i=>document.getElementById(i),S=["status","tag","kind","edition","version","stellaris","reporter","sort"],L=document.querySelectorAll(".lights button"),I=[...document.querySelectorAll(".item")];let light="";
+// New for you: what came after the last visit. A visit ends half an hour after the last look, so the marks do not vanish on the way back from a report
+let base="";const built=q("list").dataset.built;try{const o=JSON.parse(localStorage.getItem("visit")||"{}"),now=Date.now();base=!o.at?built:now-o.at>18e5?o.seen:o.base;localStorage.setItem("visit",JSON.stringify({base,seen:built,at:now}))}catch{}
+let news=0;for(const e of I){const[made,last]=e.dataset.at.split(" "),x=!base?"":made>base?"New":last>base?"Changed":"";e.dataset.news=x;if(x){news++;const b=document.createElement("span");b.className="fresh";b.dataset.t=b.textContent=x;e.querySelector(".t").prepend(b," ")}}
+q("news").lastElementChild.textContent=news;if(news)q("news").hidden=false;
 // Reports nobody works on yet stand above those in progress. 0 = solved, rejected, or a test plan
 const urgent=e=>{const d=e.dataset,open=["new","seen","question"].includes(d.light);if(d.kind==="test plan"||!open&&d.light!=="in progress")return 0;return(open?1000:1)+(d.tag.split("|").includes("Crash")?10:0)+3*d.too+5*d.still+Math.min(5,d.comments)+Math.min(8,Math.max(0,Math.floor((Date.now()-Date.parse(d.created))/6048e5)))};
 function f(){const t=q("find").value,r=q("rx").checked;let test,bad=false;if(r){try{const x=new RegExp(t,"i");test=s=>x.test(s)}catch{bad=true;test=()=>true}}else{const w=t.toLowerCase().split(/\s+/).filter(Boolean);test=s=>w.every(x=>s.toLowerCase().includes(x))}
-const k=q("sort").value,hot=k==="urgent";let n=0;const c={};for(const e of I){const d=e.dataset,base=test(d.find)&&S.every(s=>s==="sort"||!q(s).value||(s==="tag"?d.tag.split("|").includes(q(s).value):d[s]===q(s).value))&&(!q("old").checked||d.old==="1")&&(!hot||urgent(e));if(base)c[d.light]=(c[d.light]||0)+1;const ok=base&&(!light||d.light===light);e.hidden=!ok;n+=ok}
+const k=q("sort").value,hot=k==="urgent";let n=0;const c={};for(const e of I){const d=e.dataset,base=test(d.find)&&S.every(s=>s==="sort"||!q(s).value||(s==="tag"?d.tag.split("|").includes(q(s).value):d[s]===q(s).value))&&(!q("old").checked||d.old==="1")&&(!q("fresh").checked||d.news)&&(!hot||urgent(e));if(base)c[d.light]=(c[d.light]||0)+1;const ok=base&&(!light||d.light===light);e.hidden=!ok;n+=ok}
 for(const b of L){const x=c[b.dataset.light]||0;b.setAttribute("aria-pressed",b.dataset.light===light);b.classList.toggle("none",!x);b.lastElementChild.textContent=x}
 const v=e=>k==="number"?0:hot?urgent(e):k==="updated"?Date.parse(e.dataset.updated):+e.dataset[k];q("list").append(...[...I].sort((a,b)=>v(b)-v(a)||b.dataset.number-a.dataset.number));
 q("list").classList.toggle("rank",hot);q("why").hidden=!hot;q("find").classList.toggle("bad",bad);q("count").textContent=(bad?tr("This pattern is not valid.")+" ":"")+tr("Reports")+": "+n;
-const h=new URLSearchParams();if(t)h.set("find",t);if(r)h.set("rx",1);if(q("old").checked)h.set("old",1);if(light)h.set("light",light);for(const s of S)if(q(s).value&&q(s).value!=="number")h.set(s,q(s).value);q("reset").hidden=!h.size;try{history.replaceState(null,"",h.size?"#"+h:location.pathname+location.search)}catch{}}
-function load(){const h=new URLSearchParams(location.hash.slice(1));q("find").value=h.get("find")||"";q("rx").checked=h.has("rx");q("old").checked=h.has("old");light=[...L].some(b=>b.dataset.light===h.get("light"))?h.get("light"):"";for(const s of S){q(s).value=h.get(s)||(s==="sort"?"number":"");if(q(s).selectedIndex<0)q(s).selectedIndex=0}f()}
-for(const i of ["find","rx","old",...S])q(i).addEventListener("input",f);for(const b of L)b.addEventListener("click",()=>{light=light===b.dataset.light?"":b.dataset.light;f()});q("reset").addEventListener("click",()=>{location.hash="";load()});addEventListener("hashchange",load);addEventListener("spoken",f);load()"""
+const h=new URLSearchParams();if(t)h.set("find",t);if(r)h.set("rx",1);if(q("old").checked)h.set("old",1);if(q("fresh").checked)h.set("fresh",1);if(light)h.set("light",light);for(const s of S)if(q(s).value&&q(s).value!=="number")h.set(s,q(s).value);q("reset").hidden=!h.size;try{history.replaceState(null,"",h.size?"#"+h:location.pathname+location.search)}catch{}}
+function load(){const h=new URLSearchParams(location.hash.slice(1));q("find").value=h.get("find")||"";q("rx").checked=h.has("rx");q("old").checked=h.has("old");q("fresh").checked=h.has("fresh");if(h.has("fresh"))q("news").hidden=false;light=[...L].some(b=>b.dataset.light===h.get("light"))?h.get("light"):"";for(const s of S){q(s).value=h.get(s)||(s==="sort"?"number":"");if(q(s).selectedIndex<0)q(s).selectedIndex=0}f()}
+for(const i of ["find","rx","old","fresh",...S])q(i).addEventListener("input",f);for(const b of L)b.addEventListener("click",()=>{light=light===b.dataset.light?"":b.dataset.light;f()});q("reset").addEventListener("click",()=>{location.hash="";load()});addEventListener("hashchange",load);addEventListener("spoken",f);load()"""
 
 
-def index(rows: list[dict], repo: str) -> str:
+def index(rows: list[dict], repo: str, built: str = "") -> str:
     esc = lambda s: html.escape(s, quote=True)
     choice = lambda name, values, own=False: f'<select id="{name}" aria-label="{name}">{T("All: " + name.replace("stellaris", "Stellaris"), "option").replace("<option", '<option value=""', 1)}' + "".join(f'<option value="{esc(v)}"{" data-t=" + chr(34) + esc(t) + chr(34) if own else ""}>{esc(t)}</option>' for v, t in values) + "</select>"
     same = lambda values: [(v, v) for v in values]
@@ -294,18 +309,19 @@ def index(rows: list[dict], repo: str) -> str:
     lights = "".join(f'<button type="button" class="light l-{css(x)}" data-light="{x}" aria-pressed="false">{SYMBOL[x]} {T(x.capitalize())} <span>{sum(r["light"] == x for r in rows)}</span></button>' for x in LIGHTS)
     find = lambda r: " ".join([r["title"], *(r[k] for k in ("summary", "cause", "idea", "where", "recent_event", "empire", "fixed_in")), *r["tags"], f'#{r["number"]}'])
     count = lambda n, sign, word: f'<span {T_title(word)}>{sign} {n}</span>' if n else ""
-    shot = lambda r: "".join(f'<img class="thumb" loading="lazy" alt="" src="{esc(u)}">' for u in pictures("\n".join(r[k] for k in ("images", "problem", "summary", "now", "idea")))[:1])
+    shot = lambda r: f'<img class="thumb" loading="lazy" alt="" src="{esc(first_picture(r))}">' if first_picture(r) else ""
     items = "".join(f'<a class="item{" pic" if shot(r) else ""} l-{css(r["light"])}" href="report/{r["number"]}.html" data-light="{r["light"]}" data-status="{r["status"]}" data-tag="{esc("|".join(r["tags"]))}" data-kind="{r["kind"]}" data-edition="{r["edition"]}" '
-                    f'data-version="{esc(r["mod_version"])}" data-stellaris="{esc(r["game_version"])}" data-reporter="{esc(r["reporter"])}" data-old="{"1" if r.get("old_version") else ""}" data-number="{r["number"]}" data-created="{r["created"]}" data-still="{sum(a["works"] is False for a in r["again"])}" data-updated="{r["updated"]}" data-too="{r["too"]}" data-comments="{r["comments"]}" '
+                    f'data-version="{esc(r["mod_version"])}" data-stellaris="{esc(r["game_version"])}" data-reporter="{esc(r["reporter"])}" data-old="{"1" if r.get("old_version") else ""}" data-number="{r["number"]}" data-created="{r["created"]}" data-at="{" ".join(r["at"])}" data-still="{sum(a["works"] is False for a in r["again"])}" data-updated="{r["updated"]}" data-too="{r["too"]}" data-comments="{r["comments"]}" '
                     f'data-find="{esc(find(r))}"><b class="t">{esc(r["title"])}</b><span class="side">{" ".join(x for x in (count(r["too"], "👍", "People who have this too"), count(r["comments"], "💬", "Notes")) if x)}</span>'
                     f'<span class="say">{esc(" ".join((r["summary"] or r["idea"]).split())[:240])}</span><span class="meta">{tags(r)}</span>{shot(r)}</a>' for r in rows)
     return shell("STNH Reports", f'''<div class="lights" role="group" aria-label="Traffic light">{lights}</div>
 <div class="bar"><input id="find" type="search" placeholder="Words from title, event ID, key …" data-tp="Words from title, event ID, key …" aria-label="Search"><label class="rx" title="e.g. STH_(borg|undine)\\.\\d+"><input id="rx" type="checkbox">RegEx</label>
 {choice("status", [(n, x["show"]) for n, x in STATUS.items()])}{choice("tag", same(TAGS))}{choice("kind", [("bug", "Bug reports"), ("suggestion", "Suggestions"), ("test plan", "Test plans")], True)}{choice("edition", same(EDITION))}{choice("version", uniq("mod_version"))}{choice("stellaris", uniq("game_version"))}{choice("reporter", uniq("reporter"))}
-<label class="rx" {T_title("There is a newer version. Does it still happen?")}><input id="old" type="checkbox">{T("Please check again")}</label></div>
+<label class="rx" {T_title("There is a newer version. Does it still happen?")}><input id="old" type="checkbox">{T("Please check again")}</label>
+<label class="rx" id="news" {T_title("New or changed since your last visit")} hidden><input id="fresh" type="checkbox">{T("New for you")} <b></b></label></div>
 <div class="line"><p class="mut" id="count" aria-live="polite">Reports: {len(rows)}</p><button class="plain" id="reset" type="button" hidden>{T("Reset filters")}</button><select id="sort" aria-label="Sort">{"".join(T(t, "option").replace("<option", f'<option value="{v}"', 1) for v, t in (("number", "Newest first"), ("updated", "Last changed"), ("too", "Most 👍"), ("comments", "Most notes"), ("urgent", "Most urgent")))}</select></div>
 <p class="mut" id="why" hidden>{T("Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.")}</p>
-<div id="list">{items}</div><script>{SCRIPT}</script>''', repo)
+<div id="list" data-built="{built}">{items}</div><script>{SCRIPT}</script>''', repo)
 
 
 def link(r: dict, up: str = "") -> str:
@@ -344,7 +360,7 @@ def versions_page(rows: list[dict], versions: dict, repo: str) -> str:
                 out += section(f'{html.escape(v)} <span class="tag">{e}</span>', solved, (f'<p><a href="index.html#{html.escape(urllib.parse.urlencode({"version": v, "edition": e}), quote=True)}">{T("Reported in this version")}: {len(new)}</a></p>' if new else ""), f"Fixed in {v} ({e})")
     if rest := [r for r in rows if r["light"] == "solved" and not (r["fixed_in"] and r["edition"])]:
         out += section(T("Solved, version not given"), rest, head="Fixed")
-    return shell("Versions · STNH Reports", f'<h1>{T("Versions")}</h1><p class="mut">{T("What was solved and what was reported, version by version.")}</p>{out or "<p>" + T("Nothing yet.") + "</p>"}<script>{COPY}</script>', repo)
+    return shell("Versions · STNH Reports", f'<h1>{T("Versions")}</h1><p class="mut">{T("What was solved and what was reported, version by version.")}</p>{out or "<p>" + T("Nothing yet.") + "</p>"}<script>{COPY}</script>', repo, path="versions.html", about="What was solved and what was reported, version by version.")
 
 
 def files_page(repo: str) -> str:
@@ -355,7 +371,7 @@ def files_page(repo: str) -> str:
 <p><b>{T("Crash folder")}</b><br><span class="mut">Documents/Paradox Interactive/Stellaris/crashes/stellaris_…</span><br><input type="file" id="folder" webkitdirectory></p><p id="state" role="status" data-t=""></p><ul class="short" id="list"></ul>
 <div id="done" hidden><h2>2. {T("Download the new file")}</h2><p><a class="big" id="get"></a></p><h2>3. {T("Drag it into your report")}</h2><p>{T("Use the field <b>Attachments</b>, or a note if the report is already there.")}</p></div></section>
 <p class="mut">{T("In the report everybody can download the file. The page finds user names in paths, mail addresses, Steam numbers and the names of the players. Names that you typed yourself, for example for your empire, stay in it.")}</p>
-<p class="mut">{T("For developers: unpack the .zip and put the .sav into a folder in <b>save games</b>.")}</p><script src="files.js"></script>''', repo)
+<p class="mut">{T("For developers: unpack the .zip and put the .sav into a folder in <b>save games</b>.")}</p><script src="files.js"></script>''', repo, path="files.html", about="Takes names out of save games, logs and crash folders, in your browser.")
 
 
 def page(r: dict, repo: str = "owner/stnh-reports", by: dict | None = None) -> str:
@@ -379,11 +395,14 @@ def page(r: dict, repo: str = "owner/stnh-reports", by: dict | None = None) -> s
     ask = {"bug": "Do you have this too? Give it a 👍 there.", "suggestion": "Do you like it? Give it a 👍 there."}.get(r["kind"], "")
     body += (f'<section><h2>{T("Notes")}</h2>{notes or "<p class=mut>" + T("None yet.") + "</p>"}<p><a href="{esc(r["url"])}">{T("Write a note on GitHub")}</a>. {T(ask) if ask else ""}{f" 👍 {r['too']}" if r["too"] else ""}</p>'
              + (f'<p>{T("Tested again? Write <b>works now</b> or <b>still there</b>, with the version if you like.")}</p>' if r["kind"] == "bug" else "") + "</section>")
+    status = STATUS[r["status"]]
+    about = " · ".join(x for x in (status["show"], ", ".join(r["tags"]), " ".join((r["mod_version"], r["edition"])).strip()) if x) + "\n" + " ".join(IMAGE.sub("", r["summary"] or r["idea"]).split())[:240]
     return shell(f'#{r["number"]} {r["title"]}', f'<p><a href="../index.html">← {T("All reports")}</a></p><h1>{html.escape(r["title"])}</h1><p>{tags(r)}</p>{body}'
-                 f'<p><a href="{html.escape(r["url"], quote=True)}">{T("Open on GitHub")}</a> {discord}</p>', repo, "../")
+                 f'<p><a href="{html.escape(r["url"], quote=True)}">{T("Open on GitHub")}</a> {discord}</p>', repo, "../", f'report/{r["number"]}.html', about, first_picture(r), "#" + status["color"])
 
 
-def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None) -> list[dict]:
+def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None, built: str = "") -> list[dict]:
+    """built: the time when the reports were read, as GitHub writes it."""
     rows = sorted((report(i) for i in issues), key=lambda r: -r["number"])
     versions = json.loads((ROOT / "versions.json").read_text(encoding="utf-8")) if versions is None else versions
     connect(rows, versions)
@@ -394,11 +413,16 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     (out / "flags").mkdir(exist_ok=True)
     for f in (ROOT / "lang").glob("*.svg"):
         (out / "flags" / f.name).write_bytes(f.read_bytes())
-    (out / "style.css").write_text(CSS + "\n" + stats.CSS, encoding="utf-8")
-    (out / "index.html").write_text(index(rows, repo), encoding="utf-8")
+    (out / "style.css").write_text("\n".join((CSS, stats.CSS, form.CSS)), encoding="utf-8")
+    (out / "index.html").write_text(index(rows, repo, built), encoding="utf-8")
     (out / "files.html").write_text(files_page(repo), encoding="utf-8")
     (out / "files.js").write_text((ROOT / "tools/files.js").read_text(encoding="utf-8"), encoding="utf-8")
-    (out / "stats.html").write_text(shell("Numbers and thanks · STNH Reports", stats.page(rows, T), repo), encoding="utf-8")
+    for f in (ROOT / "assets").iterdir():
+        (out / f.name).write_bytes(f.read_bytes())
+    offered = [f"{v} ({e})" for e in EDITION for v in versions.get(e, [])[:10]] + [f"other ({e})" for e in EDITION]
+    (out / "new.html").write_text(shell("New report · STNH Reports", form.page(versions, repo, T, TAGS, ROOT, offered), repo, path="new.html", about="Report a bug or make a suggestion"), encoding="utf-8")
+    (out / "new.js").write_text((ROOT / "tools/new.js").read_text(encoding="utf-8"), encoding="utf-8")
+    (out / "stats.html").write_text(shell("Numbers and thanks · STNH Reports", stats.page(rows, T), repo, path="stats.html", about="Numbers and thanks"), encoding="utf-8")
     (out / "feed.xml").write_text(stats.feed(rows, site(repo)), encoding="utf-8")
     (out / "versions.html").write_text(versions_page(rows, versions, repo), encoding="utf-8")
     (out / "index.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -417,5 +441,6 @@ if __name__ == "__main__":
     a.add_argument("--sample")
     a.add_argument("--out", default="site")
     a = a.parse_args()
+    built = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     data = json.loads(Path(a.sample).read_text(encoding="utf-8")) if a.sample else fetch(a.repo, os.environ.get("GITHUB_TOKEN", ""), notes=True)
-    print(len(build(data, a.repo, Path(a.out))), "reports")
+    print(len(build(data, a.repo, Path(a.out), built=built)), "reports")

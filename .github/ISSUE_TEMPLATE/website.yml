@@ -1,0 +1,20 @@
+name: Report from the website (trial)
+description: This one is filled in by the page "New report" of STNH Reports. For a report by hand, please use one of the others.
+title: "[Bug] "
+labels: ["status: open"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This repository is public.** Please do not post real names or paths that contain your user name.
+        Everything is already filled in. Add pictures and files if you have some, then click **Create**.
+  - type: textarea
+    id: report
+    attributes: {label: Report, description: "Filled in by the page. Is it empty? Then click into it and press Ctrl + V."}
+    validations: {required: true}
+  - type: textarea
+    id: images
+    attributes: {label: Screenshots, description: "Click into this field and press Ctrl + V, or drag images into it."}
+  - type: textarea
+    id: attachments
+    attributes: {label: Attachments, description: "Logs, save games and crash folders: https://spock55000.github.io/stnh-reports/files.html takes the names out first. Then drag the new .zip into this field."}

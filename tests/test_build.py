@@ -136,10 +136,43 @@ class Build(unittest.TestCase):
         self.assertEqual(build.announce("Fixed in v1 (beta)", [r(1, "fixed", "STH_a @everyone\n**x** [y](z)"), r(2, "pending beta testing", "b")], "Spock55000/stnh-reports"),
                          "**Fixed in v1 (beta)**\n- STH\\_a @\u200beveryone \\*\\*x\\*\\* \\[y\\](z) (#1)\n\n**Please test**\n- b (#2)\n\nAll reports: <https://spock55000.github.io/stnh-reports/versions.html>")
 
+    def test_preview(self):
+        page = (self.out / "report/3.html").read_text(encoding="utf-8")
+        self.assertIn('<meta property="og:title" content="#3 Sample: &lt;script&gt;', page)
+        self.assertIn('<meta property="og:image" content="https://github.com/user-attachments/assets/abc-123">', page)
+        self.assertIn('<meta property="og:url" content="https://owner.github.io/stnh-reports/report/3.html">', page)
+        self.assertIn('content="Open · Bug, Event · 46479a94 beta\n', page)
+        self.assertIn("https://owner.github.io/stnh-reports/preview.jpg", (self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertTrue((self.out / "preview.jpg").is_file() and (self.out / "icon.svg").is_file())
+
+    @unittest.skipUnless(shutil.which("node"), "needs Node")
+    def test_new_report(self):
+        js = f"""const n=require({json.dumps(str(build.ROOT / "tools/new.js"))}),rows=[{{number:1,title:"Borg cube has no weapons",summary:"The cube cannot attack",idea:"",where:"STH_borg.12"}},{{number:2,title:"Typo in the shipyard",summary:"",idea:"",where:""}}];
+const text=n.write([["Mod version","7e555e79 (beta)"],["Tags","Bug, Crash"],["Summary","One\\n### Status\\nfixed"],["Empire",""],["Suggested fix","a & b"]]);
+console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12","typo","the and with from"].map(t=>n.like(rows,t).map(r=>r.number)),text,url:n.address("o/r","[Bug] a & b",text)}}))"""
+        got = json.loads(subprocess.run(["node", "-e", js], capture_output=True, check=True, encoding="utf-8").stdout)
+        self.assertEqual(got["like"], [[1], [1], [], []])
+        ask = dict(build.urllib.parse.parse_qsl(build.urllib.parse.urlsplit(got["url"]).query))
+        self.assertEqual((ask["template"], ask["title"], ask["report"]), ("website.yml", "[Bug] a & b", got["text"]))
+        form = (build.ROOT / ".github/ISSUE_TEMPLATE/website.yml").read_text(encoding="utf-8")
+        self.assertIn("id: report\n", form)
+        issue = {"number": 5, "title": ask["title"], "state": "open", "body": f"### Report\n\n{got['text']}\n\n### Screenshots\n\n_No response_", "created_at": "2026-12-26T10:00:00Z", "updated_at": "2026-12-26T10:00:00Z", "html_url": "", "labels": []}
+        r = build.report(issue)                              # the same as from the long form
+        self.assertEqual((r["mod_version"], r["edition"], r["tags"], r["status"], r["fix"], r["empire"]), ("7e555e79", "beta", ["Bug", "Crash"], "open", "a & b", ""))
+        self.assertIn("fixed", r["summary"])
+
+    def test_form_page_has_the_fields_of_the_forms(self):
+        page = (self.out / "new.html").read_text(encoding="utf-8")
+        names = {html.unescape(x) for x in re.findall(r'name="([^"]+)"', page)}
+        for f in ("bug_report", "suggestion"):
+            text = (build.ROOT / f".github/ISSUE_TEMPLATE/{f}.yml").read_text(encoding="utf-8")
+            left = set(re.findall(r"label: ([^,}\n]+)", text)) - names
+            self.assertEqual(left - {"Mod version", "Other Stellaris version", "Screenshots", "Attachments", "Mod version at the start of the save game"}, set(), f)
+
     def test_every_language_is_complete(self):
-        code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8") + (build.ROOT / "tools/stats.py").read_text(encoding="utf-8")
+        code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8") + (build.ROOT / "tools/stats.py").read_text(encoding="utf-8") + (build.ROOT / "tools/new.js").read_text(encoding="utf-8")
         need_js = set(re.findall(r'(?:say|add)\("([^"]+)"\)', (build.ROOT / "tools/files.js").read_text(encoding="utf-8")))
-        need = set(re.findall(r"""(?<![\w])(?:T|T_title|tr)\((?:"([^"]+)"|'([^']+)')""", code)) | {("_name", ""), ("Reports", ""), ("Still open", ""), ("Solved", ""), ("People who helped", "")}
+        need = set(re.findall(r"""(?<![\w])(?:T|T_title|tr)\((?:"([^"]+)"|'([^']+)')""", code)) | {("_name", ""), ("Reports", ""), ("Still open", ""), ("Changed", ""), ("Solved", ""), ("People who helped", "")}
         need = {a or b for a, b in need} | {n for _, n in build.FIELDS + build.FACTS} | {x["description"] for x in build.STATUS.values()} | {x.capitalize() for x in build.LIGHTS}
         for f in self.out.rglob("*.html"):
             need |= {html.unescape(x) for x in re.findall(r' data-t[tp]?="([^"]*)"', f.read_text(encoding="utf-8"))}
