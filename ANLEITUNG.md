@@ -82,6 +82,17 @@ Tester antworten mit einem Kommentar, eine Zeile je Punkt: `1.1 ok`, `1.1 bug no
 
 Es sind dieselben wie im Werkzeug und im Forum. Der Tester wählt sie im Formular, daraus werden von selbst Labels. Ändern kann man sie rechts bei **Labels**. Die Liste aller Tags und Status steht in `labels.json`.
 
+## Spielstände, Logs und Abstürze
+
+Die Seite [Dateien für deinen Bericht](https://spock55000.github.io/stnh-reports/files.html) nimmt Namen heraus und packt alles in eine `.zip` für den Bericht. Das geschieht im Browser, es wird nichts verschickt. Die Grenze von GitHub liegt bei 25 MB.
+
+- **Spielstände:** Die Spielernamen werden zu „Player 1“, „Player 2“ und so weiter. Zum Laden die `.zip` entpacken und die `.sav` in einen Ordner in `save games` legen.
+- **Logs:** Ersetzt werden Benutzernamen in Pfaden, E-Mail-Adressen, Steam-Nummern und die Namen von Audiogeräten.
+- **Abstürze:** Der neueste Ordner aus `Documents/Paradox Interactive/Stellaris/crashes`. `minidump.dmp` bleibt immer draußen: Das ist eine Kopie des Arbeitsspeichers, darin stehen Benutzername und Steam-Nummer.
+- Selbst eingegebene Namen, zum Beispiel für das Reich, bleiben stehen. Dateien, die sie nicht kennt, lässt die Seite weg.
+
+Hat ein neuer Bericht den Tag „Crash“, aber keinen Absturz-Ordner, bittet ein Kommentar von selbst darum. Erzwingen kann das Formular es nicht, dort kann kein Feld von einem Tag abhängen.
+
 ## Versionen im Formular
 
 Fassung und Version sind eine Auswahl, zum Beispiel `287b59 (release)` oder `7e555e79 (beta)`. So können sie nicht mehr voneinander abweichen.

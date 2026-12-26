@@ -22,7 +22,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from build import DONE, SIMILAR, STATUS, fetch, fetch_pages, kind_of, label, report, similar, status_name, tags_in
+from build import CRASH, DONE, SIMILAR, STATUS, fetch, fetch_pages, kind_of, label, report, similar, status_name, tags_in
 
 COMMAND = re.compile(r"^[ \t]*\**(status|fixed in)\**[ \t]*:[ \t]*\**[ \t]*(\S.*?)[ \t]*$", re.I | re.M)
 FIXED_IN = re.compile(r"^### +Fixed in[ \t]*\n.*?(?=^### |\Z)", re.I | re.M | re.S)
@@ -103,6 +103,16 @@ def hint(issues: list[dict], issue: dict) -> str:
     return f"{SIMILAR}\nThese reports name the same event or key. Is one of them the same problem?\n\n" + "\n".join(f"- #{r['number']}" for r in found) + "\n" if found else ""
 
 
+def ask_for_crash(issue: dict, repo: str) -> str:
+    """Comment for a crash without the crash folder. The form cannot make a field depend on a tag."""
+    if "Crash" not in report(issue)["tags"] or re.search(r"stellaris_\d{8}_|exception\.txt|\]\(https://github\.com/user-attachments/files/[^)]+\.zip\)", issue.get("body") or ""):
+        return ""
+    owner, name = repo.split("/")
+    return (f"{CRASH}\nThis is a crash, but the crash folder is missing. Please add it, without it a crash can hardly be found:\n\n1. Open [Files for your report](https://{owner.lower()}.github.io/{name}/files.html).\n"
+            "2. Under *Crash folder* choose the newest folder in `Documents/Paradox Interactive/Stellaris/crashes`.\n3. Drag the new `.zip` into a comment here.\n\n"
+            "The page takes out user names and leaves out `minidump.dmp`. Please do not upload that file, it can contain your account. No folder there? Then please add `error.log`.\n")
+
+
 def call(method: str, url: str, token: str, data: dict | None = None):
     req = urllib.request.Request(url, method=method, data=json.dumps(data).encode() if data is not None else None,
                                  headers={"Accept": "application/vnd.github+json", "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
@@ -153,8 +163,9 @@ def main():
         apply(plan("issues", {"action": "labeled", "label": {"name": "status: "}}, issue, trusted, latest))
     elif not count and event["action"] != "unlabeled":       # after “unlabeled” the new status may still be on its way
         apply(Change(add=["status: fixed" if issue["state"] == "closed" else "status: open"]))
-    if name == "issues" and event["action"] == "opened" and kind_of(issue) != "test plan" and (text := hint(fetch(repo, token), issue)):
-        call("POST", f"{url}/comments", token, {"body": text})
+    if name == "issues" and event["action"] == "opened" and kind_of(issue) != "test plan":
+        for text in filter(None, (hint(fetch(repo, token), issue), ask_for_crash(issue, repo))):
+            call("POST", f"{url}/comments", token, {"body": text})
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ It covers the **release** and the **beta**; the page can be filtered by edition.
 - **Questions and answers about this repository:** [convo](convo/README.md)
 - **For tools and AI:** `index.json` and `llms.txt` next to the overview page
 
-This repository is **public**. Do not post save games, real names, or paths that contain your user name.
+This repository is **public**. Do not post real names or paths that contain your user name. Save games, logs and crash folders: [this page](https://spock55000.github.io/stnh-reports/files.html) takes the names out first, it works in the browser and sends nothing. Never upload `minidump.dmp`.
 
 ## First setup (once)
 

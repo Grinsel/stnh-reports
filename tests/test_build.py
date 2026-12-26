@@ -1,9 +1,13 @@
 import html
+import io
 import json
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from datetime import datetime
 from pathlib import Path
 from unittest import mock
@@ -103,11 +107,12 @@ class Build(unittest.TestCase):
 
     def test_every_language_is_complete(self):
         code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8")
+        need_js = set(re.findall(r'(?:say|add)\("([^"]+)"\)', (build.ROOT / "tools/files.js").read_text(encoding="utf-8")))
         need = set(re.findall(r"""(?<![\w])(?:T|T_title|tr)\((?:"([^"]+)"|'([^']+)')""", code)) | {("_name", "")}
         need = {a or b for a, b in need} | {n for _, n in build.FIELDS + build.FACTS} | {x["description"] for x in build.STATUS.values()} | {x.capitalize() for x in build.LIGHTS}
         for f in self.out.rglob("*.html"):
             need |= {html.unescape(x) for x in re.findall(r' data-t[tp]?="([^"]*)"', f.read_text(encoding="utf-8"))}
-        need = {x for x in need if x != "All: "}
+        need = {x for x in need | need_js if x not in ("All: ", "")}
         files = sorted((build.ROOT / "lang").glob("*.json"))
         self.assertEqual(len(files), 6)
         for f in files:
@@ -298,6 +303,76 @@ class Versions(unittest.TestCase):
         self.assertEqual(got("### Mod version\n\nother (beta)\n\n### Other mod version\n\nabcdef12"), ("beta", "abcdef12"))
         self.assertEqual(got("### Edition\n\nrelease\n\n### Mod version\n\n7e555e79 (beta)"), ("beta", "7e555e79"))
         self.assertEqual(got("### Edition\n\nbeta\n\n### Mod version\n\n7e555e79"), ("beta", "7e555e79"))
+
+
+@unittest.skipUnless(shutil.which("node"), "needs Node.js")
+class Files(unittest.TestCase):
+    STATE = 'version="x"\nplayer=\n{\n\t{\n\t\tname="Jörg \\"J\\""\n\t\tcountry=0\n\t}\n \n\t{\n\t\tname="Shinzon"\n\t\tcountry=1\n\t}\n \n}\ntick=0\nleader={ name="Shinzon" }\nraw='.encode() + bytes(range(256)) * 900 + b"\n"
+
+    def clean(self, files, folder=False):
+        with tempfile.TemporaryDirectory() as d:
+            for i, v in enumerate(files.values()):
+                Path(d, str(i)).write_bytes(v)
+            js = """const fs=require("fs"),{clean,crashFolder}=require(process.argv[1]),d=process.argv[2],n=JSON.parse(process.argv[3]);let f=n.map((x,i)=>[x,new Blob([fs.readFileSync(d+"/"+i)])]);
+                if(process.argv[4])f=crashFolder(f);clean(f).then(async r=>{if(r.blob)fs.writeFileSync(d+"/new.zip",Buffer.from(await r.blob.arrayBuffer()));console.log(JSON.stringify([r.list,r.name]))})"""
+            p = subprocess.run(["node", "-e", js, str(build.ROOT / "tools/files.js"), d, json.dumps(list(files)), "x" if folder else ""], capture_output=True, encoding="utf-8")
+            rows, name = json.loads(p.stdout)
+            got = {}
+            if Path(d, "new.zip").exists():
+                with zipfile.ZipFile(Path(d, "new.zip")) as z:
+                    self.assertIsNone(z.testzip())
+                    got = {n: z.read(n) for n in z.namelist()}
+            return rows, name, got
+
+    def save(self, **files):
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
+            for k, v in files.items():
+                z.writestr(k, v)
+        return b.getvalue()
+
+    def test_only_the_player_names_change(self):
+        rows, name, got = self.clean({"Käse.sav": self.save(gamestate=self.STATE, meta=b"m\n")})
+        self.assertEqual((rows, name, list(got)), ([{"name": "Käse.sav", "names": ['Jörg \\"J\\"', "Shinzon"]}], "Käse.zip", ["Käse.sav"]))
+        with zipfile.ZipFile(io.BytesIO(got["Käse.sav"])) as z:
+            self.assertIsNone(z.testzip())
+            want = self.STATE.replace('"Jörg \\"J\\""'.encode(), b'"Player 1"').replace(b'"Shinzon"', b'"Player 2"', 1)
+            self.assertEqual({n: z.read(n) for n in z.namelist()}, {"gamestate": want, "meta": b"m\n"})
+
+    def test_unknown_files_are_left_out(self):
+        bad = {"a.sav": self.save(gamestate=b"tick=0\n", meta=b""), "b.sav": self.save(gamestate=self.STATE), "c.sav": self.save(gamestate=self.STATE, meta=b"", more=b""),
+               "d.sav": self.save(gamestate=self.STATE.replace(b"name=", b"called=", 1), meta=b""), "e.log": b"a\0b", "f.exe": b"x"}
+        self.assertEqual(self.clean(bad), ([{"name": n, "left": "unknown"} for n in bad], "a.zip", {}))
+
+    def test_names_in_logs(self):
+        log = ('[1] C:\\Users\\Jörg Müller\\Documents\\a.txt and "D:/Users/max"\r\nC:\\Users\\Public\\x /home/eva/.local Z:\\home\\eva\\x gfx/home/ship.dds\nUSERNAME=max id 76561190000000000 to a.b@c-d.org\n'
+               '[0] Audio device: Headphones of Max\nname="Fleet" @var = 3 v4.6.2')
+        want = ('[1] C:\\Users\\<user>\\Documents\\a.txt and "D:/Users/<user>"\r\nC:\\Users\\Public\\x /home/<user>/.local Z:\\home\\<user>\\x gfx/home/ship.dds\nUSERNAME=<user> id <steam id> to <mail>\n'
+                '[0] Audio device: <device>\nname="Fleet" @var = 3 v4.6.2')
+        big = log + "\n" + "x" * 70000 + "\n" + log * 3 + "\n"
+        rows, _, got = self.clean({"error.log": log.encode(), "game.log": big.encode(), "empty.log": b""})
+        self.assertEqual([r["found"] for r in rows], [8, 32, 0])
+        self.assertEqual((got["error.log"].decode(), got["empty.log"]), (want, b""))
+        self.assertEqual(got["game.log"].decode(), want + "\n" + "x" * 70000 + "\n" + want * 3 + "\n")
+
+    def test_crash_folder(self):
+        new, old = "crashes/stellaris_20261220_204156/", "crashes/stellaris_20261101_101010/"
+        rows, name, got = self.clean({old + "meta.yml": b"old", new + "meta.yml": b"Store: steam\n", new + "settings.txt": b'\tx=1\nname="Max"\n', new + "minidump.dmp": b"Max\0", "crashes/notes.txt": b"x"}, folder=True)
+        self.assertEqual(name, "stellaris_20261220_204156.zip")
+        self.assertEqual(got, {"stellaris_20261220_204156/meta.yml": b"Store: steam\n", "stellaris_20261220_204156/settings.txt": b'\tx=1\nname="Player"\n'})
+        self.assertEqual(rows[-1], {"name": "stellaris_20261220_204156/minidump.dmp", "left": "memory"})
+
+
+class Crash(unittest.TestCase):
+    def ask(self, tags, attachments):
+        body = f"### Tags\n\n{tags}\n\n### Attachments\n\n{attachments}"
+        return triage.ask_for_crash({"number": 1, "title": "[Bug] T", "state": "open", "user": {"login": "x"}, "labels": [], "body": body, "created_at": "2026-12-01T1", "updated_at": "2026-12-01T1", "html_url": ""}, "Spock55000/stnh-reports")
+
+    def test_only_a_crash_without_folder(self):
+        self.assertIn("(https://spock55000.github.io/stnh-reports/files.html)", self.ask("Bug, Crash", "_No response_"))
+        self.assertIn(build.CRASH, self.ask("Crash", "[error.log](https://github.com/user-attachments/files/1/error.log)"))
+        self.assertEqual(self.ask("Crash", "[a.zip](https://github.com/user-attachments/files/1/stellaris_20261220_204156.zip)"), "")
+        self.assertEqual(self.ask("Bug", "_No response_"), "")
 
 
 if __name__ == "__main__":

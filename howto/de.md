@@ -15,11 +15,12 @@ Du brauchst nur ein kostenloses GitHub-Konto.
    - **Problem:** nummerierte Schritte, danach was passiert
    - **Cause** (Ursache) und **Suggested fix** (Lösungsvorschlag): nur wenn du sie kennst
    - **Screenshots:** ins Feld klicken und **Strg + V** drücken
-   - **Attachments:** bitte `error.log` anhängen, bei Problemen mit Events auch `game.log`. Sie liegen in `Documents/Paradox Interactive/Stellaris/logs`. Vorher nachsehen, ob dein Benutzername darin steht.
-   - **Save game:** nur angeben, ob du einen Spielstand hast. Bitte nicht hochladen.
+   - **Attachments:** öffne [Dateien für deinen Bericht](https://spock55000.github.io/stnh-reports/files.html), wähle deine Dateien aus und zieh die neue `.zip` in das Feld. Die Seite nimmt Namen heraus. Wir brauchen `error.log`, bei Problemen mit Events auch `game.log`, beide aus `Documents/Paradox Interactive/Stellaris/logs`.
+   - **Absturz?** Dann brauchen wir den neuesten Ordner in `Documents/Paradox Interactive/Stellaris/crashes`, auf derselben Seite. Lade nie `minidump.dmp` hoch, darin kann dein Konto stehen.
+   - **Save game:** angeben, welche du hast. Schicken kannst du einen über dieselbe Seite.
 4. Klick auf **Create**. Nach ein bis zwei Minuten steht der Bericht in der Übersicht.
 
-**Alles hier ist öffentlich.** Keine Spielstände, keine echten Namen, keine Pfade mit deinem Benutzernamen.
+**Alles hier ist öffentlich.** Keine echten Namen, keine Pfade mit deinem Benutzernamen, Spielstände nur ohne Spielernamen.
 
 ## Was die Farben bedeuten
 

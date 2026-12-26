@@ -28,7 +28,7 @@ DATE = re.compile(r"\d{4}-\d\d-\d\d\Z")
 EVENT_ID = re.compile(r"(?<![\w./])[A-Za-z]\w*_\w+\.\d+\b(?!\.\w)")
 KEY = re.compile(r"(?<![\w./])(?!(?:has|is|any|every|random)_)[A-Za-z]+(?:_[A-Za-z0-9]+){2,}\b(?!\.(?:txt|yml|gui|gfx|csv|dds|log|md)\b|/)", re.I)
 COMMON = 3                                                   # a key in more reports than this says nothing about a report
-SIMILAR, REMINDER = "<!-- similar -->", "<!-- reminder -->"  # mark the comments of the bot, see triage.py and remind.py
+SIMILAR, REMINDER, CRASH = "<!-- similar -->", "<!-- reminder -->", "<!-- crash -->"  # mark the comments of the bot, see triage.py and remind.py
 KINDS = {"suggestion": "[Suggestion]", "test plan": "[Test plan]"}      # everything else is a bug report
 AGAIN = re.compile(r"^[ \t]*\**(works now|still there)\b\**[ \t.:,!-]*(?:in[ \t]+)?`?([0-9a-f]{6,12}\b)?", re.I | re.M)
 TO_TEST = ("fixed in dev", "pending beta testing", "fixed")
@@ -103,7 +103,7 @@ def kind_of(issue: dict) -> str:
 
 
 FIELDS = (("summary", "Summary"), ("problem", "Problem"), ("now", "Now"), ("idea", "Suggestion"), ("why", "Why"), ("cause", "Cause"), ("fix", "Suggested fix"), ("images", "Screenshots"))
-FACTS = (("where", "What / Where"), ("mode", "Game mode"), ("os", "OS"), ("map", "Map"), ("empire", "Empire"), ("year", "Year"), ("recent_action", "Recent action"), ("recent_event", "Recent event"),
+FACTS = (("where", "What / Where"), ("mode", "Game mode"), ("os", "OS"), ("store", "Store"), ("map", "Map"), ("empire", "Empire"), ("year", "Year"), ("recent_action", "Recent action"), ("recent_event", "Recent event"),
          ("save", "Save game"), ("save_start", "Mod version at the start of the save game"))
 
 
@@ -158,7 +158,7 @@ def report(issue: dict) -> dict:
             "discord": s.get("discord", "") if DISCORD.match(s.get("discord", "")) else "",
             **{k: s.get(n.lower(), "") for k, n in FIELDS + FACTS},
             "files": [{"name": m[1], "url": m[2]} for m in LINK.finditer(s.get("attachments", ""))],
-            "notes": [{"by": (c.get("user") or {}).get("login", ""), "team": c.get("author_association") in ("OWNER", "MEMBER", "COLLABORATOR"), "date": c["created_at"][:10], "text": c.get("body") or ""} for c in issue.get("notes", []) if not (c.get("body") or "").startswith((SIMILAR, REMINDER))]}
+            "notes": [{"by": (c.get("user") or {}).get("login", ""), "team": c.get("author_association") in ("OWNER", "MEMBER", "COLLABORATOR"), "date": c["created_at"][:10], "text": c.get("body") or ""} for c in issue.get("notes", []) if not (c.get("body") or "").startswith((SIMILAR, REMINDER, CRASH))]}
 
 
 def connect(rows: list[dict], versions: dict):
@@ -208,7 +208,7 @@ input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-r
 .light.l-seen,.light.l-in-progress{color:#1b1f24}.lights{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.lights button{font:inherit;font-weight:600;padding:6px 14px;border:0;border-radius:99px;cursor:pointer}.lights button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}.lights button.none{opacity:.5}
 .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.line p{margin:0 auto 0 0}.plain{font:inherit;background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:8px 0}
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:14px 18px;margin:14px 0}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
-ol.way{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}ol.way li:not(:last-child):after{content:"→";margin:0 4px;color:var(--mut)}.note{border-top:1px solid var(--line);padding:8px 0}.note:first-of-type{border:0}.point{border-top:1px solid var(--line);padding:10px 0}.point:first-of-type{border:0}.point p{margin:4px 0}ul.short{margin:4px 0;padding-left:20px}
+ol.way{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}ol.way li:not(:last-child):after{content:"→";margin:0 4px;color:var(--mut)}.note{border-top:1px solid var(--line);padding:8px 0}.note:first-of-type{border:0}.point{border-top:1px solid var(--line);padding:10px 0}.point:first-of-type{border:0}.point p{margin:4px 0}ul.short{margin:4px 0;padding-left:20px}#done h2{margin-top:18px}.big{display:inline-block;background:#ffb54d;color:#1b1f24;font-weight:600;padding:8px 16px;border-radius:8px;text-decoration:none}
 .text{white-space:pre-wrap;overflow-wrap:anywhere}code{background:var(--soft);padding:1px 4px;border-radius:4px}pre{background:var(--soft);padding:10px;border-radius:6px;overflow-x:auto;font-size:.88rem}img{max-width:100%;border-radius:6px;margin-top:8px}[hidden]{display:none!important}
 @media(max-width:600px){.top nav{margin-left:0}dl{grid-template-columns:1fr}dd{margin-bottom:6px}select{flex:1 1 40%}}"""
 
@@ -311,6 +311,17 @@ def versions_page(rows: list[dict], versions: dict, repo: str) -> str:
     return shell("Versions · STNH Reports", f'<h1>{T("Versions")}</h1><p class="mut">{T("What was solved and what was reported, version by version.")}</p>{out or "<p>" + T("Nothing yet.") + "</p>"}', repo)
 
 
+def files_page(repo: str) -> str:
+    """Takes names out of save games, logs and crash folders, see files.js."""
+    return shell("Files for your report · STNH Reports", f'''<h1>{T("Files for your report")}</h1><p>{T("Save games, logs and crash folders can contain names. This page takes them out and packs everything into one .zip.")}</p>
+<p><b>{T("Everything happens in your browser. The files are not sent anywhere, and the originals stay as they are.")}</b></p>
+<section><h2>1. {T("Choose your files")}</h2><p><b>{T("Save games and logs")}</b><br><span class="mut">Documents/Paradox Interactive/Stellaris/save games · …/logs/error.log, game.log</span><br><input type="file" id="files" accept=".sav,.log,.txt,.yml,.csv" multiple></p>
+<p><b>{T("Crash folder")}</b><br><span class="mut">Documents/Paradox Interactive/Stellaris/crashes/stellaris_…</span><br><input type="file" id="folder" webkitdirectory></p><p id="state" role="status" data-t=""></p><ul class="short" id="list"></ul>
+<div id="done" hidden><h2>2. {T("Download the new file")}</h2><p><a class="big" id="get"></a></p><h2>3. {T("Drag it into your report")}</h2><p>{T("Use the field <b>Attachments</b>, or a note if the report is already there.")}</p></div></section>
+<p class="mut">{T("In the report everybody can download the file. The page finds user names in paths, mail addresses, Steam numbers and the names of the players. Names that you typed yourself, for example for your empire, stay in it.")}</p>
+<p class="mut">{T("For developers: unpack the .zip and put the .sav into a folder in <b>save games</b>.")}</p><script src="files.js"></script>''', repo)
+
+
 def page(r: dict, repo: str = "owner/stnh-reports", by: dict | None = None) -> str:
     discord = f' · <a href="{html.escape(r["discord"], quote=True)}">Discord</a>' if r["discord"] else ""
     esc = lambda s: html.escape(s, quote=True)
@@ -346,6 +357,8 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     (out / "lang.js").write_text(f"window.STNH_LANG={json.dumps(words, ensure_ascii=False)}\n", encoding="utf-8")
     (out / "style.css").write_text(CSS, encoding="utf-8")
     (out / "index.html").write_text(index(rows, repo), encoding="utf-8")
+    (out / "files.html").write_text(files_page(repo), encoding="utf-8")
+    (out / "files.js").write_text((ROOT / "tools/files.js").read_text(encoding="utf-8"), encoding="utf-8")
     (out / "versions.html").write_text(versions_page(rows, versions, repo), encoding="utf-8")
     (out / "index.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "llms.txt").write_text("# STNH Reports\n\nBug reports for Star Trek New Horizons, written by testers. Full data: index.json\n\n"

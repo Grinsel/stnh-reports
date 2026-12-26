@@ -15,11 +15,12 @@ Você só precisa de uma conta gratuita no GitHub.
    - **Problem:** passos numerados e depois o que acontece
    - **Cause** (causa) e **Suggested fix** (correção sugerida): só se você souber
    - **Screenshots:** clique no campo e pressione **Ctrl + V**
-   - **Attachments:** anexe `error.log` e, em problemas com eventos, também `game.log`. Eles ficam em `Documents/Paradox Interactive/Stellaris/logs`. Verifique antes se o seu nome de usuário aparece neles.
-   - **Save game:** diga apenas se você tem um jogo salvo. Não o envie aqui.
+   - **Attachments:** abra [Arquivos para o seu relato](https://spock55000.github.io/stnh-reports/files.html), escolha os arquivos e arraste o novo `.zip` para o campo. A página remove os nomes. Precisamos de `error.log` e, em problemas com eventos, também de `game.log`, ambos de `Documents/Paradox Interactive/Stellaris/logs`.
+   - **O jogo travou?** Então precisamos da pasta mais recente de `Documents/Paradox Interactive/Stellaris/crashes`, na mesma página. Nunca envie `minidump.dmp`, ele pode conter a sua conta.
+   - **Save game:** diga quais você tem. Você pode enviar um pela mesma página.
 4. Clique em **Create**. Em um ou dois minutos o relato aparece na visão geral.
 
-**Tudo aqui é público.** Nada de jogos salvos, nomes reais ou caminhos com seu nome de usuário.
+**Tudo aqui é público.** Nada de nomes reais ou caminhos com seu nome de usuário; jogos salvos só sem nomes de jogadores.
 
 ## O que as cores significam
 

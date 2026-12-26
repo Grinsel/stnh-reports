@@ -52,7 +52,7 @@ def newest(known: dict, kind: str, value: str) -> dict:
 
 
 def options(v: dict) -> dict[str, list[str]]:
-    return {"mod": [f"{x} ({e})" for e in EDITION for x in v[e][:MOST]] + [f"{OTHER} ({e})" for e in EDITION], "game": v["game"][:MOST] + [OTHER], "tags": list(TAGS)}
+    return {"mod": [f"{x} ({e})" for e in EDITION for x in v[e][:MOST]] + [f"{OTHER} ({e})" for e in EDITION], "game": v["game"][:MOST] + [OTHER], "start": [f"{x} ({e})" for e in EDITION for x in v[e][:MOST]] + ["older"], "tags": list(TAGS)}
 
 
 def fill(form: str, opts: dict[str, list[str]]) -> str:

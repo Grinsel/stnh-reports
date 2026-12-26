@@ -13,11 +13,12 @@ You need a free GitHub account. That is all.
    - **Problem:** numbered steps, then what happens
    - **Cause** and **Suggested fix:** only if you know them
    - **Screenshots:** click into the field and press **Ctrl + V**
-   - **Attachments:** please add `error.log`, and `game.log` for problems with events. They are in `Documents/Paradox Interactive/Stellaris/logs`. Check them for your user name first.
-   - **Save game:** only say whether you have one. Do not upload it here.
+   - **Attachments:** open [Files for your report](https://spock55000.github.io/stnh-reports/files.html), choose your files and drag the new `.zip` into the field. The page takes names out. We need `error.log`, for problems with events also `game.log`, both from `Documents/Paradox Interactive/Stellaris/logs`.
+   - **Crash?** Then we need the newest folder in `Documents/Paradox Interactive/Stellaris/crashes`, on the same page. Never upload `minidump.dmp`, it can contain your account.
+   - **Save game:** say which ones you have. You can send one with the same page.
 4. Click **Create**. After a minute or two the report is on the overview page.
 
-**Everything here is public.** No save games, no real names, no paths with your user name.
+**Everything here is public.** No real names, no paths with your user name, save games only without player names.
 
 ## What the colours mean
 

@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **This repository is public.** Please do not post save games, real names, or paths that contain your user name.
+        **This repository is public.** Please do not post real names or paths that contain your user name. Save games, logs and crash folders: [this page](https://spock55000.github.io/stnh-reports/files.html) takes the names out first.
         Only the fields with a red star are required. Pictures: click into the field "Screenshots" and press Ctrl + V.
   - type: dropdown
     id: mod_version
@@ -30,7 +30,7 @@ body:
     id: tags
     attributes:
       label: Tags
-      description: The same tags as in the Discord forum. You can choose several.
+      description: The same tags as in the Discord forum. You can choose several. With "Crash" we need your crash folder, see Attachments.
       multiple: true
       options: ["Bug", "Crash", "Localization (Text)", "UI (Interface)", "Event", "Economy", "Generation (Map)", "3D (Models)", "2D (Icons)", "To be Categorized"]  # auto: tags
     validations: {required: true}
@@ -55,6 +55,12 @@ body:
     attributes:
       label: OS
       options: [Windows, Linux, macOS]
+  - type: dropdown
+    id: store
+    attributes:
+      label: Store
+      description: Where is your Stellaris from?
+      options: [Steam, GOG, Microsoft Store / Game Pass, other]
   - type: input
     id: map
     attributes: {label: Map, placeholder: "e.g. 1400+ Map, 3K Map"}
@@ -83,13 +89,19 @@ body:
     id: attachments
     attributes:
       label: Attachments
-      description: "Please add error.log if you can, and game.log for problems with events. You find them in Documents/Paradox Interactive/Stellaris/logs. Drag them into this field, at most 25 MB each, larger ones as .zip. Check them for your user name first. No save games."
+      description: |
+        Open https://spock55000.github.io/stnh-reports/files.html, choose your files and drag the new .zip into this field, at most 25 MB. The page takes names out in your browser.
+        **Crash:** the newest folder in `Documents/Paradox Interactive/Stellaris/crashes`. Never upload `minidump.dmp`, it can contain your account.
+        **Other bugs:** `error.log`, and `game.log` for problems with events, from `Documents/Paradox Interactive/Stellaris/logs`.
   - type: dropdown
     id: save
     attributes:
       label: Save game
-      description: Do not upload it here, everything is public. Just tell us which ones you have, we ask if we need one.
+      description: Which ones do you have? You can send one with the same page, see Attachments.
       options: [not available, from the start, from the end, from the start and the end]
-  - type: input
+  - type: dropdown
     id: save_start
-    attributes: {label: Mod version at the start of the save game, description: "Only if it differs from the version above."}
+    attributes:
+      label: Mod version at the start of the save game
+      description: Only if it differs from the version above.
+      options: ["287b59 (release)", "7e555e79 (beta)", "46479a94 (beta)", "2f84d094 (beta)", "older"]  # auto: start
