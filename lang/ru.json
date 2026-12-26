@@ -113,5 +113,13 @@
  "There is nothing to send.": "Отправлять нечего.",
  "The new file is larger than 25 MB, GitHub does not take it. Please choose fewer files.": "Новый файл больше 25 МБ, GitHub его не примет. Выберите меньше файлов.",
  "Done.": "Готово.",
- "Store": "Магазин"
+ "Store": "Магазин",
+ "Most urgent": "Самые срочные",
+ "Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Только открытые сообщения. Учитываются вылеты, 👍, <b>still there</b> (всё ещё есть), заметки и возраст. Сообщения, которые уже в работе, стоят в конце.",
+ "Text for Discord": "Текст для Discord",
+ "Copy": "Копировать",
+ "Copied": "Скопировано",
+ "Marked, now press Ctrl + C": "Выделено, теперь нажмите Ctrl + C",
+ "Discord takes 2000 characters per message, please send it in parts.": "Discord принимает 2000 символов в сообщении, отправьте частями.",
+ "Solved, version not given": "Решено, версия не указана"
 }

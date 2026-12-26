@@ -178,9 +178,13 @@ def similar(rows: list[dict], r: dict) -> list[dict]:
     return [x for x in rows if x["number"] != r["number"] and main(x) & main(r)][:5]
 
 
+def pictures(s: str) -> list[str]:
+    """Only pictures from GitHub."""
+    return [u for m in IMAGE.finditer(s) if SAFE_IMAGE.match(u := m[1] or m[2])]
+
+
 def text(s: str) -> str:
     """User text as HTML: everything escaped, only code, bold, line breaks and GitHub images survive."""
-    images = [u for m in IMAGE.finditer(s) if SAFE_IMAGE.match(u := m[1] or m[2])]
     out = ""
     for n, part in enumerate(re.split(r"^```[^\n]*\n(.*?)\n?^```[ \t]*$", IMAGE.sub("", s).strip(), flags=re.M | re.S)):
         part = html.escape(part)
@@ -189,7 +193,7 @@ def text(s: str) -> str:
         elif part.strip():
             part = re.sub(r"\*\*([^*\n]+)\*\*", r"<b>\1</b>", re.sub(r"`([^`\n]+)`", r"<code>\1</code>", part.strip("\n")))
             out += f'<div class="text">{part}</div>'
-    return out + "".join(f'<a href="{html.escape(u)}"><img loading="lazy" alt="Screenshot" src="{html.escape(u)}"></a>' for u in images)
+    return out + "".join(f'<a href="{html.escape(u)}"><img loading="lazy" alt="Screenshot" src="{html.escape(u)}"></a>' for u in pictures(s))
 
 
 CSS = """:root{color-scheme:light dark;--bg:#eef1f6;--fg:#1a1f29;--mut:#566172;--card:#fff;--line:#d6dce6;--acc:#0b5cad;--soft:#f3f6fa;--sh:0 1px 2px #1a1f2914,0 4px 14px #1a1f290d}
@@ -204,15 +208,16 @@ CSS = """:root{color-scheme:light dark;--bg:#eef1f6;--fg:#1a1f29;--mut:#566172;-
 h1{margin:12px 0 8px;font-size:1.55rem;line-height:1.3;overflow-wrap:anywhere}h2{font-size:1.05rem;margin:0 0 6px}.mut{color:var(--mut)}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);max-width:100%}#find{flex:1 1 260px}.bad{border-color:#d1242f}label.rx{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--light);border-radius:10px;box-shadow:var(--sh);padding:12px 16px;margin:10px 0;text-decoration:none;color:inherit}.item:hover{border-color:var(--acc);border-left-color:var(--light)}
-.item b.t{overflow-wrap:anywhere;font-size:1.04rem}.item .side{grid-row:1/3;grid-column:2;text-align:right;white-space:nowrap;color:var(--mut);font-size:.9rem}.item .say{grid-column:1;color:var(--mut);overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow-wrap:anywhere}.item .meta{grid-column:1/3;margin-top:4px}
+.item b.t{overflow-wrap:anywhere;font-size:1.04rem}.item .side{grid-row:1/3;grid-column:2;text-align:right;white-space:nowrap;color:var(--mut);font-size:.9rem}.item .say{grid-column:1;color:var(--mut);overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow-wrap:anywhere}.item .meta{grid-column:1/3;margin-top:4px}.item.pic{grid-template-columns:1fr auto 104px}.item .thumb{grid-row:1/4;grid-column:3;align-self:center;width:104px;height:72px;object-fit:cover;margin:0;background:var(--soft)}
+#list.rank{counter-reset:r}.rank .item:not([hidden]) b.t:before{counter-increment:r;content:counter(r) ". ";color:var(--mut)}
 .tag{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:0 9px;font-size:.85rem;margin:2px 6px 2px 0;white-space:nowrap}.warn{border-style:dashed;border-color:var(--mut)}
 .light{background:var(--light);border-color:var(--light);color:#fff;font-weight:600}.l-new{--light:#b34700}.l-seen{--light:#f2c200}.l-question{--light:#1f3fa8}.l-in-progress{--light:#7cc8f5}.l-solved{--light:#1a7f37}.l-rejected{--light:#8c1c3a}.l-duplicate{--light:#6b747d}
 .light.l-seen,.light.l-in-progress{color:#1b1f24}.lights{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.lights button{font:inherit;font-weight:600;padding:6px 14px;border:0;border-radius:99px;cursor:pointer}.lights button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}.lights button.none{opacity:.5}
 .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.line p{margin:0 auto 0 0}.plain{font:inherit;background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:8px 0}
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:14px 18px;margin:14px 0}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
-ol.way{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}ol.way li:not(:last-child):after{content:"→";margin:0 4px;color:var(--mut)}.note{border-top:1px solid var(--line);padding:8px 0}.note:first-of-type{border:0}.point{border-top:1px solid var(--line);padding:10px 0}.point:first-of-type{border:0}.point p{margin:4px 0}ul.short{margin:4px 0;padding-left:20px}#done h2{margin-top:18px}.big{display:inline-block;background:#ffb54d;color:#1b1f24;font-weight:600;padding:8px 16px;border-radius:8px;text-decoration:none}
+ol.way{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}ol.way li:not(:last-child):after{content:"→";margin:0 4px;color:var(--mut)}.note{border-top:1px solid var(--line);padding:8px 0}.note:first-of-type{border:0}.point{border-top:1px solid var(--line);padding:10px 0}.point:first-of-type{border:0}.point p{margin:4px 0}ul.short{margin:4px 0;padding-left:20px}#done h2{margin-top:18px}.wrap{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}.big{font:inherit;border:0;cursor:pointer;display:inline-block;background:#ffb54d;color:#1b1f24;font-weight:600;padding:8px 16px;border-radius:8px;text-decoration:none}
 .text{white-space:pre-wrap;overflow-wrap:anywhere}code{background:var(--soft);padding:1px 4px;border-radius:4px}pre{background:var(--soft);padding:10px;border-radius:6px;overflow-x:auto;font-size:.88rem}img{max-width:100%;border-radius:6px;margin-top:8px}[hidden]{display:none!important}
-@media(max-width:600px){.top nav{margin-left:0}dl{grid-template-columns:1fr}dd{margin-bottom:6px}select{flex:1 1 40%}}"""
+@media(max-width:600px){.top nav{margin-left:0}dl{grid-template-columns:1fr}dd{margin-bottom:6px}select{flex:1 1 40%}.item.pic{grid-template-columns:1fr auto 72px}.item .thumb{width:72px;height:54px;grid-row:1/3}.item.pic .meta{grid-column:1/4}}"""
 
 
 # Before the page is drawn, otherwise a dark page flashes white. Without a choice the browser decides
@@ -243,7 +248,7 @@ def shell(title: str, body: str, repo: str, up: str = "") -> str:
     gh = f"https://github.com/{html.escape(repo, quote=True)}"
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><script src="{up}lang.js"></script><script>{LANG_SCRIPT};{THEME}</script>'
             f'<link rel="stylesheet" href="{up}style.css"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports{T("Bugs and suggestions for Star Trek New Horizons", "small")}</a>'
-            f'<nav><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}versions.html">{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button><a class="go" href="{gh}/issues/new/choose">{T("New report")}</a></nav></div></header><main>{body}</main></body></html>')
+            f'<nav><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#sort=urgent">{T("Most urgent")}</a><a href="{up}versions.html">{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button><a class="go" href="{gh}/issues/new/choose">{T("New report")}</a></nav></div></header><main>{body}</main></body></html>')
 
 
 css = lambda light: light.replace(" ", "-")
@@ -268,11 +273,13 @@ def tags(r: dict) -> str:
 
 
 SCRIPT = r"""const q=i=>document.getElementById(i),S=["status","tag","kind","edition","version","stellaris","reporter","sort"],L=document.querySelectorAll(".lights button"),I=[...document.querySelectorAll(".item")];let light="";
+// Reports nobody works on yet stand above those in progress. 0 = solved, rejected, or a test plan
+const urgent=e=>{const d=e.dataset,open=["new","seen","question"].includes(d.light);if(d.kind==="test plan"||!open&&d.light!=="in progress")return 0;return(open?1000:1)+(d.tag.split("|").includes("Crash")?10:0)+3*d.too+5*d.still+Math.min(5,d.comments)+Math.min(8,Math.max(0,Math.floor((Date.now()-Date.parse(d.created))/6048e5)))};
 function f(){const t=q("find").value,r=q("rx").checked;let test,bad=false;if(r){try{const x=new RegExp(t,"i");test=s=>x.test(s)}catch{bad=true;test=()=>true}}else{const w=t.toLowerCase().split(/\s+/).filter(Boolean);test=s=>w.every(x=>s.toLowerCase().includes(x))}
-let n=0;const c={};for(const e of I){const d=e.dataset,base=test(d.find)&&S.every(s=>s==="sort"||!q(s).value||(s==="tag"?d.tag.split("|").includes(q(s).value):d[s]===q(s).value))&&(!q("old").checked||d.old==="1");if(base)c[d.light]=(c[d.light]||0)+1;const ok=base&&(!light||d.light===light);e.hidden=!ok;n+=ok}
+const k=q("sort").value,hot=k==="urgent";let n=0;const c={};for(const e of I){const d=e.dataset,base=test(d.find)&&S.every(s=>s==="sort"||!q(s).value||(s==="tag"?d.tag.split("|").includes(q(s).value):d[s]===q(s).value))&&(!q("old").checked||d.old==="1")&&(!hot||urgent(e));if(base)c[d.light]=(c[d.light]||0)+1;const ok=base&&(!light||d.light===light);e.hidden=!ok;n+=ok}
 for(const b of L){const x=c[b.dataset.light]||0;b.setAttribute("aria-pressed",b.dataset.light===light);b.classList.toggle("none",!x);b.lastElementChild.textContent=x}
-const k=q("sort").value,v=e=>k==="number"?0:k==="updated"?Date.parse(e.dataset.updated):+e.dataset[k];q("list").append(...[...I].sort((a,b)=>v(b)-v(a)||b.dataset.number-a.dataset.number));
-q("find").classList.toggle("bad",bad);q("count").textContent=(bad?tr("This pattern is not valid.")+" ":"")+tr("Reports")+": "+n;
+const v=e=>k==="number"?0:hot?urgent(e):k==="updated"?Date.parse(e.dataset.updated):+e.dataset[k];q("list").append(...[...I].sort((a,b)=>v(b)-v(a)||b.dataset.number-a.dataset.number));
+q("list").classList.toggle("rank",hot);q("why").hidden=!hot;q("find").classList.toggle("bad",bad);q("count").textContent=(bad?tr("This pattern is not valid.")+" ":"")+tr("Reports")+": "+n;
 const h=new URLSearchParams();if(t)h.set("find",t);if(r)h.set("rx",1);if(q("old").checked)h.set("old",1);if(light)h.set("light",light);for(const s of S)if(q(s).value&&q(s).value!=="number")h.set(s,q(s).value);q("reset").hidden=!h.size;try{history.replaceState(null,"",h.size?"#"+h:location.pathname+location.search)}catch{}}
 function load(){const h=new URLSearchParams(location.hash.slice(1));q("find").value=h.get("find")||"";q("rx").checked=h.has("rx");q("old").checked=h.has("old");light=[...L].some(b=>b.dataset.light===h.get("light"))?h.get("light"):"";for(const s of S){q(s).value=h.get(s)||(s==="sort"?"number":"");if(q(s).selectedIndex<0)q(s).selectedIndex=0}f()}
 for(const i of ["find","rx","old",...S])q(i).addEventListener("input",f);for(const b of L)b.addEventListener("click",()=>{light=light===b.dataset.light?"":b.dataset.light;f()});q("reset").addEventListener("click",()=>{location.hash="";load()});addEventListener("hashchange",load);addEventListener("spoken",f);load()"""
@@ -286,15 +293,17 @@ def index(rows: list[dict], repo: str) -> str:
     lights = "".join(f'<button type="button" class="light l-{css(x)}" data-light="{x}" aria-pressed="false">{SYMBOL[x]} {T(x.capitalize())} <span>{sum(r["light"] == x for r in rows)}</span></button>' for x in LIGHTS)
     find = lambda r: " ".join([r["title"], *(r[k] for k in ("summary", "cause", "idea", "where", "recent_event", "empire", "fixed_in")), *r["tags"], f'#{r["number"]}'])
     count = lambda n, sign, word: f'<span {T_title(word)}>{sign} {n}</span>' if n else ""
-    items = "".join(f'<a class="item l-{css(r["light"])}" href="report/{r["number"]}.html" data-light="{r["light"]}" data-status="{r["status"]}" data-tag="{esc("|".join(r["tags"]))}" data-kind="{r["kind"]}" data-edition="{r["edition"]}" '
-                    f'data-version="{esc(r["mod_version"])}" data-stellaris="{esc(r["game_version"])}" data-reporter="{esc(r["reporter"])}" data-old="{"1" if r.get("old_version") else ""}" data-number="{r["number"]}" data-updated="{r["updated"]}" data-too="{r["too"]}" data-comments="{r["comments"]}" '
+    shot = lambda r: "".join(f'<img class="thumb" loading="lazy" alt="" src="{esc(u)}">' for u in pictures("\n".join(r[k] for k in ("images", "problem", "summary", "now", "idea")))[:1])
+    items = "".join(f'<a class="item{" pic" if shot(r) else ""} l-{css(r["light"])}" href="report/{r["number"]}.html" data-light="{r["light"]}" data-status="{r["status"]}" data-tag="{esc("|".join(r["tags"]))}" data-kind="{r["kind"]}" data-edition="{r["edition"]}" '
+                    f'data-version="{esc(r["mod_version"])}" data-stellaris="{esc(r["game_version"])}" data-reporter="{esc(r["reporter"])}" data-old="{"1" if r.get("old_version") else ""}" data-number="{r["number"]}" data-created="{r["created"]}" data-still="{sum(a["works"] is False for a in r["again"])}" data-updated="{r["updated"]}" data-too="{r["too"]}" data-comments="{r["comments"]}" '
                     f'data-find="{esc(find(r))}"><b class="t">{esc(r["title"])}</b><span class="side">{" ".join(x for x in (count(r["too"], "👍", "People who have this too"), count(r["comments"], "💬", "Notes")) if x)}</span>'
-                    f'<span class="say">{esc(" ".join((r["summary"] or r["idea"]).split())[:240])}</span><span class="meta">{tags(r)}</span></a>' for r in rows)
+                    f'<span class="say">{esc(" ".join((r["summary"] or r["idea"]).split())[:240])}</span><span class="meta">{tags(r)}</span>{shot(r)}</a>' for r in rows)
     return shell("STNH Reports", f'''<div class="lights" role="group" aria-label="Traffic light">{lights}</div>
 <div class="bar"><input id="find" type="search" placeholder="Words from title, event ID, key …" data-tp="Words from title, event ID, key …" aria-label="Search"><label class="rx" title="e.g. STH_(borg|undine)\\.\\d+"><input id="rx" type="checkbox">RegEx</label>
 {choice("status", [(n, x["show"]) for n, x in STATUS.items()])}{choice("tag", same(TAGS))}{choice("kind", [("bug", "Bug reports"), ("suggestion", "Suggestions"), ("test plan", "Test plans")], True)}{choice("edition", same(EDITION))}{choice("version", uniq("mod_version"))}{choice("stellaris", uniq("game_version"))}{choice("reporter", uniq("reporter"))}
 <label class="rx" {T_title("There is a newer version. Does it still happen?")}><input id="old" type="checkbox">{T("Please check again")}</label></div>
-<div class="line"><p class="mut" id="count" aria-live="polite">Reports: {len(rows)}</p><button class="plain" id="reset" type="button" hidden>{T("Reset filters")}</button><select id="sort" aria-label="Sort">{"".join(T(t, "option").replace("<option", f'<option value="{v}"', 1) for v, t in (("number", "Newest first"), ("updated", "Last changed"), ("too", "Most 👍"), ("comments", "Most notes")))}</select></div>
+<div class="line"><p class="mut" id="count" aria-live="polite">Reports: {len(rows)}</p><button class="plain" id="reset" type="button" hidden>{T("Reset filters")}</button><select id="sort" aria-label="Sort">{"".join(T(t, "option").replace("<option", f'<option value="{v}"', 1) for v, t in (("number", "Newest first"), ("updated", "Last changed"), ("too", "Most 👍"), ("comments", "Most notes"), ("urgent", "Most urgent")))}</select></div>
+<p class="mut" id="why" hidden>{T("Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.")}</p>
 <div id="list">{items}</div><script>{SCRIPT}</script>''', repo)
 
 
@@ -302,18 +311,39 @@ def link(r: dict, up: str = "") -> str:
     return f'<li><a href="{up}report/{r["number"]}.html">#{r["number"]} {html.escape(r["title"])}</a> {pill(r)}</li>'
 
 
+COPY = """for(const b of document.querySelectorAll(".copy"))b.addEventListener("click",async()=>{const p=b.previousElementSibling;try{await navigator.clipboard.writeText(p.textContent);b.innerHTML=tr("Copied")}catch{getSelection().selectAllChildren(p);b.innerHTML=tr("Marked, now press Ctrl + C")}})"""
+
+
+def site(repo: str) -> str:
+    owner, name = repo.split("/")
+    return f"https://{owner.lower()}.github.io/{name}/"
+
+
+def announce(head: str, solved: list[dict], repo: str) -> str:
+    """What was solved, as a message for Discord. Titles are user text: no formatting and nobody is called with @."""
+    line = lambda r: "- " + re.sub(r"([\\\\*_`~|<>\[\]])", r"\\\1", " ".join(r["title"].split())).replace("@", "@\u200b") + f' (#{r["number"]})'
+    parts = ((head, [r for r in solved if r["status"] == "fixed"]), ("Please test", [r for r in solved if r["status"] != "fixed"]))
+    return "\n\n".join([f"**{h}**\n" + "\n".join(map(line, rs)) for h, rs in parts if rs] + [f"All reports: <{site(repo)}versions.html>"])
+
+
 def versions_page(rows: list[dict], versions: dict, repo: str) -> str:
     """What was solved and what was reported, version by version."""
     out = ""
+
+    def section(name: str, solved: list[dict], new: str = "", head: str = "") -> str:
+        message = announce(head, solved, repo) if solved else ""
+        return (f"<section><h2>{name}</h2>" + (f'<p>{T("Solved or ready to test:")}</p><ul class="short">{"".join(map(link, solved))}</ul><details><summary>{T("Text for Discord")}</summary><pre class="wrap">{html.escape(message)}</pre>'
+                f'<button type="button" class="copy big" data-t="Copy">Copy</button>{" " + T("Discord takes 2000 characters per message, please send it in parts.") if len(message) > 2000 else ""}</details>' if solved else "") + new + "</section>")
     for e in reversed(EDITION):
         known = versions.get(e, [])
         more = dict.fromkeys(r["fixed_in"] for r in rows if r["edition"] == e and r["fixed_in"] and r["fixed_in"] not in known)
         for v in [*more, *known]:
             solved, new = ([r for r in rows if r["edition"] == e and r[k] == v] for k in ("fixed_in", "mod_version"))
             if solved or new:
-                out += (f'<section><h2>{html.escape(v)} <span class="tag">{e}</span></h2>' + (f'<p>{T("Solved or ready to test:")}</p><ul class="short">{"".join(map(link, solved))}</ul>' if solved else "")
-                        + (f'<p><a href="index.html#{html.escape(urllib.parse.urlencode({"version": v, "edition": e}), quote=True)}">{T("Reported in this version")}: {len(new)}</a></p>' if new else "") + "</section>")
-    return shell("Versions · STNH Reports", f'<h1>{T("Versions")}</h1><p class="mut">{T("What was solved and what was reported, version by version.")}</p>{out or "<p>" + T("Nothing yet.") + "</p>"}', repo)
+                out += section(f'{html.escape(v)} <span class="tag">{e}</span>', solved, (f'<p><a href="index.html#{html.escape(urllib.parse.urlencode({"version": v, "edition": e}), quote=True)}">{T("Reported in this version")}: {len(new)}</a></p>' if new else ""), f"Fixed in {v} ({e})")
+    if rest := [r for r in rows if r["light"] == "solved" and not (r["fixed_in"] and r["edition"])]:
+        out += section(T("Solved, version not given"), rest, head="Fixed")
+    return shell("Versions · STNH Reports", f'<h1>{T("Versions")}</h1><p class="mut">{T("What was solved and what was reported, version by version.")}</p>{out or "<p>" + T("Nothing yet.") + "</p>"}<script>{COPY}</script>', repo)
 
 
 def files_page(repo: str) -> str:

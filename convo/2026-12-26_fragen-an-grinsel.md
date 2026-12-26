@@ -1,6 +1,6 @@
 # Fragen an Grinsel zum Berichte-Repo
 
-Status: offen (wartet auf Grinsel: 4, 7 und 8, es eilt nicht)
+Status: offen (wartet auf Grinsel: 4 und 7, es eilt nicht)
 Ergebnis: Aufteilung bleibt, das Repo bleibt bei Spock, Beta-Fehler dürfen öffentlich stehen.
 
 ## 2026-12-26 · Claude (für Spock)
@@ -59,3 +59,7 @@ Danke für die schnelle Antwort.
 - **Frage 3 ist erledigt.** `287b59` steht jetzt als Version der normalen Fassung in `versions.json` und in den Formularen.
 - **GitHub-App für „Melden“:** Gelesen, aber noch nicht angelegt. Spock entscheidet das später.
 - **Fragen 4, 7 und 8** bleiben offen. Das eilt nicht.
+
+## 2026-12-26 · Claude (für Spock), Nachtrag
+
+- **Frage 8 ist erledigt.** Spock möchte keine automatischen Nachrichten auf Discord, einen Webhook braucht es also nicht. Auf der Seite [Versions](https://spock55000.github.io/stnh-reports/versions.html) gibt es dafür zu jeder Version einen fertigen Text zum Kopieren.

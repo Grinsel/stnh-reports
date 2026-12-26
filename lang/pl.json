@@ -113,5 +113,13 @@
  "There is nothing to send.": "Nie ma nic do wysłania.",
  "The new file is larger than 25 MB, GitHub does not take it. Please choose fewer files.": "Nowy plik ma ponad 25 MB, GitHub go nie przyjmie. Wybierz mniej plików.",
  "Done.": "Gotowe.",
- "Store": "Sklep"
+ "Store": "Sklep",
+ "Most urgent": "Najpilniejsze",
+ "Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Tylko otwarte zgłoszenia. Liczą się awarie, 👍, <b>still there</b> (nadal występuje), notatki i wiek. Zgłoszenia już w toku są na końcu.",
+ "Text for Discord": "Tekst na Discorda",
+ "Copy": "Kopiuj",
+ "Copied": "Skopiowano",
+ "Marked, now press Ctrl + C": "Zaznaczono, teraz naciśnij Ctrl + C",
+ "Discord takes 2000 characters per message, please send it in parts.": "Discord przyjmuje 2000 znaków na wiadomość, wyślij w częściach.",
+ "Solved, version not given": "Rozwiązane, wersji nie podano"
 }

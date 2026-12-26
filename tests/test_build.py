@@ -105,6 +105,15 @@ class Build(unittest.TestCase):
     def test_image_from_github(self):
         self.assertEqual((self.out / "report/3.html").read_text(encoding="utf-8").count("<img ") - build.LANG_SCRIPT.count("<img "), 1)
 
+    def test_thumbnail(self):
+        page = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'<img class="thumb"[^>]*src="([^"]*)"', page), ["https://github.com/user-attachments/assets/abc-123"])
+
+    def test_text_for_discord(self):
+        r = lambda n, status, title: {"number": n, "status": status, "title": title}
+        self.assertEqual(build.announce("Fixed in v1 (beta)", [r(1, "fixed", "STH_a @everyone\n**x** [y](z)"), r(2, "pending beta testing", "b")], "Spock55000/stnh-reports"),
+                         "**Fixed in v1 (beta)**\n- STH\\_a @\u200beveryone \\*\\*x\\*\\* \\[y\\](z) (#1)\n\n**Please test**\n- b (#2)\n\nAll reports: <https://spock55000.github.io/stnh-reports/versions.html>")
+
     def test_every_language_is_complete(self):
         code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8")
         need_js = set(re.findall(r'(?:say|add)\("([^"]+)"\)', (build.ROOT / "tools/files.js").read_text(encoding="utf-8")))

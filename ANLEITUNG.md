@@ -75,6 +75,9 @@ Tester antworten mit einem Kommentar, eine Zeile je Punkt: `1.1 ok`, `1.1 bug no
 - Beantwortet der Tester eine Frage, wechselt die Ampel von „Frage offen“ zurück auf „gesehen“.
 - Nennt ein neuer Bericht dasselbe Event oder denselben Schlüssel wie ein älterer, schreibt es einen Kommentar mit dem Link dazu.
 - Auf der Seite stehen verwandte Berichte, der Verlauf der Status und unter **Versions**, was in welcher Version gelöst wurde.
+- **Text für Discord:** Unter **Versions** lässt sich zu jeder Version ausklappen, was gelöst wurde, als fertiger Text zum Kopieren.
+- **Am dringendsten:** Die Rangliste zeigt nur offene Berichte. Punkte: Absturz 10, „still there“ je 5, 👍 je 3, Notizen je 1 (höchstens 5), Alter 1 je Woche (höchstens 8). Berichte in Bearbeitung stehen am Ende.
+- Hat ein Bericht einen Screenshot, steht ein kleines Bild in der Übersicht.
 - „Habe ich auch“: Ein 👍 unter dem Bericht auf GitHub genügt. Die Seite zählt mit und kann danach sortieren.
 - Filter stehen in der Adresse der Seite. Man kann den Link also mit Filtern verschicken.
 
