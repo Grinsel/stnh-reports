@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "tools"))
@@ -173,6 +174,33 @@ class Triage(unittest.TestCase):
             self.assertEqual(self.plan("closed", self.issue("status: open", state="closed", reason=reason)), ([f"status: {status}"], ["status: open"], {}))
         self.assertEqual(self.plan("closed", self.issue("status: user error", state="closed", reason="completed")), ([], [], {}))
         self.assertEqual(self.plan("reopened", self.issue("status: fixed")), (["status: open"], ["status: fixed"], {}))
+
+    def test_close_with_comment(self):
+        c = [{"user": {"login": "dev"}, "body": "Status: Question", "created_at": "2026-12-26T03:00:01Z"}]
+        self.assertTrue(triage.closed_with_command(c, "dev", "2026-12-26T03:00:02Z"))
+        self.assertFalse(triage.closed_with_command(c, "other", "2026-12-26T03:00:02Z"))
+        self.assertFalse(triage.closed_with_command(c, "dev", "2026-12-26T03:05:00Z"))
+        self.assertFalse(triage.closed_with_command([c[0] | {"body": "Thanks"}], "dev", "2026-12-26T03:00:02Z"))
+
+    def test_both_runs_at_once(self):
+        """The whole run against an invented GitHub that already has two statuses."""
+        there = {"number": 2, "title": "[Bug] T", "state": "open", "user": {"login": "x"}, "labels": [{"name": "status: fixed"}, {"name": "status: question"}], "body": ""}
+
+        def call(method, url, token, data=None):
+            if "permission" in url:
+                return {"permission": "admin"}
+            if method == "DELETE":
+                there["labels"] = [x for x in there["labels"] if x["name"] != triage.urllib.parse.unquote(url.rsplit("/", 1)[1])]
+            elif method == "PATCH":
+                there.update(data)
+            return json.loads(json.dumps(there))
+        events = [{"event": "labeled", "label": {"name": f"status: {s}"}} for s in ("fixed", "question")]
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(triage, "call", call), mock.patch.object(triage, "fetch_pages", lambda u, t: events):
+            f = Path(d) / "e.json"
+            f.write_text(json.dumps({"action": "unlabeled", "label": {"name": "tag: Bug"}, "issue": there, "sender": {"login": "dev"}}), encoding="utf-8")
+            with mock.patch.dict("os.environ", {"GITHUB_EVENT_NAME": "issues", "GITHUB_REPOSITORY": "a/b", "GITHUB_TOKEN": "t", "GITHUB_EVENT_PATH": str(f)}), mock.patch("builtins.print"):
+                triage.main()
+        self.assertEqual((there["labels"], there["state"]), ([{"name": "status: question"}], "open"))
 
     def test_comments_of_the_team(self):
         i = self.issue("status: open", body="### Summary\n\nS\n\n### Fixed in\n\nold\n\n### Cause\n\nC")

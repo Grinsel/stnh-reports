@@ -20,6 +20,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
+from datetime import datetime
 
 from build import DONE, SIMILAR, STATUS, fetch, fetch_pages, kind_of, label, report, similar, status_name, tags_in
 
@@ -43,6 +44,12 @@ def commands(text: str) -> tuple[str, str]:
 
 def with_version(body: str, version: str) -> str:
     return FIXED_IN.sub("", (body or "").replace("\r\n", "\n")).rstrip() + f"\n\n### Fixed in\n\n{version}\n"
+
+
+def closed_with_command(comments: list[dict], who: str, closed_at: str) -> bool:
+    """“Close with comment” sends two events at once. If the comment names a status, its run decides, not the one of the closing."""
+    sec = lambda t: datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ")
+    return any(any(commands(c.get("body"))) and c["user"]["login"] == who and abs((sec(closed_at) - sec(c["created_at"])).total_seconds()) <= 15 for c in comments)
 
 
 def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str = "") -> Change:
@@ -121,19 +128,28 @@ def main():
         set_ = [e["label"]["name"] for e in fetch_pages(f"{url}/events", token) if e.get("event") == "labeled" and e["label"]["name"] in there and e["label"]["name"].startswith("status: ")]
         return label({"labels": [{"name": n} for n in reversed(set_)]}, "status") or label(issue, "status")
 
+    def apply(c: Change):
+        print(f"#{issue['number']} trusted={trusted} add={c.add} remove={c.remove} patch={sorted(c.patch)}")
+        if c.add:
+            call("POST", f"{url}/labels", token, {"labels": c.add})
+        for n in c.remove:
+            try:
+                call("DELETE", f"{url}/labels/{urllib.parse.quote(n, safe='')}", token)
+            except urllib.error.HTTPError as e:
+                if e.code != 404:                            # somebody else was faster
+                    raise
+        if c.patch:
+            call("PATCH", url, token, c.patch)
+
     issue = call("GET", url, token)                          # the event may be older than the report
+    if name == "issues" and event["action"] == "closed" and trusted and closed_with_command(fetch_pages(f"{url}/comments", token), event["sender"]["login"], event["issue"]["closed_at"]):
+        print("the comment decides")
+        return
     c = plan(name, event, issue, trusted, latest, repo.split("/")[0])
-    print(f"#{issue['number']} trusted={trusted} add={c.add} remove={c.remove} patch={sorted(c.patch)}")
-    if c.add:
-        call("POST", f"{url}/labels", token, {"labels": c.add})
-    for n in c.remove:
-        try:
-            call("DELETE", f"{url}/labels/{urllib.parse.quote(n, safe='')}", token)
-        except urllib.error.HTTPError as e:
-            if e.code != 404:                                # somebody else was faster
-                raise
-    if c.patch:
-        call("PATCH", url, token, c.patch)
+    apply(c)
+    issue = call("GET", url, token)                          # another run may have been faster: tidy up if there are two statuses now
+    if sum(x["name"].startswith("status: ") for x in issue["labels"]) > 1:
+        apply(plan("issues", {"action": "labeled", "label": {"name": "status: "}}, issue, trusted, latest))
     if name == "issues" and event["action"] == "opened" and kind_of(issue) != "test plan" and (text := hint(fetch(repo, token), issue)):
         call("POST", f"{url}/comments", token, {"body": text})
 

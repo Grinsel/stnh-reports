@@ -30,6 +30,8 @@ Wie jemand meldet, steht in [HOWTO.md](HOWTO.md). Diesen Link kannst du Testern 
 
 **Mit der Maus:** Bericht unter **Issues** öffnen, rechts bei **Labels** auf das Zahnrad, den neuen Status anklicken. Der alte verschwindet von selbst. Bei Grün, Rot und Grau wird der Bericht auch von selbst geschlossen.
 
+**Versehentlich geschlossen?** Unten im Bericht auf **Reopen issue** klicken. Zum Kommentieren den grünen Knopf **Comment** nehmen, nicht „Close with comment“ daneben.
+
 **Mit einem Kommentar:** je eine eigene Zeile, das geht nur mit Rechten im Repo.
 
 ```
