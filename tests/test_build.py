@@ -99,6 +99,9 @@ class Build(unittest.TestCase):
     def test_image_from_github(self):
         self.assertEqual((self.out / "report/3.html").read_text(encoding="utf-8").count("<img "), 1)
 
+    def test_empty_fields(self):
+        self.assertEqual(build.sections("### Save game\n\nNone\n\n### Cause\n\n_No response_\n\n### Map\n\n3K"), {"map": "3K"})
+
     def test_closed_is_not_open(self):
         i = {"number": 9, "title": "x", "state": "closed", "state_reason": "not_planned", "created_at": "2026-01-01T", "updated_at": "2026-01-01T", "html_url": "https://github.com/a/b", "body": None}
         self.assertEqual(build.report(i)["status"], "rejected")
@@ -174,6 +177,10 @@ class Triage(unittest.TestCase):
             self.assertEqual(self.plan("closed", self.issue("status: open", state="closed", reason=reason)), ([f"status: {status}"], ["status: open"], {}))
         self.assertEqual(self.plan("closed", self.issue("status: user error", state="closed", reason="completed")), ([], [], {}))
         self.assertEqual(self.plan("reopened", self.issue("status: fixed")), (["status: open"], ["status: fixed"], {}))
+
+    def test_closed_and_opened_again_at_once(self):
+        self.assertEqual(self.plan("closed", self.issue("status: open"), True), ([], [], {}))
+        self.assertEqual(self.plan("reopened", self.issue("status: fixed", state="closed"), True), ([], [], {}))
 
     def test_close_with_comment(self):
         c = [{"user": {"login": "dev"}, "body": "Status: Question", "created_at": "2026-12-26T03:00:01Z"}]

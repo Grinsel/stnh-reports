@@ -6,6 +6,7 @@ It covers the **release** and the **beta**; the page can be filtered by edition.
 - **How it works for testers:** [HOWTO.md](HOWTO.md), auf Deutsch für Betreuer: [ANLEITUNG.md](ANLEITUNG.md)
 - **Report a bug:** *Issues* → *New issue* → *Bug report* or *Suggestion*
 - **Read reports:** the overview page (Settings → Pages shows its address)
+- **Questions and answers about this repository:** [convo](convo/README.md)
 - **For tools and AI:** `index.json` and `llms.txt` next to the overview page
 
 This repository is **public**. Do not post save games, real names, or paths that contain your user name.

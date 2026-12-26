@@ -60,7 +60,7 @@ def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str 
     now, closed = have[0] if have else "", issue["state"] == "closed"
     if len(have) > 1:
         now = latest()
-    want, act = now, action in ("closed", "reopened") or action == "labeled" and event["label"]["name"].startswith("status: ")
+    want, act = now, action == "closed" and closed or action == "reopened" and not closed or action == "labeled" and event["label"]["name"].startswith("status: ")
     if name == "issue_comment":
         who = event["comment"]["user"]["login"]
         status, version = commands(event["comment"].get("body")) if trusted else ("", "")
@@ -85,9 +85,9 @@ def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str 
         if kind != "bug" and f"kind: {kind}" not in names:
             c.add.append(f"kind: {kind}")
         want = want or "open"
-    elif action == "closed" and now not in DONE:
+    elif action == "closed" and closed and now not in DONE:      # not if it was opened again in the meantime
         want = {"not_planned": "rejected", "duplicate": "duplicate"}.get(issue.get("state_reason") or "", "fixed")
-    elif action == "reopened" and now in DONE:
+    elif action == "reopened" and not closed and now in DONE:
         want = "open"
     if want:
         c.add += [] if want in have else [f"status: {want}"]
@@ -148,8 +148,11 @@ def main():
     c = plan(name, event, issue, trusted, latest, repo.split("/")[0])
     apply(c)
     issue = call("GET", url, token)                          # another run may have been faster: tidy up if there are two statuses now
-    if sum(x["name"].startswith("status: ") for x in issue["labels"]) > 1:
+    count = sum(x["name"].startswith("status: ") for x in issue["labels"])
+    if count > 1:
         apply(plan("issues", {"action": "labeled", "label": {"name": "status: "}}, issue, trusted, latest))
+    elif not count and event["action"] != "unlabeled":       # after “unlabeled” the new status may still be on its way
+        apply(Change(add=["status: fixed" if issue["state"] == "closed" else "status: open"]))
     if name == "issues" and event["action"] == "opened" and kind_of(issue) != "test plan" and (text := hint(fetch(repo, token), issue)):
         call("POST", f"{url}/comments", token, {"body": text})
 

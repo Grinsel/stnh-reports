@@ -74,7 +74,7 @@ def sections(body: str) -> dict[str, str]:
     out = {k.strip().lower(): v.strip() for k, v in zip(parts[1::2], parts[2::2])}
     if parts[0].strip():
         out.setdefault("summary", parts[0].strip())
-    return {k: v for k, v in out.items() if v and v != "_No response_"}
+    return {k: v for k, v in out.items() if v and v not in ("_No response_", "None")}      # GitHub writes both for an empty field
 
 
 def label(issue: dict, kind: str) -> str:
