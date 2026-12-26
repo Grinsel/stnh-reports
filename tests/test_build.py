@@ -103,7 +103,7 @@ class Build(unittest.TestCase):
             self.assertNotIn("evil.example", page)
 
     def test_image_from_github(self):
-        self.assertEqual((self.out / "report/3.html").read_text(encoding="utf-8").count("<img "), 1)
+        self.assertEqual((self.out / "report/3.html").read_text(encoding="utf-8").count("<img ") - build.LANG_SCRIPT.count("<img "), 1)
 
     def test_every_language_is_complete(self):
         code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8")
@@ -115,6 +115,7 @@ class Build(unittest.TestCase):
         need = {x for x in need | need_js if x not in ("All: ", "")}
         files = sorted((build.ROOT / "lang").glob("*.json"))
         self.assertEqual(len(files), 6)
+        self.assertEqual({f.stem for f in (self.out / "flags").glob("*.svg")}, {f.stem for f in files} | {"en"})
         for f in files:
             words = json.loads(f.read_text(encoding="utf-8"))
             self.assertEqual((need - set(words), set(words) - need), (set(), set()), f.name)
