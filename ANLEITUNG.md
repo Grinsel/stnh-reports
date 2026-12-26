@@ -45,8 +45,28 @@ Fixed in: 7e555e79
 
 Notizen sind die Kommentare unter dem Bericht. Sie stehen auch auf der Seite. **Alles ist öffentlich.**
 
+## Nachtesten
+
+Tester schreiben in einen Kommentar `works now` oder `still there`, am Anfang einer Zeile, gern mit Version. Die Seite zählt mit und zeigt, wer es war. Es zählt nur, was nach der letzten Behebung geschrieben wurde, und je Tester das letzte Wort. Den Status ändert weiterhin das Team.
+
+## Testpläne
+
+**New report → Test plan**. Je Punkt eine Zeile, darunter eingerückt die Beschreibung:
+
+```
+- [ ] 1.1 Trade route
+    Build two starbases and connect them.
+    Expected: a route appears
+    Wrong: no route
+    Empire: Ferengi
+```
+
+Tester antworten mit einem Kommentar, eine Zeile je Punkt: `1.1 ok`, `1.1 bug no route` oder `1.1 skip`. Die Seite zeigt die Ergebnisse je Punkt. Auf der Seite des Plans gibt es auch eine Textdatei, die das Werkzeug unter **✅ Testplan → Aus Datei …** einliest.
+
 ## Das macht das Repo von selbst
 
+- Bleibt eine Frage oder ein „bitte nachtesten“ 14 Tage ohne Antwort, erinnert es einmal mit einem Kommentar.
+- Beantwortet der Tester eine Frage, wechselt die Ampel von „Frage offen“ zurück auf „gesehen“.
 - Nennt ein neuer Bericht dasselbe Event oder denselben Schlüssel wie ein älterer, schreibt es einen Kommentar mit dem Link dazu.
 - Auf der Seite stehen verwandte Berichte, der Verlauf der Status und unter **Versions**, was in welcher Version gelöst wurde.
 - „Habe ich auch“: Ein 👍 unter dem Bericht auf GitHub genügt. Die Seite zählt mit und kann danach sortieren.

@@ -24,13 +24,15 @@ Every report is an issue. Labels carry status, tags and kind. Edition and versio
 - `labels.json` is the only list of status, traffic light and tags.
 - `tools/triage.py` (workflow *Set labels*) turns the text of a report into labels, keeps exactly one status, and closes or reopens the report to match.
 - `tools/versions.py` (workflow *Update version list*) takes new versions from checked reports into `versions.json` and the forms, after every new report and once a day. The newest version can also be entered by hand. After changing tags in `labels.json`, it updates the form as well.
+- `tools/plans.py` reads test plans and the results in their comments.
+- `tools/remind.py` (workflow *Remind*) reminds once if a question or a retest gets no answer for two weeks.
 - `tools/build.py` (workflow *Build overview*) rebuilds the page after every change.
 
 Nothing has dependencies.
 
 ### For tools that create reports
 
-Title `[Bug] …` or `[Suggestion] …`. The text uses the labels of the form as headings: `### Mod version`, an empty line, then the answer. For tags, a line `Tags: Bug, Event` works too.
+Title `[Bug] …`, `[Suggestion] …` or `[Test plan] …`. The text uses the labels of the form as headings: `### Mod version`, an empty line, then the answer. For tags, a line `Tags: Bug, Event` works too.
 Labels are not needed: testers without rights cannot set them, *Set labels* does it. A status in the text (`Status: To be Fixed`) only counts if the author has rights in this repository, everybody else starts with *Open*.
 
 Reports are ordinary user text: the page escapes everything and shows images only from GitHub.

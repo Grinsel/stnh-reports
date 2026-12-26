@@ -3,7 +3,7 @@
 You need a free GitHub account. That is all.
 
 1. Look at the [overview](https://spock55000.github.io/stnh-reports/) first. Search for the event ID, the key or a word from the text. Is your bug already there? Open it on GitHub and give it a 👍, or add a comment if you know more. Please do not write a new report.
-2. Click [**New report**](https://github.com/Spock55000/stnh-reports/issues/new/choose) and choose **Bug report** or **Suggestion**.
+2. Click [**New report**](https://github.com/Spock55000/stnh-reports/issues/new/choose) and choose **Bug report** or **Suggestion** (**Test plan** is for developers).
 3. Fill in the form. English, please. Only the fields with a red star are required.
    - **Edition:** release or beta
    - **Mod version:** choose yours. Not in the list? Choose **other** and write it into the next field.
@@ -35,5 +35,9 @@ You need a free GitHub account. That is all.
 | = grey | Duplicate | Already reported, see the linked issue |
 
 **Please check again:** this filter on the overview shows open reports from older versions. If you see one of them in the newest version, or not any more, write a comment.
+
+**Tested a fix?** Write a comment that starts with `works now` or `still there`, with the version if you like. The overview counts them.
+
+**Test plans:** the developers list points to check. Answer with a comment, one line per point: `1.1 ok`, `1.1 bug what happened` or `1.1 skip`.
 
 GitHub tells you by mail or in the bell icon when somebody answers.

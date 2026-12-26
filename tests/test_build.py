@@ -2,11 +2,14 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "tools"))
 import build  # noqa: E402
+import plans  # noqa: E402
+import remind  # noqa: E402
 import import_reports as imp  # noqa: E402
 import triage  # noqa: E402
 import versions  # noqa: E402
@@ -30,6 +33,7 @@ class Build(unittest.TestCase):
         self.assertEqual((one["fix"], one["fixed_in"], one["closed"]), ("", "0a1b2c3d", "2026-12-24"))
         self.assertEqual([(r["edition"], r["mod_version"], r["game_version"]) for r in self.rows[-3:]], [("beta", "46479a94", "4.6.2"), ("release", "287b59", "4.6.2"), ("beta", "7e555e79", "4.6.2")])
         self.assertEqual([r["number"] for r in self.rows if r["kind"] == "suggestion"], [8])
+        self.assertEqual([r["number"] for r in self.rows if r["kind"] == "test plan"], [10])
 
     def test_light_is_never_only_a_colour(self):
         page = (self.out / "index.html").read_text(encoding="utf-8")
@@ -51,11 +55,41 @@ class Build(unittest.TestCase):
         self.assertIn("0a1b2c3d", versions)
         self.assertNotIn("<script>alert", versions)
 
+    def test_tested_again(self):
+        r = next(x for x in self.rows if x["number"] == 6)
+        self.assertEqual([(a["by"], a["works"], a["version"]) for a in r["again"]], [("tester2", True, "0a1b2c3d"), ("tester3", False, "")])
+        say = lambda who, text, at: {"user": {"login": who}, "body": text, "created_at": at}
+        notes = [say("a", "still there", "2026-12-01"), say("b", "It is still there I think", "2026-12-03"), say("c", "still there", "2026-12-03"), say("c", "Oh!\nworks now", "2026-12-04")]
+        self.assertEqual([(a["by"], a["works"]) for a in build.retests({"notes": notes}, [{"at": "2026-12-02", "status": "fixed in dev"}])], [("c", True)])
+
+    def test_plan(self):
+        r = next(x for x in self.rows if x["number"] == 10)
+        self.assertEqual([(p["no"], p["title"], p["steps"], p["expect"], p["wrong"], p["empire"]) for p in r["points"]],
+                         [("1.1", "Trade route", "Build two starbases.\nConnect them.", "a route appears", "<b>no route</b>", "Ferengi"), ("1.2", "Trade value", "Look at the planet.", "", "", ""), ("3", "Tooltip", "", "", "", "")])
+        self.assertEqual([[(x["by"], x["state"]) for x in p["results"]] for p in r["points"]], [[("tester2", "ok"), ("tester3", "ok")], [("tester2", "bug")], []])
+        self.assertIn("2 of 3 points tested", (self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("<b>no route", (self.out / "report/10.html").read_text(encoding="utf-8"))
+        again = plans.read((self.out / "report/10.txt").read_text(encoding="utf-8"))
+        self.assertEqual([p | {"results": []} for p in r["points"]], again)
+
+    def test_plan_without_numbers(self):
+        self.assertEqual([p["no"] for p in plans.read("[ ] A thing\n[ ] 1 Other\n[ ] Third")], ["2", "1", "3"])
+
+    def test_reminder_only_once(self):
+        i = {"number": 1, "title": "[Bug] T", "state": "open", "user": {"login": "x"}, "labels": [{"name": "status: question"}], "created_at": "2026-12-01T00:00:00Z", "updated_at": "2026-12-02T00:00:00Z", "html_url": "", "body": "",
+             "events": [{"event": "labeled", "label": {"name": "status: question"}, "created_at": "2026-12-02T00:00:00Z"}]}
+        now = datetime(2026, 12, 20)
+        (number, text), = remind.due([i], now)
+        self.assertTrue(number == 1 and text.startswith(build.REMINDER) and "@x " in text)
+        self.assertEqual(remind.due([i], datetime(2026, 12, 10)), [])
+        self.assertEqual(remind.due([i | {"labels": [{"name": "status: open"}]}], now), [])
+        self.assertEqual(remind.due([i | {"notes": [{"body": text, "created_at": "2026-12-03T00:00:00Z"}]}], now), [])
+
     def test_names(self):
         self.assertEqual(build.names_in("STH_borg.1007 in events/STH_borg_events.txt:12, tr_might_5, has_country_flag, version 4.6.2"), {"sth_borg.1007", "tr_might_5"})
 
     def test_user_text_is_never_html(self):
-        for f in ("index.html", "report/3.html", "versions.html", "report/1.html"):
+        for f in ("index.html", "report/3.html", "versions.html", "report/1.html", "report/6.html", "report/10.html"):
             page = (self.out / f).read_text(encoding="utf-8")
             self.assertNotIn("<script>alert", page)
             self.assertNotIn("<img src=x", page)
@@ -154,7 +188,9 @@ class Triage(unittest.TestCase):
         self.assertEqual(self.comment("I look into it", i), (["status: seen"], ["status: open"], {}))
         for who, trusted in (("tester", True), ("Boss", True), ("other", False)):
             self.assertEqual(self.comment("hello", i, trusted, who), ([], [], {}))
-        self.assertEqual(self.comment("hello", self.issue("status: question")), ([], [], {}))
+        q = self.issue("status: question")
+        self.assertEqual(self.comment("hello", q), ([], [], {}))
+        self.assertEqual(self.comment("It is map 3K", q, False, "tester"), (["status: seen"], ["status: question"], {}))
 
 
     def test_hint_for_a_similar_report(self):

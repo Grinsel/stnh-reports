@@ -1,0 +1,15 @@
+name: Remind
+# One reminder if a question or a request to test again gets no answer for two weeks. See tools/remind.py
+on:
+  schedule: [{cron: "47 9 * * *"}]
+  workflow_dispatch:
+permissions: {contents: read, issues: write}
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python tools/remind.py
+        env: {GITHUB_TOKEN: "${{ github.token }}"}

@@ -193,13 +193,45 @@
   "created_at": "2026-12-16T10:00:00Z",
   "updated_at": "2026-12-16T11:00:00Z",
   "closed_at": null,
-  "comments": 0,
+  "comments": 2,
   "html_url": "https://github.com/owner/stnh-reports/issues/6",
   "reactions": {
    "+1": 2
   },
-  "events": [],
-  "notes": [],
+  "events": [
+   {
+    "event": "labeled",
+    "label": {
+     "name": "status: open"
+    },
+    "created_at": "2026-12-16T10:00:00Z"
+   },
+   {
+    "event": "labeled",
+    "label": {
+     "name": "status: pending beta testing"
+    },
+    "created_at": "2026-12-20T10:00:00Z"
+   }
+  ],
+  "notes": [
+   {
+    "user": {
+     "login": "tester2"
+    },
+    "author_association": "NONE",
+    "created_at": "2026-12-25T10:00:00Z",
+    "body": "Works now in 0a1b2c3d, thanks!"
+   },
+   {
+    "user": {
+     "login": "tester3"
+    },
+    "author_association": "NONE",
+    "created_at": "2026-12-25T10:00:00Z",
+    "body": "**Still there**, but only as Borg."
+   }
+  ],
   "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79 (beta)\n\n### Stellaris version\n\n4.6.2\n\n### Tags\n\nBug, 2D (Icons), UI (Interface)\n\n### Summary\n\nEmpty square instead of an icon.\n\n### Fixed in\n\n0a1b2c3d"
  },
  {
@@ -282,5 +314,51 @@
   "events": [],
   "notes": [],
   "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79 (beta)\n\n### Stellaris version\n\n4.6.2\n\n### Tags\n\nBug, 3D (Models)\n\n### Summary\n\nWhite ship."
+ },
+ {
+  "number": 10,
+  "title": "[Test plan] Sample: new trade system",
+  "state": "open",
+  "state_reason": null,
+  "user": {
+   "login": "tester"
+  },
+  "author_association": "NONE",
+  "labels": [
+   {
+    "name": "status: open"
+   },
+   {
+    "name": "kind: test plan"
+   }
+  ],
+  "created_at": "2026-12-20T10:00:00Z",
+  "updated_at": "2026-12-20T11:00:00Z",
+  "closed_at": null,
+  "comments": 2,
+  "html_url": "https://github.com/owner/stnh-reports/issues/10",
+  "reactions": {
+   "+1": 0
+  },
+  "events": [],
+  "notes": [
+   {
+    "user": {
+     "login": "tester2"
+    },
+    "author_association": "NONE",
+    "created_at": "2026-12-25T10:00:00Z",
+    "body": "1.1 ok\n1.2 bug the value is 0 <img src=x>"
+   },
+   {
+    "user": {
+     "login": "tester3"
+    },
+    "author_association": "NONE",
+    "created_at": "2026-12-25T10:00:00Z",
+    "body": "1.1: ok\n9.9 ok"
+   }
+  ],
+  "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79 (beta)\n\n### Stellaris version\n\n4.6.2\n\n### Summary\n\nTrade was rebuilt. Please check these points.\n\n### Points\n\n- [ ] 1.1 Trade route\n    Build two starbases.\n    Connect them.\n    Expected: a route appears\n    Wrong: <b>no route</b>\n    Empire: Ferengi\n- [ ] 1.2 Trade value\n    Look at the planet.\n- [ ] Tooltip"
  }
 ]

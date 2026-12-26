@@ -10,6 +10,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import plans
+
 ROOT = Path(__file__).resolve().parent.parent
 LABELS = json.loads((ROOT / "labels.json").read_text(encoding="utf-8"))          # the only list of status, traffic light and tags
 STATUS = {x["name"][8:]: x for x in LABELS if x["name"].startswith("status: ")}
@@ -26,7 +28,10 @@ DATE = re.compile(r"\d{4}-\d\d-\d\d\Z")
 EVENT_ID = re.compile(r"(?<![\w./])[A-Za-z]\w*_\w+\.\d+\b(?!\.\w)")
 KEY = re.compile(r"(?<![\w./])(?!(?:has|is|any|every|random)_)[A-Za-z]+(?:_[A-Za-z0-9]+){2,}\b(?!\.(?:txt|yml|gui|gfx|csv|dds|log|md)\b|/)", re.I)
 COMMON = 3                                                   # a key in more reports than this says nothing about a report
-SIMILAR = "<!-- similar -->"                                 # marks the comment of the bot, see triage.py
+SIMILAR, REMINDER = "<!-- similar -->", "<!-- reminder -->"  # mark the comments of the bot, see triage.py and remind.py
+KINDS = {"suggestion": "[Suggestion]", "test plan": "[Test plan]"}      # everything else is a bug report
+AGAIN = re.compile(r"^[ \t]*\**(works now|still there)\b\**[ \t.:,!-]*(?:in[ \t]+)?`?([0-9a-f]{6,12}\b)?", re.I | re.M)
+TO_TEST = ("fixed in dev", "pending beta testing", "fixed")
 DISCORD = re.compile(r"https://discord\.com/channels/[\d/]+\Z")
 SAFE_IMAGE = re.compile(r"https://(?:github\.com/user-attachments/|user-images\.githubusercontent\.com/|raw\.githubusercontent\.com/)[\w./%\-?=&]+\Z")
 
@@ -91,8 +96,10 @@ def tags_in(body: str) -> list[str]:
     return [t for t in TAGS if t.casefold() in want] or ([OLD_AREA[area]] if area in OLD_AREA else [])
 
 
-def is_suggestion(issue: dict) -> bool:
-    return label(issue, "kind") == "suggestion" or issue["title"].startswith("[Suggestion]")
+def kind_of(issue: dict) -> str:
+    """“bug”, or one of KINDS from the label or the title."""
+    own = label(issue, "kind")
+    return own if own in KINDS else next((k for k, start in KINDS.items() if issue["title"].lower().startswith(start.lower())), "bug")
 
 
 FIELDS = (("summary", "Summary"), ("problem", "Problem"), ("now", "Now"), ("idea", "Suggestion"), ("why", "Why"), ("cause", "Cause"), ("fix", "Suggested fix"), ("images", "Screenshots"))
@@ -112,8 +119,20 @@ def history(issue: dict) -> list[dict]:
         name = e["label"]["name"]
         status = status_name(name[8:]) if name.startswith("status: ") else ""
         if status and (not out or out[-1]["status"] != status):
-            out.append({"date": e["created_at"][:10], "status": status})
+            out.append({"date": e["created_at"][:10], "at": e["created_at"], "status": status})
     return out
+
+
+def retests(issue: dict, way: list[dict]) -> list[dict]:
+    """Comments that start a line with “works now” or “still there”. The last word of a person counts, and only what was written after the last fix."""
+    since = max((h["at"] for h in way if h["status"] in TO_TEST), default="")
+    out = {}
+    for c in issue.get("notes", []):
+        found = AGAIN.findall(c.get("body") or "")
+        if found and c["created_at"] >= since:
+            who = (c.get("user") or {}).get("login", "")
+            out[who] = {"by": who, "works": found[-1][0].lower() == "works now", "version": found[-1][1], "date": c["created_at"][:10]}
+    return list(out.values())
 
 
 def report(issue: dict) -> dict:
@@ -129,28 +148,28 @@ def report(issue: dict) -> dict:
     edition = (label(issue, "edition") or s.get("edition", "")).lower()
     edition = "release" if edition == "public" else edition
     pick = lambda value, other: s.get(other, "") if value.lower() in ("", "other") else value
-    suggestion = is_suggestion(issue)
-    return {"number": issue["number"], "title": re.sub(r"^\[(?:Bug|Suggestion)\]", "", issue["title"]).strip(), "kind": "suggestion" if suggestion else "bug",
+    kind, way = kind_of(issue), history(issue)
+    return {"number": issue["number"], "title": re.sub(r"^\[(?:Bug|Suggestion|Test plan)\]", "", issue["title"], flags=re.I).strip(), "kind": kind,
             "status": status, "light": STATUS[status]["light"], "tags": [x["name"][5:] for x in issue.get("labels", []) if x["name"].startswith("tag: ")] or tags_in(issue.get("body") or ""),
             "edition": edition if edition in EDITION else listed[2] if listed else "", "mod_version": pick(version, "other mod version")[:60], "game_version": pick(s.get("stellaris version", ""), "other stellaris version")[:30],
             "fixed_in": s.get("fixed in", "")[:60] if status in ("fixed", "fixed in dev", "pending beta testing") else "", "closed": (issue.get("closed_at") or "")[:10] if closed else "",
             "reporter": s["reported by"][:60] if bot and s.get("reported by") else login, "bot": bot, "created": s["reported on"] if bot and DATE.match(s.get("reported on", "")) else issue["created_at"][:10], "updated": issue["updated_at"][:10],
-            "comments": issue.get("comments", 0), "too": (issue.get("reactions") or {}).get("+1", 0), "history": history(issue), "url": issue["html_url"],
+            "comments": issue.get("comments", 0), "too": (issue.get("reactions") or {}).get("+1", 0), "history": way, "again": retests(issue, way) if kind == "bug" else [], "points": plans.read(s.get("points", ""), issue.get("notes", [])) if kind == "test plan" else [], "url": issue["html_url"],
             "discord": s.get("discord", "") if DISCORD.match(s.get("discord", "")) else "",
             **{k: s.get(n.lower(), "") for k, n in FIELDS + FACTS},
             "files": [{"name": m[1], "url": m[2]} for m in LINK.finditer(s.get("attachments", ""))],
-            "notes": [{"by": (c.get("user") or {}).get("login", ""), "team": c.get("author_association") in ("OWNER", "MEMBER", "COLLABORATOR"), "date": c["created_at"][:10], "text": c.get("body") or ""} for c in issue.get("notes", []) if SIMILAR not in (c.get("body") or "")]}
+            "notes": [{"by": (c.get("user") or {}).get("login", ""), "team": c.get("author_association") in ("OWNER", "MEMBER", "COLLABORATOR"), "date": c["created_at"][:10], "text": c.get("body") or ""} for c in issue.get("notes", []) if not (c.get("body") or "").startswith((SIMILAR, REMINDER))]}
 
 
 def connect(rows: list[dict], versions: dict):
     """Adds what a report alone does not know: related reports, and whether there is a newer version."""
     where = {}
     for r in rows:
-        for n in names_in(" ".join(r[k] for k in ("title", "summary", "problem", "cause", "idea", "where", "recent_event"))):
+        for n in names_in(" ".join(r[k] for k in ("title", "summary", "problem", "cause", "idea", "where", "recent_event")) + " " + " ".join(p["title"] + " " + p["steps"] for p in r["points"])):
             where.setdefault(n, []).append(r["number"])
     for r in rows:
         r["related"] = sorted({x for there in where.values() if r["number"] in there and len(there) <= COMMON for x in there} - {r["number"]})
-        r["old_version"] = r["light"] in ("new", "seen") and r["mod_version"] in versions.get(r["edition"], [])[1:]
+        r["old_version"] = r["kind"] == "bug" and r["light"] in ("new", "seen") and r["mod_version"] in versions.get(r["edition"], [])[1:]
 
 
 def similar(rows: list[dict], r: dict) -> list[dict]:
@@ -177,7 +196,7 @@ CSS = """:root{color-scheme:light dark;--bg:#eef1f6;--fg:#1a1f29;--mut:#566172;-
 :root[data-theme=dark]{color-scheme:dark;--bg:#0b0f18;--fg:#e6eaf2;--mut:#9ba7b8;--card:#141a26;--line:#28324a;--acc:#86bdff;--soft:#1b2333;--sh:none}:root[data-theme=light]{color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0f18;--fg:#e6eaf2;--mut:#9ba7b8;--card:#141a26;--line:#28324a;--acc:#86bdff;--soft:#1b2333;--sh:none}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:20px 16px 48px}a{color:var(--acc)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.top{color:#fff;background:radial-gradient(circle at 80% 40%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 46% 91%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 4% 67%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 84% 14%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 15% 55%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 32% 56%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 14% 81%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 2% 35%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 36% 31%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 21% 17%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 80% 87%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 17% 24%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 1% 34%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 22% 29%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 41% 33%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 87% 88%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 24% 33%,#cfe0ff 1px,#0000 1.8px),radial-gradient(circle at 39% 10%,#cfe0ff 1px,#0000 1.8px),radial-gradient(circle at 54% 29%,#fff 1px,#0000 1.8px),radial-gradient(circle at 34% 16%,#cfe0ff 1px,#0000 1.8px),radial-gradient(circle at 39% 85%,#ffe9c4 1px,#0000 1.8px),radial-gradient(circle at 1% 84%,#ffe9c4 1px,#0000 1.8px),radial-gradient(circle at 91% 51%,#fff 1px,#0000 1.8px),radial-gradient(circle at 40% 53%,#cfe0ff 1px,#0000 1.8px),radial-gradient(circle at 62% 48%,#fff 1.5px,#0000 2.3px),radial-gradient(circle at 62% 68%,#ffe9c4 1.5px,#0000 2.3px),radial-gradient(circle at 23% 15%,#cfe0ff 1.5px,#0000 2.3px),radial-gradient(ellipse at 80% 130%,#2c4f9e,#0000 60%),linear-gradient(120deg,#0a1128,#14224a)}
+.top{color:#fff;background:radial-gradient(circle at 60% 16%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 87% 89%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 11% 15%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 49% 95%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 55% 10%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 15% 9%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 50% 8%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 29% 85%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 51% 13%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 91% 5%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 63% 9%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 95% 8%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 98% 87%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 11% 9%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 11% 20%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 9% 17%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 75% 9%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 35% 95%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 74% 85%,#fff 1px,#0000 1.8px),radial-gradient(circle at 21% 95%,#ffe9c4 1px,#0000 1.8px),radial-gradient(circle at 67% 7%,#ffe9c4 1px,#0000 1.8px),radial-gradient(circle at 47% 87%,#fff 1px,#0000 1.8px),radial-gradient(circle at 74% 90%,#fff 1px,#0000 1.8px),radial-gradient(circle at 56% 8%,#cfe0ff 1px,#0000 1.8px),radial-gradient(circle at 35% 85%,#ffe9c4 1px,#0000 1.8px),radial-gradient(circle at 37% 8%,#fff 1px,#0000 1.8px),radial-gradient(circle at 49% 91%,#ffe9c4 1.4px,#0000 2.2px),radial-gradient(circle at 32% 7%,#fff 1.4px,#0000 2.2px),radial-gradient(circle at 98% 92%,#ffe9c4 1.4px,#0000 2.2px),radial-gradient(ellipse at 80% 130%,#2c4f9e,#0000 60%),linear-gradient(120deg,#0a1128,#14224a)}
 .top>div{max-width:1120px;margin:auto;padding:22px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}.top a{color:#fff}.top .home{font-size:1.45rem;font-weight:700;text-decoration:none}.top .home small{display:block;font-size:.88rem;font-weight:400;color:#c3cfea}
 .top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.top button{font:inherit;color:#fff;background:#ffffff1f;border:1px solid #ffffff55;border-radius:8px;padding:7px 12px;cursor:pointer}.top button:hover{background:#ffffff33}.top .go{background:#ffb454;color:#1a1f29;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:8px}.top .go:hover{background:#ffc577}
 h1{margin:12px 0 8px;font-size:1.55rem;line-height:1.3;overflow-wrap:anywhere}h2{font-size:1.05rem;margin:0 0 6px}.mut{color:var(--mut)}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
@@ -189,7 +208,7 @@ input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-r
 .light.l-seen,.light.l-in-progress{color:#1b1f24}.lights{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.lights button{font:inherit;font-weight:600;padding:6px 14px;border:0;border-radius:99px;cursor:pointer}.lights button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}.lights button.none{opacity:.5}
 .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.line p{margin:0 auto 0 0}.plain{font:inherit;background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:8px 0}
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:14px 18px;margin:14px 0}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
-ol.way{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}ol.way li:not(:last-child):after{content:"→";margin:0 4px;color:var(--mut)}.note{border-top:1px solid var(--line);padding:8px 0}.note:first-of-type{border:0}ul.short{margin:4px 0;padding-left:20px}
+ol.way{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}ol.way li:not(:last-child):after{content:"→";margin:0 4px;color:var(--mut)}.note{border-top:1px solid var(--line);padding:8px 0}.note:first-of-type{border:0}.point{border-top:1px solid var(--line);padding:10px 0}.point:first-of-type{border:0}.point p{margin:4px 0}ul.short{margin:4px 0;padding-left:20px}
 .text{white-space:pre-wrap;overflow-wrap:anywhere}code{background:var(--soft);padding:1px 4px;border-radius:4px}pre{background:var(--soft);padding:10px;border-radius:6px;overflow-x:auto;font-size:.88rem}img{max-width:100%;border-radius:6px;margin-top:8px}[hidden]{display:none!important}
 @media(max-width:600px){.top nav{margin-left:0}dl{grid-template-columns:1fr}dd{margin-bottom:6px}select{flex:1 1 40%}}"""
 
@@ -203,7 +222,7 @@ def shell(title: str, body: str, repo: str, up: str = "") -> str:
     gh = f"https://github.com/{html.escape(repo, quote=True)}"
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><script>{THEME}</script>'
             f'<link rel="stylesheet" href="{up}style.css"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports<small>Bugs and suggestions for Star Trek New Horizons</small></a>'
-            f'<nav><a href="{up}versions.html">Versions</a><a href="{gh}/blob/main/HOWTO.md">How to report</a><button type="button" id="theme" title="Light or dark" hidden></button><a class="go" href="{gh}/issues/new/choose">New report</a></nav></div></header><main>{body}</main></body></html>')
+            f'<nav><a href="{up}index.html#kind=suggestion">Suggestions</a><a href="{up}index.html#kind=test+plan">Test plans</a><a href="{up}versions.html">Versions</a><a href="{gh}/blob/main/HOWTO.md">How to report</a><button type="button" id="theme" title="Light or dark" hidden></button><a class="go" href="{gh}/issues/new/choose">New report</a></nav></div></header><main>{body}</main></body></html>')
 
 
 css = lambda light: light.replace(" ", "-")
@@ -219,7 +238,10 @@ def pill(r: dict) -> str:
 def tags(r: dict) -> str:
     small = lambda s: f'<span class="tag">{html.escape(s)}</span>'
     game = f' · Stellaris {html.escape(r["game_version"])}' if r["game_version"] else ""
-    return (pill(r) + ("<b>" + small("Suggestion") + "</b>" if r["kind"] == "suggestion" else "") + "".join(small(t) for t in r["tags"]) + small(r["edition"] or "edition unknown")
+    good, bad = (sum(a["works"] is x for a in r["again"]) for x in (True, False))
+    done = sum(bool(p["results"]) for p in r["points"])
+    return (pill(r) + ("<b>" + small(r["kind"].capitalize()) + "</b>" if r["kind"] in KINDS else "") + (small(f"✓ works now: {good}") if good else "") + (small(f"✗ still there: {bad}") if bad else "")
+            + (small(f"{done} of {len(r['points'])} points tested") if r["points"] else "") + "".join(small(t) for t in r["tags"]) + small(r["edition"] or "edition unknown")
             + ('<span class="tag warn" title="There is a newer version. Does it still happen?">older version</span>' if r.get("old_version") else "")
             + f'<span class="mut">#{r["number"]} · {html.escape(r["mod_version"] or "version unknown")}{game} · {html.escape(r["reporter"])} · {r["created"]}</span>')
 
@@ -249,7 +271,7 @@ def index(rows: list[dict], repo: str) -> str:
                     f'<span class="say">{esc(" ".join((r["summary"] or r["idea"]).split())[:240])}</span><span class="meta">{tags(r)}</span></a>' for r in rows)
     return shell("STNH Reports", f'''<div class="lights" role="group" aria-label="Traffic light">{lights}</div>
 <div class="bar"><input id="find" type="search" placeholder="Words from title, event ID, key …" aria-label="Search"><label class="rx" title="Search with a regular expression, e.g. STH_(borg|undine)\\.\\d+"><input id="rx" type="checkbox">RegEx</label>
-{choice("status", [(n, x["show"]) for n, x in STATUS.items()])}{choice("tag", same(TAGS))}{choice("kind", [("bug", "Bug reports"), ("suggestion", "Suggestions")])}{choice("edition", same(EDITION))}{choice("version", uniq("mod_version"))}{choice("stellaris", uniq("game_version"))}{choice("reporter", uniq("reporter"))}
+{choice("status", [(n, x["show"]) for n, x in STATUS.items()])}{choice("tag", same(TAGS))}{choice("kind", [("bug", "Bug reports"), ("suggestion", "Suggestions"), ("test plan", "Test plans")])}{choice("edition", same(EDITION))}{choice("version", uniq("mod_version"))}{choice("stellaris", uniq("game_version"))}{choice("reporter", uniq("reporter"))}
 <label class="rx" title="Still open, but there is a newer version. Does it still happen?"><input id="old" type="checkbox">Please check again</label></div>
 <div class="line"><p class="mut" id="count" aria-live="polite">{len(rows)} reports</p><button class="plain" id="reset" type="button" hidden>Reset filters</button><select id="sort" aria-label="Sort"><option value="number">Newest first</option><option value="updated">Last changed</option><option value="too">Most 👍</option><option value="comments">Most notes</option></select></div>
 <div id="list">{items}</div><script>{SCRIPT}</script>''', repo)
@@ -281,12 +303,17 @@ def page(r: dict, repo: str = "owner/stnh-reports", by: dict | None = None) -> s
     if len(r["history"]) > 1:
         way = "".join(f'<li><span class="tag light l-{css(STATUS[h["status"]]["light"])}">{html.escape(STATUS[h["status"]]["show"])}</span><span class="mut">{h["date"]}</span></li>' for h in r["history"])
         body = f'<section><h2>History</h2><ol class="way">{way}</ol></section>' + body
+    if r["points"]:
+        body += plans.show(r)
+    if r["again"]:
+        rows = "".join(f'<li>{"✓ works now" if a["works"] else "✗ still there"}: <b>{esc(a["by"])}</b> <span class="mut">{a["date"]}{" in " + a["version"] if a["version"] else ""}</span></li>' for a in r["again"])
+        body += f'<section><h2>Tested again</h2><ul class="short">{rows}</ul></section>'
     if r["files"]:
         body += "<section><h2>Attachments</h2>" + "<br>".join(f'<a href="{html.escape(f["url"], quote=True)}">{html.escape(f["name"])}</a>' for f in r["files"]) + "</section>"
     if near := [by[n] for n in r.get("related", []) if by and n in by]:
         body += f'<section><h2>Related reports</h2><p class="mut">They name the same event or key.</p><ul class="short">{"".join(link(x, "../") for x in near)}</ul></section>'
     notes = "".join(f'<div class="note"><b>{esc(n["by"])}</b>{" <span class=tag>Team</span>" if n["team"] else ""} <span class="mut">{n["date"]}</span>{text(n["text"])}</div>' for n in r["notes"])
-    body += f'<section><h2>Notes</h2>{notes or "<p class=mut>None yet.</p>"}<p><a href="{esc(r["url"])}">Write a note on GitHub</a> · Do you have this too? Give it a 👍 there{f", {r['too']} so far" if r["too"] else ""}.</p></section>'
+    body += f'<section><h2>Notes</h2>{notes or "<p class=mut>None yet.</p>"}<p><a href="{esc(r["url"])}">Write a note on GitHub</a> · {"Do you have this too?" if r["kind"] == "bug" else "Do you like it?" if r["kind"] == "suggestion" else "Is this useful?"} Give it a 👍 there{f", {r['too']} so far" if r["too"] else ""}.{" Tested again? Write <b>works now</b> or <b>still there</b>, with the version if you like." if r["kind"] == "bug" else ""}</p></section>'
     return shell(f'#{r["number"]} {r["title"]}', f'<p><a href="../index.html">← All reports</a></p><h1>{html.escape(r["title"])}</h1><p>{tags(r)}</p>{body}'
                  f'<p><a href="{html.escape(r["url"], quote=True)}">Open on GitHub</a> {discord}</p>', repo, "../")
 
@@ -304,6 +331,8 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     (out / "llms.txt").write_text("# STNH Reports\n\nBug reports for Star Trek New Horizons, written by testers. Full data: index.json\n\n"
                                   + "".join(f'- #{r["number"]} [{r["light"]}: {STATUS[r["status"]]["show"]}] {" ".join(r["title"].split())} ({r["kind"]}, {", ".join(r["tags"]) or "no tags"}, {r["edition"] or "edition unknown"}, {r["mod_version"]}): report/{r["number"]}.html\n' for r in rows), encoding="utf-8")
     for r in rows:
+        if r["points"]:
+            (out / "report" / f'{r["number"]}.txt').write_text(plans.as_list(r), encoding="utf-8")
         (out / "report" / f'{r["number"]}.html').write_text(page(r, repo, by), encoding="utf-8")
     return rows
 

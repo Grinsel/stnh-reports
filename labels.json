@@ -22,6 +22,7 @@
  {"name": "tag: 2D (Icons)", "color": "c5def5", "description": "Icons and pictures", "was": []},
  {"name": "tag: To be Categorized", "color": "c5def5", "description": "No other tag fits", "was": []},
  {"name": "kind: suggestion", "color": "d4c5f9", "description": "A suggestion, not a bug"},
+ {"name": "kind: test plan", "color": "d4c5f9", "description": "A list of points to test"},
  {"name": "edition: release", "color": "e6e9ed", "description": "Overrides the edition given in the form"},
  {"name": "edition: beta", "color": "e6e9ed", "description": "Overrides the edition given in the form"}
 ]

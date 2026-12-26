@@ -8,6 +8,7 @@
       Status: To be Fixed
       Fixed in: 7e555e79
 
+  If the reporter answers a question, the report goes back to “seen”.
   A new report that names the same event or key as an older one gets a comment with links to it.
 """
 from __future__ import annotations
@@ -20,7 +21,7 @@ import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 
-from build import DONE, SIMILAR, STATUS, fetch, fetch_pages, is_suggestion, label, report, similar, status_name, tags_in
+from build import DONE, SIMILAR, STATUS, fetch, fetch_pages, kind_of, label, report, similar, status_name, tags_in
 
 COMMAND = re.compile(r"^[ \t]*\**(status|fixed in)\**[ \t]*:[ \t]*\**[ \t]*(\S.*?)[ \t]*$", re.I | re.M)
 FIXED_IN = re.compile(r"^### +Fixed in[ \t]*\n.*?(?=^### |\Z)", re.I | re.M | re.S)
@@ -60,6 +61,8 @@ def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str 
         act = bool(status or version)
         if version:
             c.patch["body"] = with_version(body, version)
+        if want == now == "question" and not closed and who == issue["user"]["login"]:
+            want = "seen"                                    # the question is answered, now it is the team's turn
         if trusted and want in ("", "open") and not status and not closed and who not in (issue["user"]["login"], owner):
             want = "seen"
     elif action in ("opened", "edited"):
@@ -71,8 +74,9 @@ def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str 
             status = commands(body)[0]
             if trusted and status and status != commands(before)[0]:
                 want = status
-        if is_suggestion(issue) and "kind: suggestion" not in names:
-            c.add.append("kind: suggestion")
+        kind = kind_of(issue)
+        if kind != "bug" and f"kind: {kind}" not in names:
+            c.add.append(f"kind: {kind}")
         want = want or "open"
     elif action == "closed" and now not in DONE:
         want = {"not_planned": "rejected", "duplicate": "duplicate"}.get(issue.get("state_reason") or "", "fixed")
@@ -130,7 +134,7 @@ def main():
                 raise
     if c.patch:
         call("PATCH", url, token, c.patch)
-    if name == "issues" and event["action"] == "opened" and (text := hint(fetch(repo, token), issue)):
+    if name == "issues" and event["action"] == "opened" and kind_of(issue) != "test plan" and (text := hint(fetch(repo, token), issue)):
         call("POST", f"{url}/comments", token, {"body": text})
 
 

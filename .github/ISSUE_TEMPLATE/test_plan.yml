@@ -1,0 +1,53 @@
+name: Test plan
+description: "For developers: a list of points that testers should check"
+title: "[Test plan] "
+labels: ["status: open", "kind: test plan"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This repository is public.** Please do not post save games, real names, or paths that contain your user name.
+        One line per point, starting with `- [ ]` and a number. Below it, indented: what to do, then `Expected:`, `Wrong:` and `Empire:` if you like.
+        Testers answer with a comment, one line per point: `1 ok`, `1 bug what happened` or `1 skip`.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      description: Which version of the mod has to be tested?
+      options: [release, beta]
+    validations: {required: true}
+  - type: dropdown
+    id: mod_version
+    attributes:
+      label: Mod version
+      description: The main menu shows it. Not in the list? Choose the last entry and write it into the next field.
+      options: ["7e555e79 (beta)", "46479a94 (beta)", "2f84d094 (beta)", "other"]  # auto: mod
+    validations: {required: true}
+  - type: input
+    id: other_mod_version
+    attributes: {label: Other mod version, description: "Only if yours is not in the list."}
+  - type: dropdown
+    id: game_version
+    attributes:
+      label: Stellaris version
+      options: ["4.6.2", "other"]  # auto: game
+  - type: input
+    id: other_game_version
+    attributes: {label: Other Stellaris version, description: "Only if yours is not in the list."}
+  - type: textarea
+    id: summary
+    attributes: {label: Summary, description: "What is new, and what is it about?"}
+    validations: {required: true}
+  - type: textarea
+    id: points
+    attributes:
+      label: Points
+      value: |
+        - [ ] 1 Short title
+            What to do
+            Expected: what should happen
+            Wrong: what would be a bug
+            Empire: any
+        - [ ] 2 Short title
+            What to do
+    validations: {required: true}
