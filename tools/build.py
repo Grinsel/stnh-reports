@@ -6,6 +6,7 @@ import html
 import json
 import os
 import re
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -22,6 +23,10 @@ OLD_AREA = {"events / code": "Event", "ships / graphics": "3D (Models)"} | {w[6:
 IMAGE = re.compile(r'!\[[^\]]*\]\((https://[^)\s]+)\)|<img[^>]*?src="(https://[^"]+)"[^>]*>')
 LINK = re.compile(r"\[([^\]\n]+)\]\((https://github\.com/(?:user-attachments/files/|[\w.\-]+/[\w.\-]+/(?:blob|files)/)[\w./%\-]+)\)")
 DATE = re.compile(r"\d{4}-\d\d-\d\d\Z")
+EVENT_ID = re.compile(r"(?<![\w./])[A-Za-z]\w*_\w+\.\d+\b(?!\.\w)")
+KEY = re.compile(r"(?<![\w./])(?!(?:has|is|any|every|random)_)[A-Za-z]+(?:_[A-Za-z0-9]+){2,}\b(?!\.(?:txt|yml|gui|gfx|csv|dds|log|md)\b|/)", re.I)
+COMMON = 3                                                   # a key in more reports than this says nothing about a report
+SIMILAR = "<!-- similar -->"                                 # marks the comment of the bot, see triage.py
 DISCORD = re.compile(r"https://discord\.com/channels/[\d/]+\Z")
 SAFE_IMAGE = re.compile(r"https://(?:github\.com/user-attachments/|user-images\.githubusercontent\.com/|raw\.githubusercontent\.com/)[\w./%\-?=&]+\Z")
 
@@ -40,7 +45,7 @@ def fetch_pages(url: str, token: str) -> list[dict]:
 
 
 def fetch(repo: str, token: str, notes: bool = False) -> list[dict]:
-    """All reports. notes: with their comments."""
+    """All reports. notes: with their comments and their history."""
     api = f"https://api.github.com/repos/{repo}/issues"
     out = [i for i in fetch_pages(f"{api}?state=all", token) if "pull_request" not in i]
     if notes:
@@ -49,6 +54,12 @@ def fetch(repo: str, token: str, notes: bool = False) -> list[dict]:
             by.setdefault(c["issue_url"].rsplit("/", 1)[1], []).append(c)
         for i in out:
             i["notes"] = by.get(str(i["number"]), [])
+        past = {}
+        for e in fetch_pages(f"{api}/events", token):
+            if e.get("event") == "labeled" and e.get("issue"):
+                past.setdefault(e["issue"]["number"], []).append(e)
+        for i in out:
+            i["events"] = past.get(i["number"], [])
     return out
 
 
@@ -89,6 +100,22 @@ FACTS = (("where", "What / Where"), ("mode", "Game mode"), ("os", "OS"), ("map",
          ("save", "Save game"), ("save_start", "Mod version at the start of the save game"))
 
 
+def names_in(text: str) -> set[str]:
+    """Event IDs and keys in a text, to find reports about the same thing."""
+    return {m.lower() for m in EVENT_ID.findall(text) + KEY.findall(text)}
+
+
+def history(issue: dict) -> list[dict]:
+    """When the status changed, oldest first."""
+    out = []
+    for e in sorted(issue.get("events", []), key=lambda e: e["created_at"]):
+        name = e["label"]["name"]
+        status = status_name(name[8:]) if name.startswith("status: ") else ""
+        if status and (not out or out[-1]["status"] != status):
+            out.append({"date": e["created_at"][:10], "status": status})
+    return out
+
+
 def report(issue: dict) -> dict:
     s = sections(issue.get("body") or "")
     status, closed = status_name(label(issue, "status")), issue["state"] == "closed"
@@ -108,11 +135,28 @@ def report(issue: dict) -> dict:
             "edition": edition if edition in EDITION else listed[2] if listed else "", "mod_version": pick(version, "other mod version")[:60], "game_version": pick(s.get("stellaris version", ""), "other stellaris version")[:30],
             "fixed_in": s.get("fixed in", "")[:60] if status in ("fixed", "fixed in dev", "pending beta testing") else "", "closed": (issue.get("closed_at") or "")[:10] if closed else "",
             "reporter": s["reported by"][:60] if bot and s.get("reported by") else login, "bot": bot, "created": s["reported on"] if bot and DATE.match(s.get("reported on", "")) else issue["created_at"][:10], "updated": issue["updated_at"][:10],
-            "comments": issue.get("comments", 0), "url": issue["html_url"],
+            "comments": issue.get("comments", 0), "too": (issue.get("reactions") or {}).get("+1", 0), "history": history(issue), "url": issue["html_url"],
             "discord": s.get("discord", "") if DISCORD.match(s.get("discord", "")) else "",
             **{k: s.get(n.lower(), "") for k, n in FIELDS + FACTS},
             "files": [{"name": m[1], "url": m[2]} for m in LINK.finditer(s.get("attachments", ""))],
-            "notes": [{"by": (c.get("user") or {}).get("login", ""), "team": c.get("author_association") in ("OWNER", "MEMBER", "COLLABORATOR"), "date": c["created_at"][:10], "text": c.get("body") or ""} for c in issue.get("notes", [])]}
+            "notes": [{"by": (c.get("user") or {}).get("login", ""), "team": c.get("author_association") in ("OWNER", "MEMBER", "COLLABORATOR"), "date": c["created_at"][:10], "text": c.get("body") or ""} for c in issue.get("notes", []) if SIMILAR not in (c.get("body") or "")]}
+
+
+def connect(rows: list[dict], versions: dict):
+    """Adds what a report alone does not know: related reports, and whether there is a newer version."""
+    where = {}
+    for r in rows:
+        for n in names_in(" ".join(r[k] for k in ("title", "summary", "problem", "cause", "idea", "where", "recent_event"))):
+            where.setdefault(n, []).append(r["number"])
+    for r in rows:
+        r["related"] = sorted({x for there in where.values() if r["number"] in there and len(there) <= COMMON for x in there} - {r["number"]})
+        r["old_version"] = r["light"] in ("new", "seen") and r["mod_version"] in versions.get(r["edition"], [])[1:]
+
+
+def similar(rows: list[dict], r: dict) -> list[dict]:
+    """Reports that name the same event or key in the title or summary. Stricter than related, because the tester gets a comment."""
+    main = lambda x: names_in(" ".join((x["title"], x["summary"], x["idea"], x["where"])))
+    return [x for x in rows if x["number"] != r["number"] and main(x) & main(r)][:5]
 
 
 def text(s: str) -> str:
@@ -129,46 +173,66 @@ def text(s: str) -> str:
     return out + "".join(f'<a href="{html.escape(u)}"><img loading="lazy" alt="Screenshot" src="{html.escape(u)}"></a>' for u in images)
 
 
-CSS = """:root{color-scheme:light dark;--bg:#f6f7f9;--fg:#1b1f24;--mut:#59636e;--card:#fff;--line:#d5dae0;--acc:#0b5cad}
-@media(prefers-color-scheme:dark){:root{--bg:#12161c;--fg:#e6e9ed;--mut:#9aa5b1;--card:#1b212a;--line:#323b47;--acc:#7ab8ff}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:24px 16px}
-h1{margin:0 0 4px;font-size:1.6rem;overflow-wrap:anywhere}a{color:var(--acc)}.mut{color:var(--mut)}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);max-width:100%}input{flex:1 1 240px}
-.item{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0;text-decoration:none;color:inherit}.item:hover{border-color:var(--acc)}
-.item b{overflow-wrap:anywhere}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 9px;font-size:.85rem;margin-right:6px;white-space:nowrap}
-section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
-.item{border-left:6px solid var(--light)}.light{background:var(--light);border-color:var(--light);color:#fff;font-weight:600}.l-new{--light:#b34700}.l-seen{--light:#f2c200}.l-question{--light:#1f3fa8}.l-in-progress{--light:#7cc8f5}.l-solved{--light:#1a7f37}.l-rejected{--light:#8c1c3a}.l-duplicate{--light:#6b747d}
-.light.l-seen,.light.l-in-progress{color:#1b1f24}.lights{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.lights button{font:inherit;font-weight:600;padding:6px 14px;border:2px solid transparent;border-radius:99px;cursor:pointer}
-.lights button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}label.rx{display:flex;align-items:center;gap:6px;white-space:nowrap}label.rx input{flex:none}.bad{border-color:#d1242f}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
-.note{border-top:1px solid var(--line);padding:8px 0}.note:first-of-type{border:0}
-h2{font-size:1.05rem;margin:0 0 6px}.text{white-space:pre-wrap;overflow-wrap:anywhere}code{background:var(--bg);padding:1px 4px;border-radius:4px}pre{background:var(--bg);padding:10px;border-radius:6px;overflow-x:auto;font-size:.88rem}img{max-width:100%;border-radius:6px;margin-top:8px}[hidden]{display:none!important}"""
+CSS = """:root{color-scheme:light dark;--bg:#eef1f6;--fg:#1a1f29;--mut:#566172;--card:#fff;--line:#d6dce6;--acc:#0b5cad;--soft:#f3f6fa;--sh:0 1px 2px #1a1f2914,0 4px 14px #1a1f290d}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0f18;--fg:#e6eaf2;--mut:#9ba7b8;--card:#141a26;--line:#28324a;--acc:#86bdff;--soft:#1b2333;--sh:none}:root[data-theme=light]{color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0f18;--fg:#e6eaf2;--mut:#9ba7b8;--card:#141a26;--line:#28324a;--acc:#86bdff;--soft:#1b2333;--sh:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:20px 16px 48px}a{color:var(--acc)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{color:#fff;background:radial-gradient(circle at 80% 40%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 46% 91%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 4% 67%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 84% 14%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 15% 55%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 32% 56%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 14% 81%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 2% 35%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 36% 31%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 21% 17%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 80% 87%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 17% 24%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 1% 34%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 22% 29%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 41% 33%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 87% 88%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 24% 33%,#cfe0ff 1px,#0000 1.8px),radial-gradient(circle at 39% 10%,#cfe0ff 1px,#0000 1.8px),radial-gradient(circle at 54% 29%,#fff 1px,#0000 1.8px),radial-gradient(circle at 34% 16%,#cfe0ff 1px,#0000 1.8px),radial-gradient(circle at 39% 85%,#ffe9c4 1px,#0000 1.8px),radial-gradient(circle at 1% 84%,#ffe9c4 1px,#0000 1.8px),radial-gradient(circle at 91% 51%,#fff 1px,#0000 1.8px),radial-gradient(circle at 40% 53%,#cfe0ff 1px,#0000 1.8px),radial-gradient(circle at 62% 48%,#fff 1.5px,#0000 2.3px),radial-gradient(circle at 62% 68%,#ffe9c4 1.5px,#0000 2.3px),radial-gradient(circle at 23% 15%,#cfe0ff 1.5px,#0000 2.3px),radial-gradient(ellipse at 80% 130%,#2c4f9e,#0000 60%),linear-gradient(120deg,#0a1128,#14224a)}
+.top>div{max-width:1120px;margin:auto;padding:22px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}.top a{color:#fff}.top .home{font-size:1.45rem;font-weight:700;text-decoration:none}.top .home small{display:block;font-size:.88rem;font-weight:400;color:#c3cfea}
+.top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.top button{font:inherit;color:#fff;background:#ffffff1f;border:1px solid #ffffff55;border-radius:8px;padding:7px 12px;cursor:pointer}.top button:hover{background:#ffffff33}.top .go{background:#ffb454;color:#1a1f29;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:8px}.top .go:hover{background:#ffc577}
+h1{margin:12px 0 8px;font-size:1.55rem;line-height:1.3;overflow-wrap:anywhere}h2{font-size:1.05rem;margin:0 0 6px}.mut{color:var(--mut)}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);max-width:100%}#find{flex:1 1 260px}.bad{border-color:#d1242f}label.rx{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--light);border-radius:10px;box-shadow:var(--sh);padding:12px 16px;margin:10px 0;text-decoration:none;color:inherit}.item:hover{border-color:var(--acc);border-left-color:var(--light)}
+.item b.t{overflow-wrap:anywhere;font-size:1.04rem}.item .side{grid-row:1/3;grid-column:2;text-align:right;white-space:nowrap;color:var(--mut);font-size:.9rem}.item .say{grid-column:1;color:var(--mut);overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow-wrap:anywhere}.item .meta{grid-column:1/3;margin-top:4px}
+.tag{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:0 9px;font-size:.85rem;margin:2px 6px 2px 0;white-space:nowrap}.warn{border-style:dashed;border-color:var(--mut)}
+.light{background:var(--light);border-color:var(--light);color:#fff;font-weight:600}.l-new{--light:#b34700}.l-seen{--light:#f2c200}.l-question{--light:#1f3fa8}.l-in-progress{--light:#7cc8f5}.l-solved{--light:#1a7f37}.l-rejected{--light:#8c1c3a}.l-duplicate{--light:#6b747d}
+.light.l-seen,.light.l-in-progress{color:#1b1f24}.lights{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.lights button{font:inherit;font-weight:600;padding:6px 14px;border:0;border-radius:99px;cursor:pointer}.lights button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}.lights button.none{opacity:.5}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.line p{margin:0 auto 0 0}.plain{font:inherit;background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:8px 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:14px 18px;margin:14px 0}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+ol.way{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}ol.way li:not(:last-child):after{content:"→";margin:0 4px;color:var(--mut)}.note{border-top:1px solid var(--line);padding:8px 0}.note:first-of-type{border:0}ul.short{margin:4px 0;padding-left:20px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}code{background:var(--soft);padding:1px 4px;border-radius:4px}pre{background:var(--soft);padding:10px;border-radius:6px;overflow-x:auto;font-size:.88rem}img{max-width:100%;border-radius:6px;margin-top:8px}[hidden]{display:none!important}
+@media(max-width:600px){.top nav{margin-left:0}dl{grid-template-columns:1fr}dd{margin-bottom:6px}select{flex:1 1 40%}}"""
 
 
-def shell(title: str, body: str, css: str) -> str:
-    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>'
-            f'<link rel="stylesheet" href="{css}"></head><body><main>{body}</main></body></html>')
+# Before the page is drawn, otherwise a dark page flashes white. Without a choice the browser decides
+THEME = """const R=document.documentElement,M=matchMedia("(prefers-color-scheme:dark)"),dark=()=>R.dataset.theme?R.dataset.theme==="dark":M.matches;try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")R.dataset.theme=t}catch{}
+addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("theme"),show=()=>{b.textContent=dark()?"☀ Light":"☾ Dark"};b.addEventListener("click",()=>{R.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",R.dataset.theme)}catch{}show()});M.addEventListener("change",show);b.hidden=false;show()})"""
+
+
+def shell(title: str, body: str, repo: str, up: str = "") -> str:
+    gh = f"https://github.com/{html.escape(repo, quote=True)}"
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><script>{THEME}</script>'
+            f'<link rel="stylesheet" href="{up}style.css"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports<small>Bugs and suggestions for Star Trek New Horizons</small></a>'
+            f'<nav><a href="{up}versions.html">Versions</a><a href="{gh}/blob/main/HOWTO.md">How to report</a><button type="button" id="theme" title="Light or dark" hidden></button><a class="go" href="{gh}/issues/new/choose">New report</a></nav></div></header><main>{body}</main></body></html>')
+
+
+css = lambda light: light.replace(" ", "-")
 
 
 def pill(r: dict) -> str:
     """Traffic light, always with the word."""
     show, light = STATUS[r["status"]]["show"], r["light"]
     when = " ".join(x for x in (r["closed"] if r["status"] == "fixed" else "", f'in {r["fixed_in"]}' if r["fixed_in"] else "") if x)
-    return f'<span class="tag light l-{light.replace(" ", "-")}" title="{html.escape(STATUS[r["status"]]["description"], quote=True)}">{SYMBOL[light]} {html.escape(" · ".join(x for x in (show, when) if x))}</span>'
+    return f'<span class="tag light l-{css(light)}" title="{html.escape(STATUS[r["status"]]["description"], quote=True)}">{SYMBOL[light]} {html.escape(" · ".join(x for x in (show, when) if x))}</span>'
 
 
 def tags(r: dict) -> str:
     small = lambda s: f'<span class="tag">{html.escape(s)}</span>'
     game = f' · Stellaris {html.escape(r["game_version"])}' if r["game_version"] else ""
     return (pill(r) + ("<b>" + small("Suggestion") + "</b>" if r["kind"] == "suggestion" else "") + "".join(small(t) for t in r["tags"]) + small(r["edition"] or "edition unknown")
+            + ('<span class="tag warn" title="There is a newer version. Does it still happen?">older version</span>' if r.get("old_version") else "")
             + f'<span class="mut">#{r["number"]} · {html.escape(r["mod_version"] or "version unknown")}{game} · {html.escape(r["reporter"])} · {r["created"]}</span>')
 
 
-SCRIPT = r"""const q=i=>document.getElementById(i),S=["status","tag","kind","edition","version","stellaris","reporter"],L=document.querySelectorAll(".lights button"),I=[...document.querySelectorAll(".item")];let light="";
+SCRIPT = r"""const q=i=>document.getElementById(i),S=["status","tag","kind","edition","version","stellaris","reporter","sort"],L=document.querySelectorAll(".lights button"),I=[...document.querySelectorAll(".item")];let light="";
 function f(){const t=q("find").value,r=q("rx").checked;let test,bad=false;if(r){try{const x=new RegExp(t,"i");test=s=>x.test(s)}catch{bad=true;test=()=>true}}else{const w=t.toLowerCase().split(/\s+/).filter(Boolean);test=s=>w.every(x=>s.toLowerCase().includes(x))}
-let n=0;const c={};for(const e of I){const d=e.dataset,base=test(d.find)&&S.every(s=>!q(s).value||(s==="tag"?d.tag.split("|").includes(q(s).value):d[s]===q(s).value));if(base)c[d.light]=(c[d.light]||0)+1;const ok=base&&(!light||d.light===light);e.hidden=!ok;n+=ok}
-for(const b of L){b.setAttribute("aria-pressed",b.dataset.light===light);b.lastElementChild.textContent=c[b.dataset.light]||0}
-q("find").classList.toggle("bad",bad);q("count").textContent=(bad?"This pattern is not valid. ":"")+n+(n===1?" report":" reports")}
-for(const i of ["find","rx",...S])q(i).addEventListener("input",f);for(const b of L)b.addEventListener("click",()=>{light=light===b.dataset.light?"":b.dataset.light;f()});f()"""
+let n=0;const c={};for(const e of I){const d=e.dataset,base=test(d.find)&&S.every(s=>s==="sort"||!q(s).value||(s==="tag"?d.tag.split("|").includes(q(s).value):d[s]===q(s).value))&&(!q("old").checked||d.old==="1");if(base)c[d.light]=(c[d.light]||0)+1;const ok=base&&(!light||d.light===light);e.hidden=!ok;n+=ok}
+for(const b of L){const x=c[b.dataset.light]||0;b.setAttribute("aria-pressed",b.dataset.light===light);b.classList.toggle("none",!x);b.lastElementChild.textContent=x}
+const k=q("sort").value,v=e=>k==="number"?0:k==="updated"?Date.parse(e.dataset.updated):+e.dataset[k];q("list").append(...[...I].sort((a,b)=>v(b)-v(a)||b.dataset.number-a.dataset.number));
+q("find").classList.toggle("bad",bad);q("count").textContent=(bad?"This pattern is not valid. ":"")+n+(n===1?" report":" reports");
+const h=new URLSearchParams();if(t)h.set("find",t);if(r)h.set("rx",1);if(q("old").checked)h.set("old",1);if(light)h.set("light",light);for(const s of S)if(q(s).value&&q(s).value!=="number")h.set(s,q(s).value);q("reset").hidden=!h.size;try{history.replaceState(null,"",h.size?"#"+h:location.pathname+location.search)}catch{}}
+function load(){const h=new URLSearchParams(location.hash.slice(1));q("find").value=h.get("find")||"";q("rx").checked=h.has("rx");q("old").checked=h.has("old");light=[...L].some(b=>b.dataset.light===h.get("light"))?h.get("light"):"";for(const s of S){q(s).value=h.get(s)||(s==="sort"?"number":"");if(q(s).selectedIndex<0)q(s).selectedIndex=0}f()}
+for(const i of ["find","rx","old",...S])q(i).addEventListener("input",f);for(const b of L)b.addEventListener("click",()=>{light=light===b.dataset.light?"":b.dataset.light;f()});q("reset").addEventListener("click",()=>{location.hash="";load()});addEventListener("hashchange",load);load()"""
 
 
 def index(rows: list[dict], repo: str) -> str:
@@ -176,41 +240,71 @@ def index(rows: list[dict], repo: str) -> str:
     choice = lambda name, values: f'<select id="{name}" aria-label="{name}"><option value="">All: {name.replace("stellaris", "Stellaris")}</option>' + "".join(f'<option value="{esc(v)}">{esc(t)}</option>' for v, t in values) + "</select>"
     same = lambda values: [(v, v) for v in values]
     uniq = lambda k: same(sorted({r[k] for r in rows if r[k]}))
-    lights = "".join(f'<button type="button" class="light l-{x.replace(" ", "-")}" data-light="{x}" aria-pressed="false">{SYMBOL[x]} {x.capitalize()} <span>{sum(r["light"] == x for r in rows)}</span></button>' for x in LIGHTS)
+    lights = "".join(f'<button type="button" class="light l-{css(x)}" data-light="{x}" aria-pressed="false">{SYMBOL[x]} {x.capitalize()} <span>{sum(r["light"] == x for r in rows)}</span></button>' for x in LIGHTS)
     find = lambda r: " ".join([r["title"], *(r[k] for k in ("summary", "cause", "idea", "where", "recent_event", "empire", "fixed_in")), *r["tags"], f'#{r["number"]}'])
-    items = "".join(f'<a class="item l-{r["light"].replace(" ", "-")}" href="report/{r["number"]}.html" data-light="{r["light"]}" data-status="{r["status"]}" data-tag="{esc("|".join(r["tags"]))}" data-kind="{r["kind"]}" data-edition="{r["edition"]}" '
-                    f'data-version="{esc(r["mod_version"])}" data-stellaris="{esc(r["game_version"])}" data-reporter="{esc(r["reporter"])}" data-find="{esc(find(r))}"><b>{esc(r["title"])}</b><br>{tags(r)}</a>' for r in rows)
-    return shell("STNH Reports", f'''<h1>STNH Reports</h1><p class="mut">Bug reports and suggestions for Star Trek New Horizons. <a href="https://github.com/{esc(repo)}/issues/new/choose">New report</a> · <a href="https://github.com/{esc(repo)}/blob/main/HOWTO.md">How to report</a></p>
-<div class="lights" role="group" aria-label="Traffic light">{lights}</div>
+    count = lambda n, sign, word: f'<span title="{n} {word}">{sign} {n}</span>' if n else ""
+    items = "".join(f'<a class="item l-{css(r["light"])}" href="report/{r["number"]}.html" data-light="{r["light"]}" data-status="{r["status"]}" data-tag="{esc("|".join(r["tags"]))}" data-kind="{r["kind"]}" data-edition="{r["edition"]}" '
+                    f'data-version="{esc(r["mod_version"])}" data-stellaris="{esc(r["game_version"])}" data-reporter="{esc(r["reporter"])}" data-old="{"1" if r.get("old_version") else ""}" data-number="{r["number"]}" data-updated="{r["updated"]}" data-too="{r["too"]}" data-comments="{r["comments"]}" '
+                    f'data-find="{esc(find(r))}"><b class="t">{esc(r["title"])}</b><span class="side">{" ".join(x for x in (count(r["too"], "👍", "people have this too"), count(r["comments"], "💬", "notes")) if x)}</span>'
+                    f'<span class="say">{esc(" ".join((r["summary"] or r["idea"]).split())[:240])}</span><span class="meta">{tags(r)}</span></a>' for r in rows)
+    return shell("STNH Reports", f'''<div class="lights" role="group" aria-label="Traffic light">{lights}</div>
 <div class="bar"><input id="find" type="search" placeholder="Words from title, event ID, key …" aria-label="Search"><label class="rx" title="Search with a regular expression, e.g. STH_(borg|undine)\\.\\d+"><input id="rx" type="checkbox">RegEx</label>
-{choice("status", [(n, x["show"]) for n, x in STATUS.items()])}{choice("tag", same(TAGS))}{choice("kind", [("bug", "Bug reports"), ("suggestion", "Suggestions")])}{choice("edition", same(EDITION))}{choice("version", uniq("mod_version"))}{choice("stellaris", uniq("game_version"))}{choice("reporter", uniq("reporter"))}</div>
-<p class="mut" id="count" aria-live="polite">{len(rows)} reports</p><div id="list">{items}</div>
-<script>{SCRIPT}</script>''', "style.css")
+{choice("status", [(n, x["show"]) for n, x in STATUS.items()])}{choice("tag", same(TAGS))}{choice("kind", [("bug", "Bug reports"), ("suggestion", "Suggestions")])}{choice("edition", same(EDITION))}{choice("version", uniq("mod_version"))}{choice("stellaris", uniq("game_version"))}{choice("reporter", uniq("reporter"))}
+<label class="rx" title="Still open, but there is a newer version. Does it still happen?"><input id="old" type="checkbox">Please check again</label></div>
+<div class="line"><p class="mut" id="count" aria-live="polite">{len(rows)} reports</p><button class="plain" id="reset" type="button" hidden>Reset filters</button><select id="sort" aria-label="Sort"><option value="number">Newest first</option><option value="updated">Last changed</option><option value="too">Most 👍</option><option value="comments">Most notes</option></select></div>
+<div id="list">{items}</div><script>{SCRIPT}</script>''', repo)
 
 
-def page(r: dict) -> str:
+def link(r: dict, up: str = "") -> str:
+    return f'<li><a href="{up}report/{r["number"]}.html">#{r["number"]} {html.escape(r["title"])}</a> {pill(r)}</li>'
+
+
+def versions_page(rows: list[dict], versions: dict, repo: str) -> str:
+    """What was solved and what was reported, version by version."""
+    out = ""
+    for e in reversed(EDITION):
+        known = versions.get(e, [])
+        more = dict.fromkeys(r["fixed_in"] for r in rows if r["edition"] == e and r["fixed_in"] and r["fixed_in"] not in known)
+        for v in [*more, *known]:
+            solved, new = ([r for r in rows if r["edition"] == e and r[k] == v] for k in ("fixed_in", "mod_version"))
+            if solved or new:
+                out += (f'<section><h2>{html.escape(v)} <span class="tag">{e}</span></h2>' + (f'<p>Solved or ready to test:</p><ul class="short">{"".join(map(link, solved))}</ul>' if solved else "")
+                        + (f'<p><a href="index.html#{html.escape(urllib.parse.urlencode({"version": v, "edition": e}), quote=True)}">Reported in this version: {len(new)}</a></p>' if new else "") + "</section>")
+    return shell("Versions · STNH Reports", f"<h1>Versions</h1><p class=mut>What was solved and what was reported, version by version.</p>{out or '<p>Nothing yet.</p>'}", repo)
+
+
+def page(r: dict, repo: str = "owner/stnh-reports", by: dict | None = None) -> str:
     discord = f' · <a href="{html.escape(r["discord"], quote=True)}">Discord</a>' if r["discord"] else ""
     esc = lambda s: html.escape(s, quote=True)
     facts = "".join(f"<dt>{esc(h)}</dt><dd>{esc(r[k])}</dd>" for k, h in FACTS if r[k])
     body = (f"<section><dl>{facts}</dl></section>" if facts else "") + "".join(f"<section><h2>{h}</h2>{t}</section>" for k, h in FIELDS if (t := text(r[k])))
+    if len(r["history"]) > 1:
+        way = "".join(f'<li><span class="tag light l-{css(STATUS[h["status"]]["light"])}">{html.escape(STATUS[h["status"]]["show"])}</span><span class="mut">{h["date"]}</span></li>' for h in r["history"])
+        body = f'<section><h2>History</h2><ol class="way">{way}</ol></section>' + body
     if r["files"]:
         body += "<section><h2>Attachments</h2>" + "<br>".join(f'<a href="{html.escape(f["url"], quote=True)}">{html.escape(f["name"])}</a>' for f in r["files"]) + "</section>"
+    if near := [by[n] for n in r.get("related", []) if by and n in by]:
+        body += f'<section><h2>Related reports</h2><p class="mut">They name the same event or key.</p><ul class="short">{"".join(link(x, "../") for x in near)}</ul></section>'
     notes = "".join(f'<div class="note"><b>{esc(n["by"])}</b>{" <span class=tag>Team</span>" if n["team"] else ""} <span class="mut">{n["date"]}</span>{text(n["text"])}</div>' for n in r["notes"])
-    body += f'<section><h2>Notes</h2>{notes or "<p class=mut>None yet.</p>"}<p><a href="{esc(r["url"])}">Write a note on GitHub</a></p></section>'
+    body += f'<section><h2>Notes</h2>{notes or "<p class=mut>None yet.</p>"}<p><a href="{esc(r["url"])}">Write a note on GitHub</a> · Do you have this too? Give it a 👍 there{f", {r['too']} so far" if r["too"] else ""}.</p></section>'
     return shell(f'#{r["number"]} {r["title"]}', f'<p><a href="../index.html">← All reports</a></p><h1>{html.escape(r["title"])}</h1><p>{tags(r)}</p>{body}'
-                 f'<p><a href="{html.escape(r["url"], quote=True)}">Open on GitHub</a> <span class="mut">({r["comments"]} comments)</span>{discord}</p>', "../style.css")
+                 f'<p><a href="{html.escape(r["url"], quote=True)}">Open on GitHub</a> {discord}</p>', repo, "../")
 
 
-def build(issues: list[dict], repo: str, out: Path) -> list[dict]:
+def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None) -> list[dict]:
     rows = sorted((report(i) for i in issues), key=lambda r: -r["number"])
+    versions = json.loads((ROOT / "versions.json").read_text(encoding="utf-8")) if versions is None else versions
+    connect(rows, versions)
+    by = {r["number"]: r for r in rows}
     (out / "report").mkdir(parents=True, exist_ok=True)
     (out / "style.css").write_text(CSS, encoding="utf-8")
     (out / "index.html").write_text(index(rows, repo), encoding="utf-8")
+    (out / "versions.html").write_text(versions_page(rows, versions, repo), encoding="utf-8")
     (out / "index.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "llms.txt").write_text("# STNH Reports\n\nBug reports for Star Trek New Horizons, written by testers. Full data: index.json\n\n"
                                   + "".join(f'- #{r["number"]} [{r["light"]}: {STATUS[r["status"]]["show"]}] {" ".join(r["title"].split())} ({r["kind"]}, {", ".join(r["tags"]) or "no tags"}, {r["edition"] or "edition unknown"}, {r["mod_version"]}): report/{r["number"]}.html\n' for r in rows), encoding="utf-8")
     for r in rows:
-        (out / "report" / f'{r["number"]}.html').write_text(page(r), encoding="utf-8")
+        (out / "report" / f'{r["number"]}.html').write_text(page(r, repo, by), encoding="utf-8")
     return rows
 
 

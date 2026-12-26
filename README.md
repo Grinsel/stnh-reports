@@ -23,7 +23,7 @@ Every report is an issue. Labels carry status, tags and kind. Edition and versio
 
 - `labels.json` is the only list of status, traffic light and tags.
 - `tools/triage.py` (workflow *Set labels*) turns the text of a report into labels, keeps exactly one status, and closes or reopens the report to match.
-- `tools/versions.py` (workflow *Update version list*) takes new versions from checked reports into `versions.json` and the forms, once a day. After changing tags in `labels.json`, it updates the form as well.
+- `tools/versions.py` (workflow *Update version list*) takes new versions from checked reports into `versions.json` and the forms, after every new report and once a day. The newest version can also be entered by hand. After changing tags in `labels.json`, it updates the form as well.
 - `tools/build.py` (workflow *Build overview*) rebuilds the page after every change.
 
 Nothing has dependencies.

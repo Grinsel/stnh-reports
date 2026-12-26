@@ -7,6 +7,8 @@
   Team members can also write into a comment, each on its own line:
       Status: To be Fixed
       Fixed in: 7e555e79
+
+  A new report that names the same event or key as an older one gets a comment with links to it.
 """
 from __future__ import annotations
 
@@ -18,7 +20,7 @@ import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 
-from build import DONE, STATUS, fetch_pages, is_suggestion, label, status_name, tags_in
+from build import DONE, SIMILAR, STATUS, fetch, fetch_pages, is_suggestion, label, report, similar, status_name, tags_in
 
 COMMAND = re.compile(r"^[ \t]*\**(status|fixed in)\**[ \t]*:[ \t]*\**[ \t]*(\S.*?)[ \t]*$", re.I | re.M)
 FIXED_IN = re.compile(r"^### +Fixed in[ \t]*\n.*?(?=^### |\Z)", re.I | re.M | re.S)
@@ -84,6 +86,12 @@ def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str 
     return c
 
 
+def hint(issues: list[dict], issue: dict) -> str:
+    """Comment for a new report, empty if there is nothing similar."""
+    found = similar([report(i) for i in issues], report(issue))
+    return f"{SIMILAR}\nThese reports name the same event or key. Is one of them the same problem?\n\n" + "\n".join(f"- #{r['number']}" for r in found) + "\n" if found else ""
+
+
 def call(method: str, url: str, token: str, data: dict | None = None):
     req = urllib.request.Request(url, method=method, data=json.dumps(data).encode() if data is not None else None,
                                  headers={"Accept": "application/vnd.github+json", "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
@@ -122,6 +130,8 @@ def main():
                 raise
     if c.patch:
         call("PATCH", url, token, c.patch)
+    if name == "issues" and event["action"] == "opened" and (text := hint(fetch(repo, token), issue)):
+        call("POST", f"{url}/comments", token, {"body": text})
 
 
 if __name__ == "__main__":

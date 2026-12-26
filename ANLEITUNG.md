@@ -45,13 +45,22 @@ Fixed in: 7e555e79
 
 Notizen sind die Kommentare unter dem Bericht. Sie stehen auch auf der Seite. **Alles ist öffentlich.**
 
+## Das macht das Repo von selbst
+
+- Nennt ein neuer Bericht dasselbe Event oder denselben Schlüssel wie ein älterer, schreibt es einen Kommentar mit dem Link dazu.
+- Auf der Seite stehen verwandte Berichte, der Verlauf der Status und unter **Versions**, was in welcher Version gelöst wurde.
+- „Habe ich auch“: Ein 👍 unter dem Bericht auf GitHub genügt. Die Seite zählt mit und kann danach sortieren.
+- Filter stehen in der Adresse der Seite. Man kann den Link also mit Filtern verschicken.
+
 ## Tags
 
 Es sind dieselben wie im Werkzeug und im Forum. Der Tester wählt sie im Formular, daraus werden von selbst Labels. Ändern kann man sie rechts bei **Labels**. Die Liste aller Tags und Status steht in `labels.json`.
 
 ## Versionen im Formular
 
-Die Liste aktualisiert sich jede Nacht von selbst. Übernommen werden nur Versionen aus Berichten vom Team oder aus Berichten, die schon jemand angesehen hat. Von Hand geht es in `versions.json`, neue Einträge kommen nach vorn. Falsche gehören dort unter `never`.
+**Neuer Push oder neues Stellaris:** **Actions → Update version list → Run workflow**, die Version eintragen, Art wählen (beta, release oder game). Sie steht dann als neueste im Formular. Offene Berichte aus älteren Versionen bekommen auf der Seite das Schild „older version“ und stehen unter „Please check again“.
+
+Ohne Handgriff geht es auch: Die Liste sieht nach jedem neuen Bericht und jede Nacht nach, ob es neue Versionen gibt. Eine Version aus einem Bericht des Teams gilt als neueste, die von anderen Testern kommt dahinter. Übernommen werden nur Versionen aus Berichten vom Team oder aus Berichten, die schon jemand angesehen hat. Von Hand geht es in `versions.json`, neue Einträge kommen nach vorn. Falsche gehören dort unter `never`.
 Weil der Lauf dabei selbst ins Repo schreibt, in Fork vor dem Ändern immer erst **Pull**.
 
 ## Wer darf was?

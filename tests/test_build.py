@@ -28,7 +28,7 @@ class Build(unittest.TestCase):
                          [(3, "open", "new", ["Bug", "Event"]), (2, "confirmed", "seen", ["Bug", "Economy"]), (1, "fixed", "solved", ["Bug", "Localization (Text)", "Event"])])
         one = self.rows[-1]
         self.assertEqual((one["fix"], one["fixed_in"], one["closed"]), ("", "0a1b2c3d", "2026-12-24"))
-        self.assertEqual([(r["edition"], r["mod_version"], r["game_version"]) for r in self.rows[-3:]], [("beta", "7e555e79", "4.6.2"), ("release", "287b59", "4.6.2"), ("beta", "7e555e79", "4.6.2")])
+        self.assertEqual([(r["edition"], r["mod_version"], r["game_version"]) for r in self.rows[-3:]], [("beta", "46479a94", "4.6.2"), ("release", "287b59", "4.6.2"), ("beta", "7e555e79", "4.6.2")])
         self.assertEqual([r["number"] for r in self.rows if r["kind"] == "suggestion"], [8])
 
     def test_light_is_never_only_a_colour(self):
@@ -39,8 +39,23 @@ class Build(unittest.TestCase):
         for light in build.LIGHTS:
             self.assertIn(f'.l-{light.replace(" ", "-")}{{', build.CSS)
 
+    def test_what_reports_have_in_common(self):
+        r = {x["number"]: x for x in self.rows}
+        self.assertEqual((r[1]["related"], r[4]["related"], r[2]["related"]), ([4], [1], []))
+        self.assertEqual([n for n, x in r.items() if x["old_version"]], [3])                     # number 5 is already being worked on
+        self.assertEqual([h["status"] for h in r[1]["history"]], ["open", "seen", "to be fixed", "fixed"])
+        page = (self.out / "report/1.html").read_text(encoding="utf-8")
+        self.assertIn("Related reports", page)
+        self.assertIn('href="../report/4.html"', page)
+        versions = (self.out / "versions.html").read_text(encoding="utf-8")
+        self.assertIn("0a1b2c3d", versions)
+        self.assertNotIn("<script>alert", versions)
+
+    def test_names(self):
+        self.assertEqual(build.names_in("STH_borg.1007 in events/STH_borg_events.txt:12, tr_might_5, has_country_flag, version 4.6.2"), {"sth_borg.1007", "tr_might_5"})
+
     def test_user_text_is_never_html(self):
-        for f in ("index.html", "report/3.html"):
+        for f in ("index.html", "report/3.html", "versions.html", "report/1.html"):
             page = (self.out / f).read_text(encoding="utf-8")
             self.assertNotIn("<script>alert", page)
             self.assertNotIn("<img src=x", page)
@@ -142,6 +157,17 @@ class Triage(unittest.TestCase):
         self.assertEqual(self.comment("hello", self.issue("status: question")), ([], [], {}))
 
 
+    def test_hint_for_a_similar_report(self):
+        make = lambda n, title, body="": self.issue(title=title, body=body) | {"number": n, "created_at": "2026-12-01T1", "updated_at": "2026-12-01T1", "html_url": ""}
+        old = [make(1, "[Bug] STH_borg.1007 shows no name"), make(2, "[Bug] Other"), make(3, "[Bug] T", "### Cause\n\nsth_borg.1007")]
+        text = triage.hint(old, make(4, "[Bug] Empire name missing", "### What / Where\n\nsth_borg.1007"))
+        self.assertIn("- #1\n", text)
+        self.assertNotIn("#3", text)
+        self.assertEqual(triage.hint(old, make(4, "[Bug] Something else")), "")
+        r = build.report(old[0] | {"notes": [{"body": text, "created_at": "2026-12-01T1"}]})
+        self.assertEqual(r["notes"], [])
+
+
 class Versions(unittest.TestCase):
     KNOWN = {"beta": ["7e555e79"], "release": [], "game": ["4.6.2"], "never": ["bad0bad0"]}
 
@@ -153,6 +179,15 @@ class Versions(unittest.TestCase):
         got = versions.learn(self.KNOWN, [self.issue("aaaaaaa1"), self.issue("aaaaaaa2", "rejected"), self.issue("aaaaaaa3", "confirmed", day=2), self.issue("aaaaaaa4", role="COLLABORATOR", day=3),
                                           self.issue("bad0bad0", "seen"), self.issue('x"] evil', "seen", game="4.6.10")])
         self.assertEqual(got, {"beta": ["aaaaaaa4", "aaaaaaa3", "7e555e79"], "release": [], "game": ["4.7", "4.6.10", "4.6.2"], "never": ["bad0bad0"]})
+
+    def test_only_the_team_says_what_is_newest(self):
+        self.assertEqual(versions.learn(self.KNOWN, [self.issue("aaaaaaa3", "confirmed")])["beta"], ["7e555e79", "aaaaaaa3"])
+
+    def test_entered_by_hand(self):
+        self.assertEqual(versions.newest(self.KNOWN, "beta", " BAD0BAD0 ")["beta"], ["bad0bad0", "7e555e79"])
+        self.assertEqual(versions.newest(self.KNOWN, "game", "v4.7")["game"], ["4.7", "4.6.2"])
+        with self.assertRaises(SystemExit):
+            versions.newest(self.KNOWN, "beta", "$(rm x)")
 
     def test_forms_are_up_to_date(self):
         opts = versions.options(json.loads((build.ROOT / "versions.json").read_text(encoding="utf-8")))

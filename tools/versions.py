@@ -26,20 +26,29 @@ def checked(issue: dict, r: dict) -> bool:
 
 
 def learn(known: dict, issues: list[dict]) -> dict:
-    """New versions go to the front, the newest report first."""
+    """New versions of the team go to the front. Those of others go behind the newest, because it could also be an old one."""
     out = {k: list(known.get(k, [])) for k in ("beta", "release", "game", "never")}
-    fresh = {k: [] for k in ("beta", "release", "game")}
+    fresh, later = ({k: [] for k in ("beta", "release", "game")} for _ in range(2))
     for i in sorted(issues, key=lambda i: i["created_at"], reverse=True):
         r = report(i)
         if not checked(i, r):
             continue
         for kind, value, rx in ((r["edition"], r["mod_version"].lower(), MOD), ("game", r["game_version"], GAME)):
-            if kind and rx.match(value) and value not in out["never"] + out[kind] + fresh[kind]:
-                fresh[kind].append(value)
+            if kind and rx.match(value) and value not in out["never"] + out[kind] + fresh[kind] + later[kind]:
+                (fresh if i.get("author_association") in TEAM and not r["bot"] else later)[kind].append(value)
     for k, new in fresh.items():
         out[k] = new + out[k]
+        out[k][1:1] = later[k]
     out["game"].sort(key=lambda v: [int(x) for x in v.split(".")], reverse=True)
     return out
+
+
+def newest(known: dict, kind: str, value: str) -> dict:
+    """Entered by hand under Actions: this is the newest version now."""
+    value = value.strip().lower().removeprefix("v")
+    if not (GAME if kind == "game" else MOD).match(value):
+        raise SystemExit(f"not a version: {value!r}")
+    return known | {kind: [value] + [x for x in known[kind] if x != value], "never": [x for x in known["never"] if x != value]}
 
 
 def options(v: dict) -> dict[str, list[str]]:
@@ -59,6 +68,9 @@ def save(v: dict, path: Path = ROOT / "versions.json", forms: Path = FORMS):
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--repo", help="without: only write versions.json and labels.json into the forms")
+    a.add_argument("--kind", choices=("beta", "release", "game"), default="beta")
+    a.add_argument("--new", default="", help="newest version of this kind")
     a = a.parse_args()
     v = json.loads((ROOT / "versions.json").read_text(encoding="utf-8"))
+    v = newest(v, a.kind, a.new) if a.new.strip() else v
     save(learn(v, fetch(a.repo, os.environ.get("GITHUB_TOKEN", "")) if a.repo else []))
