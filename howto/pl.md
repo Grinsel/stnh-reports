@@ -7,7 +7,7 @@
 Potrzebujesz tylko darmowego konta na GitHubie.
 
 1. Najpierw zajrzyj do [przeglądu](https://spock55000.github.io/stnh-reports/). Szukaj ID zdarzenia, klucza lub słowa z tekstu. Twój błąd już tam jest? Otwórz go na GitHubie i zostaw 👍 albo napisz komentarz, jeśli wiesz coś więcej. Prosimy nie tworzyć nowego zgłoszenia.
-2. Kliknij [**New report**](https://github.com/Spock55000/stnh-reports/issues/new/choose) i wybierz **Bug report** (błąd) lub **Suggestion** (propozycja). **Test plan** jest dla deweloperów.
+2. Otwórz [**Nowe zgłoszenie**](https://spock55000.github.io/stnh-reports/new.html) i wybierz **Błąd** lub **Propozycja**. Podczas pisania strona pokazuje podobne zgłoszenia. Na końcu otwiera GitHub z twoim tekstem, tam dodajesz obrazy i pliki i klikasz **Create**. Plany testów i formularze samego GitHuba są [tutaj](https://github.com/Spock55000/stnh-reports/issues/new/choose).
 3. Wypełnij formularz, prosimy po angielsku. Wymagane są tylko pola z czerwoną gwiazdką.
    - **Mod version:** twoja wersja wraz z wydaniem: `release` (zwykła wersja) lub `beta`. Nie ma jej na liście? Wybierz **other (release)** lub **other (beta)** i wpisz ją w następnym polu.
    - **Tags:** te same co na forum Discorda, można wybrać kilka

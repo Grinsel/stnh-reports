@@ -5,7 +5,7 @@ English · [Deutsch](howto/de.md) · [Français](howto/fr.md) · [Español](howt
 You need a free GitHub account. That is all.
 
 1. Look at the [overview](https://spock55000.github.io/stnh-reports/) first. Search for the event ID, the key or a word from the text. Is your bug already there? Open it on GitHub and give it a 👍, or add a comment if you know more. Please do not write a new report.
-2. Click [**New report**](https://github.com/Spock55000/stnh-reports/issues/new/choose) and choose **Bug report** or **Suggestion** (**Test plan** is for developers).
+2. Open [**New report**](https://spock55000.github.io/stnh-reports/new.html) and choose **Bug** or **Suggestion**. While you type, the page shows similar reports. At the end it opens GitHub with your text, there you add pictures and files and click **Create**. Test plans and the forms of GitHub itself are [here](https://github.com/Spock55000/stnh-reports/issues/new/choose).
 3. Fill in the form. English, please. Only the fields with a red star are required.
    - **Mod version:** your version, with its edition: `release` or `beta`. Not in the list? Choose **other (release)** or **other (beta)** and write it into the next field.
    - **Tags:** the same as in the Discord forum, you can choose several

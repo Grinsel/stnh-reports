@@ -7,7 +7,7 @@
 Il vous faut seulement un compte GitHub gratuit.
 
 1. Regardez d'abord la [vue d'ensemble](https://spock55000.github.io/stnh-reports/). Cherchez l'ID de l'événement, la clé ou un mot du texte. Votre bug y est déjà ? Ouvrez-le sur GitHub et mettez un 👍, ou ajoutez un commentaire si vous en savez plus. Merci de ne pas créer de nouveau rapport.
-2. Cliquez sur [**New report**](https://github.com/Spock55000/stnh-reports/issues/new/choose) et choisissez **Bug report** (bug) ou **Suggestion**. **Test plan** est réservé aux développeurs.
+2. Ouvrez [**Nouveau rapport**](https://spock55000.github.io/stnh-reports/new.html) et choisissez **Bug** ou **Suggestion**. Pendant la saisie, la page montre des rapports semblables. À la fin, elle ouvre GitHub avec votre texte ; vous y ajoutez des images et des fichiers, puis cliquez sur **Create**. Les plans de test et les formulaires de GitHub sont [ici](https://github.com/Spock55000/stnh-reports/issues/new/choose).
 3. Remplissez le formulaire, en anglais s'il vous plaît. Seuls les champs avec une étoile rouge sont obligatoires.
    - **Mod version :** votre version avec son édition : `release` (version normale) ou `beta`. Absente de la liste ? Choisissez **other (release)** ou **other (beta)** et écrivez-la dans le champ suivant.
    - **Tags :** les mêmes que sur le forum Discord, plusieurs choix possibles

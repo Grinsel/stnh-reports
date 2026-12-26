@@ -1,4 +1,4 @@
-name: Report from the website (trial)
+name: Report from the website
 description: This one is filled in by the page "New report" of STNH Reports. For a report by hand, please use one of the others.
 title: "[Bug] "
 labels: ["status: open"]

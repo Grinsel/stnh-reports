@@ -57,7 +57,7 @@ Tester schreiben in einen Kommentar `works now` oder `still there`, am Anfang ei
 
 ## Testpläne
 
-**New report → Test plan**. Je Punkt eine Zeile, darunter eingerückt die Beschreibung:
+**New report → Test plans and the forms of GitHub → Test plan**. Je Punkt eine Zeile, darunter eingerückt die Beschreibung:
 
 ```
 - [ ] 1.1 Trade route
@@ -82,7 +82,7 @@ Tester antworten mit einem Kommentar, eine Zeile je Punkt: `1.1 ok`, `1.1 bug no
 - **Abonnieren:** `feed.xml` meldet neue und gelöste Berichte in jedem Feed-Leser.
 - **Vorschau beim Teilen:** Jede Seite nennt Titel, Status, Kurzfassung, Bild und Farbe für die Vorschau in Discord und anderswo. Ohne eigenes Bild wird `assets/preview.jpg` gezeigt.
 - **Neu für dich:** Der Browser merkt sich den letzten Besuch und markiert, was danach neu oder geändert ist. Beim ersten Besuch ist nichts markiert.
-- **Formularseite (Probe):** `new.html` schlägt Reiche, Karten und ähnliche Berichte vor und öffnet dann GitHub mit dem fertigen Text. Sie ist noch nirgends verlinkt. Die Namen stehen in `names.json` und stammen aus der normalen Fassung vom Workshop.
+- **Formularseite:** Der Knopf „Neuer Bericht“ öffnet `new.html`. Die Seite schlägt Reiche, Karten und ähnliche Berichte vor und öffnet dann GitHub mit dem fertigen Text. Die Namen stehen in `names.json` und stammen aus der normalen Fassung vom Workshop.
 - „Habe ich auch“: Ein 👍 unter dem Bericht auf GitHub genügt. Die Seite zählt mit und kann danach sortieren.
 - Filter stehen in der Adresse der Seite. Man kann den Link also mit Filtern verschicken.
 

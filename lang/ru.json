@@ -152,12 +152,13 @@
  "The text is long, so it was copied. On GitHub click into the field <b>Report</b> and press Ctrl + V.": "Текст длинный, поэтому он скопирован. На GitHub щёлкните в поле <b>Report</b> и нажмите Ctrl + V.",
  "The text is too long and could not be copied. Please shorten it a little.": "Текст слишком длинный, скопировать его не удалось. Немного сократите его.",
  "Then please open it and give it a 👍 or write a note there.": "Тогда откройте его и поставьте там 👍 или напишите заметку.",
- "This page is being tried out. It sends nothing itself: at the end GitHub opens with the finished text, and you create the report there.": "Эта страница пока проверяется. Сама она ничего не отправляет: в конце откроется GitHub с готовым текстом, и там вы создадите сообщение.",
  "With a crash we need your crash folder. Get it ready here, you can add it on GitHub:": "При сбое нам нужна папка сбоя. Подготовьте её здесь, добавить её можно на GitHub:",
  "Fields with a red star are required.": "Поля с красной звёздочкой обязательны.",
  "Something is still missing:": "Ещё чего-то не хватает:",
  "Continue on GitHub": "Продолжить на GitHub",
  "GitHub opens in a new tab with your text. There you can add pictures and files. The report is only sent when you click <b>Create</b> there.": "GitHub откроется в новой вкладке с вашим текстом. Там можно добавить картинки и файлы. Сообщение отправится, только когда вы нажмёте там <b>Create</b>.",
  "Open GitHub": "Открыть GitHub",
- "GitHub is open in a new tab. No new tab? Then click here:": "GitHub открыт в новой вкладке. Новой вкладки нет? Тогда нажмите здесь:"
+ "GitHub is open in a new tab. No new tab? Then click here:": "GitHub открыт в новой вкладке. Новой вкладки нет? Тогда нажмите здесь:",
+ "Please write in English, so that all developers understand it.": "Пожалуйста, пишите на английском, чтобы вас поняли все разработчики.",
+ "Test plans and the forms of GitHub": "Планы тестов и формы GitHub"
 }

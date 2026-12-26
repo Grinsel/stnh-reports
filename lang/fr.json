@@ -152,12 +152,13 @@
  "The text is long, so it was copied. On GitHub click into the field <b>Report</b> and press Ctrl + V.": "Le texte est long, il a donc été copié. Sur GitHub, clique dans le champ <b>Report</b> et appuie sur Ctrl + V.",
  "The text is too long and could not be copied. Please shorten it a little.": "Le texte est trop long et n'a pas pu être copié. Raccourcis-le un peu.",
  "Then please open it and give it a 👍 or write a note there.": "Alors ouvre-le et mets-y un 👍 ou écris une note.",
- "This page is being tried out. It sends nothing itself: at the end GitHub opens with the finished text, and you create the report there.": "Cette page est à l'essai. Elle n'envoie rien elle-même : à la fin, GitHub s'ouvre avec le texte terminé et tu y crées le rapport.",
  "With a crash we need your crash folder. Get it ready here, you can add it on GitHub:": "Pour un plantage, il nous faut ton dossier de plantage. Prépare-le ici, tu pourras l'ajouter sur GitHub :",
  "Fields with a red star are required.": "Les champs avec une étoile rouge sont obligatoires.",
  "Something is still missing:": "Il manque encore quelque chose :",
  "Continue on GitHub": "Continuer sur GitHub",
  "GitHub opens in a new tab with your text. There you can add pictures and files. The report is only sent when you click <b>Create</b> there.": "GitHub s'ouvre dans un nouvel onglet avec ton texte. Tu peux y ajouter des images et des fichiers. Le rapport n'est envoyé que lorsque tu y cliques sur <b>Create</b>.",
  "Open GitHub": "Ouvrir GitHub",
- "GitHub is open in a new tab. No new tab? Then click here:": "GitHub est ouvert dans un nouvel onglet. Pas de nouvel onglet ? Alors clique ici :"
+ "GitHub is open in a new tab. No new tab? Then click here:": "GitHub est ouvert dans un nouvel onglet. Pas de nouvel onglet ? Alors clique ici :",
+ "Please write in English, so that all developers understand it.": "Écris en anglais, s'il te plaît, pour que tous les développeurs comprennent.",
+ "Test plans and the forms of GitHub": "Plans de test et formulaires de GitHub"
 }
