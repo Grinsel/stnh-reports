@@ -1,7 +1,7 @@
 name: Build overview
 on:
-  issues: {types: [opened, edited, closed, reopened, labeled, unlabeled, deleted]}
-  issue_comment: {types: [created, edited, deleted]}
+  issues: {types: [deleted]}                                # everything else goes through triage.yml, which starts this run
+  issue_comment: {types: [edited, deleted]}
   push: {branches: [main]}
   workflow_dispatch:
 permissions: {contents: read, issues: read, pages: write, id-token: write}

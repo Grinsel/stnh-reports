@@ -1,0 +1,128 @@
+"""Keeps the labels of a report in order. Started by .github/workflows/triage.yml after every change. Standard library only.
+
+  Testers cannot set labels. So the tags are in the text of the report, and this turns them into labels.
+  The status only counts when it comes from somebody with rights in the repository, otherwise anybody could mark a report as fixed.
+  Afterwards the labels are what counts. Editing the text only changes the tags that were changed in the text.
+
+  Team members can also write into a comment, each on its own line:
+      Status: To be Fixed
+      Fixed in: 7e555e79
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, field
+
+from build import DONE, STATUS, fetch_pages, is_suggestion, label, status_name, tags_in
+
+COMMAND = re.compile(r"^[ \t]*\**(status|fixed in)\**[ \t]*:[ \t]*\**[ \t]*(\S.*?)[ \t]*$", re.I | re.M)
+FIXED_IN = re.compile(r"^### +Fixed in[ \t]*\n.*?(?=^### |\Z)", re.I | re.M | re.S)
+
+
+@dataclass
+class Change:
+    add: list[str] = field(default_factory=list)
+    remove: list[str] = field(default_factory=list)
+    patch: dict = field(default_factory=dict)                # state, state_reason, body
+
+
+def commands(text: str) -> tuple[str, str]:
+    """Status and version from a text, empty if there is none or the status is unknown."""
+    got = {m[1].lower(): m[2].strip("`* ") for m in COMMAND.finditer(re.sub(r"^```.*?^```", "", (text or "").replace("\r\n", "\n"), flags=re.M | re.S))}
+    version = re.sub(r"[^\w.\- ]", "", got.get("fixed in", ""))[:60].strip()
+    return status_name(got.get("status", "")), version
+
+
+def with_version(body: str, version: str) -> str:
+    return FIXED_IN.sub("", (body or "").replace("\r\n", "\n")).rstrip() + f"\n\n### Fixed in\n\n{version}\n"
+
+
+def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str = "") -> Change:
+    """issue: as it is now. trusted: may the person behind the event change the status? latest(): the status label that was set last."""
+    c, action, body = Change(), event.get("action", ""), issue.get("body") or ""
+    names = [x["name"] for x in issue.get("labels", [])]
+    have = [s for s in STATUS if f"status: {s}" in names]
+    now, closed = have[0] if have else "", issue["state"] == "closed"
+    if len(have) > 1:
+        now = latest()
+    want, act = now, action in ("closed", "reopened") or action == "labeled" and event["label"]["name"].startswith("status: ")
+    if name == "issue_comment":
+        who = event["comment"]["user"]["login"]
+        status, version = commands(event["comment"].get("body")) if trusted else ("", "")
+        want = status or ("fixed" if version else now)
+        act = bool(status or version)
+        if version:
+            c.patch["body"] = with_version(body, version)
+        if trusted and want in ("", "open") and not status and not closed and who not in (issue["user"]["login"], owner):
+            want = "seen"
+    elif action in ("opened", "edited"):
+        before = (event.get("changes", {}).get("body") or {}).get("from") if action == "edited" else ""
+        if before is not None:                               # None: only the title was edited
+            old, new = tags_in(before), tags_in(body)
+            c.add += [f"tag: {t}" for t in new if t not in old and f"tag: {t}" not in names]
+            c.remove += [f"tag: {t}" for t in old if t not in new and f"tag: {t}" in names]
+            status = commands(body)[0]
+            if trusted and status and status != commands(before)[0]:
+                want = status
+        if is_suggestion(issue) and "kind: suggestion" not in names:
+            c.add.append("kind: suggestion")
+        want = want or "open"
+    elif action == "closed" and now not in DONE:
+        want = {"not_planned": "rejected", "duplicate": "duplicate"}.get(issue.get("state_reason") or "", "fixed")
+    elif action == "reopened" and now in DONE:
+        want = "open"
+    if want:
+        c.add += [] if want in have else [f"status: {want}"]
+        c.remove += [f"status: {s}" for s in have if s != want]
+        if (act or want != now) and (want in DONE) != closed:        # not after every small change: a report can be closed a moment before its label follows
+            c.patch |= {"state": "closed", "state_reason": "completed" if want == "fixed" else "not_planned"} if want in DONE else {"state": "open"}
+    return c
+
+
+def call(method: str, url: str, token: str, data: dict | None = None):
+    req = urllib.request.Request(url, method=method, data=json.dumps(data).encode() if data is not None else None,
+                                 headers={"Accept": "application/vnd.github+json", "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read() or b"null")
+
+
+def main():
+    name, repo, token = (os.environ[k] for k in ("GITHUB_EVENT_NAME", "GITHUB_REPOSITORY", "GITHUB_TOKEN"))
+    with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+        event = json.load(f)
+    api = f"https://api.github.com/repos/{repo}"
+    url = f"{api}/issues/{int(event['issue']['number'])}"
+    try:
+        role = call("GET", f"{api}/collaborators/{urllib.parse.quote(event['sender']['login'], safe='')}/permission", token)
+    except urllib.error.HTTPError as e:                      # unknown = no rights
+        print("no role:", e.code)
+        role = {}
+    trusted = role.get("role_name") in ("triage", "write", "maintain", "admin") or role.get("permission") in ("write", "admin")
+
+    def latest() -> str:
+        there = {x["name"] for x in issue["labels"]}
+        set_ = [e["label"]["name"] for e in fetch_pages(f"{url}/events", token) if e.get("event") == "labeled" and e["label"]["name"] in there and e["label"]["name"].startswith("status: ")]
+        return label({"labels": [{"name": n} for n in reversed(set_)]}, "status") or label(issue, "status")
+
+    issue = call("GET", url, token)                          # the event may be older than the report
+    c = plan(name, event, issue, trusted, latest, repo.split("/")[0])
+    print(f"#{issue['number']} trusted={trusted} add={c.add} remove={c.remove} patch={sorted(c.patch)}")
+    if c.add:
+        call("POST", f"{url}/labels", token, {"labels": c.add})
+    for n in c.remove:
+        try:
+            call("DELETE", f"{url}/labels/{urllib.parse.quote(n, safe='')}", token)
+        except urllib.error.HTTPError as e:
+            if e.code != 404:                                # somebody else was faster
+                raise
+    if c.patch:
+        call("PATCH", url, token, c.patch)
+
+
+if __name__ == "__main__":
+    main()

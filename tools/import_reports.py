@@ -13,7 +13,7 @@ MARK = re.compile(r"<!-- report (\S+) -->")
 
 
 def body(r: dict, repo: str) -> str:
-    parts = [("Edition", r["edition"]), ("Mod version", r["mod_version"]), ("Area", r["area"]), ("Summary", r["summary"]), ("Problem", r["problem"]), ("Cause", r["cause"]),
+    parts = [("Edition", r["edition"]), ("Mod version", r["mod_version"]), ("Tags", ", ".join(r["tags"])), ("Summary", r["summary"]), ("Problem", r["problem"]), ("Cause", r["cause"]),
              ("Suggested fix", r["fix"]), ("Attachments", "\n".join(f"- [{Path(f).name}](https://github.com/{repo}/blob/main/{f})" for f in r.get("files", []))), ("Reported by", r["reporter"]), ("Reported on", r["date"]), ("Discord", r["discord"])]
     return f"<!-- report {r['id']} -->\n" + "\n\n".join(f"### {h}\n\n{t.strip()}" for h, t in parts if t.strip()) + "\n"
 
@@ -31,7 +31,7 @@ def run(rows: list[dict], count: int, repo: str, list_issues, create) -> list[st
     todo = [r for r in rows if r["id"] not in there]
     todo = todo[:count] if count else todo
     for r in todo:
-        create({"title": f"[Bug] {r['title']}", "body": body(r, repo), "labels": [f"status: {r['status']}", f"edition: {r['edition']}", f"area: {r['area']}"]})
+        create({"title": f"[Bug] {r['title']}", "body": body(r, repo), "labels": [f"status: {r['status']}", f"edition: {r['edition']}", *(f"tag: {t}" for t in r["tags"])]})
     return [r["id"] for r in todo]
 
 

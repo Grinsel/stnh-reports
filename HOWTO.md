@@ -3,28 +3,35 @@
 You need a free GitHub account. That is all.
 
 1. Look at the [overview](https://spock55000.github.io/stnh-reports/) first. Search for the event ID, the key or a word from the text. Is your bug already there? Open it on GitHub and add a comment instead of a new report.
-2. Click [**Report a bug**](https://github.com/Spock55000/stnh-reports/issues/new/choose) → **Bug report**.
-3. Fill in the form. English, please.
+2. Click [**New report**](https://github.com/Spock55000/stnh-reports/issues/new/choose) and choose **Bug report** or **Suggestion**.
+3. Fill in the form. English, please. Only the fields with a red star are required.
    - **Edition:** release or beta
-   - **Mod version:** the version you play
+   - **Mod version:** choose yours. Not in the list? Choose **other** and write it into the next field.
+   - **Tags:** the same as in the Discord forum, you can choose several
    - **Summary:** one or two sentences
    - **Problem:** numbered steps, then what happens
    - **Cause** and **Suggested fix:** only if you know them
-   - **Screenshots** and **Attachments:** drag the files into the fields
+   - **Screenshots:** click into the field and press **Ctrl + V**
+   - **Save game:** only say whether you have one. Do not upload it here.
 4. Click **Create**. After a minute or two the report is on the overview page.
 
 **Everything here is public.** No save games, no real names, no paths with your user name.
 
-## What the status means
+## What the colours mean
 
-| Status | Meaning |
-|---|---|
-| open | New, nobody has looked at it yet |
-| needs info | The team has a question, please answer in the comments |
-| confirmed | The bug exists, nothing decided yet |
-| accepted | The team wants to fix it |
-| fixed | Fixed, please retest |
-| rejected | Works as intended or will not be changed |
-| duplicate | Already reported, see the linked issue |
+| Colour | Status | Meaning |
+|---|---|---|
+| ● dark orange | Open | New, nobody has looked at it yet |
+| ◉ yellow | Seen | A developer has seen it, nothing decided yet |
+| ◉ yellow | Confirmed | The bug exists, nothing decided yet |
+| ? dark blue | Question | The team has a question, please answer in the comments |
+| → light blue | To be Fixed | The team wants to fix it |
+| → light blue | Fixed in Dev | Fixed by the developers, not in the players' version yet |
+| → light blue | Pending Beta Testing | Please retest in the beta and write a comment |
+| ✓ green | Fixed | Solved, with date and version |
+| ✗ wine red | Working as Intended | Not a bug, it is meant to be like this |
+| ✗ wine red | User Error | Not a bug in the mod |
+| ✗ wine red | Rejected | Will not be changed |
+| = grey | Duplicate | Already reported, see the linked issue |
 
 GitHub tells you by mail or in the bell icon when somebody answers.

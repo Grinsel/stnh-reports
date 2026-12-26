@@ -7,6 +7,7 @@
   "user": {
    "login": "tester"
   },
+  "author_association": "NONE",
   "labels": [
    {
     "name": "status: fixed"
@@ -14,9 +15,11 @@
   ],
   "created_at": "2026-12-11T10:00:00Z",
   "updated_at": "2026-12-11T11:00:00Z",
-  "comments": 1,
+  "closed_at": "2026-12-24T10:00:00Z",
+  "comments": 0,
   "html_url": "https://github.com/owner/stnh-reports/issues/1",
-  "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79\n\n### Area\n\nlocalisation\n\n### Summary\n\nThe title shows no fleet name.\n\n### Problem\n\n1. Lose a fleet.\n2. Finish the rescue project.\n\n### Cause\n\n`TH_mia_fleet_1` instead of `STH_mia_fleet_1`.\n\n### Suggested fix\n\n_No response_"
+  "notes": [],
+  "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79 (beta)\n\n### Stellaris version\n\n4.6.2\n\n### Tags\n\nBug, Localization (Text), Event\n\n### Summary\n\nThe title shows no fleet name.\n\n### Problem\n\n1. Lose a fleet.\n2. Finish the rescue project.\n\n### Cause\n\n`TH_mia_fleet_1` instead of `STH_mia_fleet_1`.\n\n### Suggested fix\n\n_No response_\n\n### Fixed in\n\n0a1b2c3d"
  },
  {
   "number": 2,
@@ -26,6 +29,7 @@
   "user": {
    "login": "tester"
   },
+  "author_association": "NONE",
   "labels": [
    {
     "name": "status: confirmed"
@@ -33,9 +37,11 @@
   ],
   "created_at": "2026-12-12T10:00:00Z",
   "updated_at": "2026-12-12T11:00:00Z",
-  "comments": 2,
+  "closed_at": null,
+  "comments": 0,
   "html_url": "https://github.com/owner/stnh-reports/issues/2",
-  "body": "### Edition\n\nrelease\n\n### Mod version\n\n7e555e79\n\n### Area\n\nbalance\n\n### Summary\n\nThree research labs per planet instead of one.\n\n### Problem\n\nOpen the building list as Undine."
+  "notes": [],
+  "body": "### Edition\n\nrelease\n\n### Mod version\n\nother\n\n### Other mod version\n\n287b59\n\n### Stellaris version\n\n4.6.2\n\n### Tags\n\nBug, Economy\n\n### Summary\n\nThree research labs per planet instead of one.\n\n### Problem\n\nOpen the building list as Undine.\n\n### Game mode\n\nMultiplayer\n\n### OS\n\nWindows\n\n### Empire\n\nUndine Vanguard"
  },
  {
   "number": 3,
@@ -45,6 +51,7 @@
   "user": {
    "login": "tester"
   },
+  "author_association": "NONE",
   "labels": [
    {
     "name": "status: open"
@@ -52,8 +59,163 @@
   ],
   "created_at": "2026-12-13T10:00:00Z",
   "updated_at": "2026-12-13T11:00:00Z",
-  "comments": 3,
+  "closed_at": null,
+  "comments": 1,
   "html_url": "https://github.com/owner/stnh-reports/issues/3",
-  "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79\n\n### Area\n\nevents / code\n\n### Summary\n\n<img src=x onerror=alert(1)> stays text.\n\n### Screenshots\n\n![a](https://github.com/user-attachments/assets/abc-123)\n![b](https://evil.example/x.png)\n![c](https://github.com/user-attachments/a\"onerror=1)"
+  "notes": [
+   {
+    "user": {
+     "login": "somebody"
+    },
+    "author_association": "NONE",
+    "created_at": "2026-12-25T10:00:00Z",
+    "body": "<script>alert(3)</script> ![d](https://evil.example/y.png)"
+   }
+  ],
+  "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79 (beta)\n\n### Stellaris version\n\n4.6.2\n\n### Tags\n\nBug, Event\n\n### Summary\n\n<img src=x onerror=alert(1)> stays text.\n\n### Map\n\n<script>alert(2)</script>\n\n### Screenshots\n\n![a](https://github.com/user-attachments/assets/abc-123)\n![b](https://evil.example/x.png)\n![c](https://github.com/user-attachments/a\"onerror=1)"
+ },
+ {
+  "number": 4,
+  "title": "[Bug] Sample: crash when opening the galaxy map",
+  "state": "open",
+  "state_reason": null,
+  "user": {
+   "login": "tester"
+  },
+  "author_association": "NONE",
+  "labels": [
+   {
+    "name": "status: question"
+   }
+  ],
+  "created_at": "2026-12-14T10:00:00Z",
+  "updated_at": "2026-12-14T11:00:00Z",
+  "closed_at": null,
+  "comments": 1,
+  "html_url": "https://github.com/owner/stnh-reports/issues/4",
+  "notes": [
+   {
+    "user": {
+     "login": "developer"
+    },
+    "author_association": "COLLABORATOR",
+    "created_at": "2026-12-25T10:00:00Z",
+    "body": "Which map size? Please add your `error.log`."
+   }
+  ],
+  "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79 (beta)\n\n### Stellaris version\n\n4.6.2\n\n### Tags\n\nBug, Crash, Generation (Map)\n\n### Summary\n\nThe game closes in year 2210."
+ },
+ {
+  "number": 5,
+  "title": "[Bug] Sample: ship model without texture",
+  "state": "open",
+  "state_reason": null,
+  "user": {
+   "login": "tester"
+  },
+  "author_association": "NONE",
+  "labels": [
+   {
+    "name": "status: to be fixed"
+   }
+  ],
+  "created_at": "2026-12-15T10:00:00Z",
+  "updated_at": "2026-12-15T11:00:00Z",
+  "closed_at": null,
+  "comments": 0,
+  "html_url": "https://github.com/owner/stnh-reports/issues/5",
+  "notes": [],
+  "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79 (beta)\n\n### Stellaris version\n\n4.6.2\n\n### Tags\n\nBug, 3D (Models)\n\n### Summary\n\nThe ship is white."
+ },
+ {
+  "number": 6,
+  "title": "[Bug] Sample: icon missing in the tradition tree",
+  "state": "open",
+  "state_reason": null,
+  "user": {
+   "login": "tester"
+  },
+  "author_association": "NONE",
+  "labels": [
+   {
+    "name": "status: pending beta testing"
+   }
+  ],
+  "created_at": "2026-12-16T10:00:00Z",
+  "updated_at": "2026-12-16T11:00:00Z",
+  "closed_at": null,
+  "comments": 0,
+  "html_url": "https://github.com/owner/stnh-reports/issues/6",
+  "notes": [],
+  "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79 (beta)\n\n### Stellaris version\n\n4.6.2\n\n### Tags\n\nBug, 2D (Icons), UI (Interface)\n\n### Summary\n\nEmpty square instead of an icon.\n\n### Fixed in\n\n0a1b2c3d"
+ },
+ {
+  "number": 7,
+  "title": "[Bug] Sample: Borg are too strong",
+  "state": "closed",
+  "state_reason": null,
+  "user": {
+   "login": "tester"
+  },
+  "author_association": "NONE",
+  "labels": [
+   {
+    "name": "status: working as intended"
+   }
+  ],
+  "created_at": "2026-12-17T10:00:00Z",
+  "updated_at": "2026-12-17T11:00:00Z",
+  "closed_at": "2026-12-24T10:00:00Z",
+  "comments": 0,
+  "html_url": "https://github.com/owner/stnh-reports/issues/7",
+  "notes": [],
+  "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79 (beta)\n\n### Stellaris version\n\n4.6.2\n\n### Tags\n\nBug, To be Categorized\n\n### Summary\n\nThey assimilated everything."
+ },
+ {
+  "number": 8,
+  "title": "[Suggestion] Sample: sort the building list by name",
+  "state": "open",
+  "state_reason": null,
+  "user": {
+   "login": "tester"
+  },
+  "author_association": "NONE",
+  "labels": [
+   {
+    "name": "status: seen"
+   },
+   {
+    "name": "kind: suggestion"
+   }
+  ],
+  "created_at": "2026-12-18T10:00:00Z",
+  "updated_at": "2026-12-18T11:00:00Z",
+  "closed_at": null,
+  "comments": 0,
+  "html_url": "https://github.com/owner/stnh-reports/issues/8",
+  "notes": [],
+  "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79 (beta)\n\n### Stellaris version\n\n4.6.2\n\n### Now\n\nThe order looks random.\n\n### Suggestion\n\nSort by name.\n\n### Why\n\nFaster to find."
+ },
+ {
+  "number": 9,
+  "title": "[Bug] Sample: the same as number 5",
+  "state": "closed",
+  "state_reason": null,
+  "user": {
+   "login": "tester"
+  },
+  "author_association": "NONE",
+  "labels": [
+   {
+    "name": "status: duplicate"
+   }
+  ],
+  "created_at": "2026-12-19T10:00:00Z",
+  "updated_at": "2026-12-19T11:00:00Z",
+  "closed_at": "2026-12-24T10:00:00Z",
+  "comments": 0,
+  "html_url": "https://github.com/owner/stnh-reports/issues/9",
+  "notes": [],
+  "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79 (beta)\n\n### Stellaris version\n\n4.6.2\n\n### Tags\n\nBug, 3D (Models)\n\n### Summary\n\nWhite ship."
  }
 ]

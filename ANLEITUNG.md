@@ -11,19 +11,53 @@
 Wie jemand meldet, steht in [HOWTO.md](HOWTO.md). Diesen Link kannst du Testern schicken:
 `https://github.com/Spock55000/stnh-reports/blob/main/HOWTO.md`
 
-## Status ändern
+## Ampel und Status
 
-1. Bericht unter **Issues** öffnen.
-2. Rechts bei **Labels** auf das Zahnrad klicken.
-3. Den alten Status abwählen, den neuen anklicken. Es soll immer nur **ein** Status gewählt sein.
-4. Bei **fixed**, **rejected** oder **duplicate** unten auf **Close issue** klicken.
+| Ampel | Status auf GitHub | Im Werkzeug |
+|---|---|---|
+| ● dunkelorange, neu | open | gemeldet |
+| ◉ gelb, gesehen | seen | – |
+| ◉ gelb, gesehen | confirmed | bestätigt |
+| ? dunkelblau, Frage offen | question | – |
+| → hellblau, in Bearbeitung | to be fixed | angenommen |
+| → hellblau, in Bearbeitung | fixed in dev | in Entwicklung behoben |
+| → hellblau, in Bearbeitung | pending beta testing | bitte nachtesten |
+| ✓ grün, gelöst | fixed | behoben |
+| ✗ weinrot, zurückgewiesen | working as intended | so gewollt |
+| ✗ weinrot, zurückgewiesen | user error | Bedienfehler |
+| ✗ weinrot, zurückgewiesen | rejected | abgelehnt |
+| = grau, doppelt | duplicate | – |
 
-Üblicher Weg: **open → confirmed → accepted → fixed**. Fehlt etwas, dazwischen **needs info** und die Frage als Kommentar.
+**Mit der Maus:** Bericht unter **Issues** öffnen, rechts bei **Labels** auf das Zahnrad, den neuen Status anklicken. Der alte verschwindet von selbst. Bei Grün, Rot und Grau wird der Bericht auch von selbst geschlossen.
+
+**Mit einem Kommentar:** je eine eigene Zeile, das geht nur mit Rechten im Repo.
+
+```
+Status: To be Fixed
+Fixed in: 7e555e79
+```
+
+`Fixed in:` allein genügt für „gelöst“. Die Version oder der Push steht dann mit dem Datum auf der Seite.
+
+**Von selbst:** Antwortet ein Entwickler auf einen neuen Bericht, wird er gelb. Das gilt nicht für den Besitzer des Repos und nicht für den, der den Bericht geschrieben hat.
+
+## Notizen
+
+Notizen sind die Kommentare unter dem Bericht. Sie stehen auch auf der Seite. **Alles ist öffentlich.**
+
+## Tags
+
+Es sind dieselben wie im Werkzeug und im Forum. Der Tester wählt sie im Formular, daraus werden von selbst Labels. Ändern kann man sie rechts bei **Labels**. Die Liste aller Tags und Status steht in `labels.json`.
+
+## Versionen im Formular
+
+Die Liste aktualisiert sich jede Nacht von selbst. Übernommen werden nur Versionen aus Berichten vom Team oder aus Berichten, die schon jemand angesehen hat. Von Hand geht es in `versions.json`, neue Einträge kommen nach vorn. Falsche gehören dort unter `never`.
+Weil der Lauf dabei selbst ins Repo schreibt, in Fork vor dem Ändern immer erst **Pull**.
 
 ## Wer darf was?
 
 - Melden und kommentieren darf jeder mit einem GitHub-Konto.
-- Status ändern und schließen dürfen nur eingeladene Leute: **Settings → Collaborators → Add people**.
+- Status und Tags ändern dürfen nur eingeladene Leute: **Settings → Collaborators → Add people**.
 
 ## Ältere Berichte aus Discord einspielen
 
@@ -31,4 +65,4 @@ Wie jemand meldet, steht in [HOWTO.md](HOWTO.md). Diesen Link kannst du Testern 
 
 ## Wenn die Seite nicht stimmt
 
-**Actions → Build overview → Run workflow**. Bleibt der Lauf rot, darauf klicken und die Meldung ansehen.
+**Actions → Build overview → Run workflow**. Stimmen Labels nicht, dort auf **Set labels** sehen. Bleibt der Lauf rot, darauf klicken und die Meldung ansehen.

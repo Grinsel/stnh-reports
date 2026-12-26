@@ -1,0 +1,22 @@
+name: Update version list
+# Takes new mod and game versions from checked reports into the forms. See tools/versions.py
+on:
+  schedule: [{cron: "17 4 * * *"}]
+  push: {branches: [main], paths: [versions.json, labels.json]}
+  workflow_dispatch:
+permissions: {contents: write, issues: read}
+concurrency: {group: versions}
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python tools/versions.py --repo "$GITHUB_REPOSITORY"
+        env: {GITHUB_TOKEN: "${{ github.token }}"}
+      - run: |
+          git add versions.json .github/ISSUE_TEMPLATE
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update version list"
+          git pull --rebase && git push

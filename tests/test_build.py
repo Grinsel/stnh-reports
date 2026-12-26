@@ -8,6 +8,8 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "tools"))
 import build  # noqa: E402
 import import_reports as imp  # noqa: E402
+import triage  # noqa: E402
+import versions  # noqa: E402
 
 
 class Build(unittest.TestCase):
@@ -22,9 +24,20 @@ class Build(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_fields(self):
-        self.assertEqual([(r["number"], r["status"], r["area"]) for r in self.rows], [(3, "open", "events"), (2, "confirmed", "balance"), (1, "fixed", "localisation")])
-        self.assertEqual(self.rows[2]["fix"], "")
-        self.assertEqual([r["edition"] for r in self.rows], ["beta", "release", "beta"])
+        self.assertEqual([(r["number"], r["status"], r["light"], r["tags"]) for r in self.rows[-3:]],
+                         [(3, "open", "new", ["Bug", "Event"]), (2, "confirmed", "seen", ["Bug", "Economy"]), (1, "fixed", "solved", ["Bug", "Localization (Text)", "Event"])])
+        one = self.rows[-1]
+        self.assertEqual((one["fix"], one["fixed_in"], one["closed"]), ("", "0a1b2c3d", "2026-12-24"))
+        self.assertEqual([(r["edition"], r["mod_version"], r["game_version"]) for r in self.rows[-3:]], [("beta", "7e555e79", "4.6.2"), ("release", "287b59", "4.6.2"), ("beta", "7e555e79", "4.6.2")])
+        self.assertEqual([r["number"] for r in self.rows if r["kind"] == "suggestion"], [8])
+
+    def test_light_is_never_only_a_colour(self):
+        page = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertEqual({r["light"] for r in self.rows}, set(build.LIGHTS))
+        for text in ("✓ Fixed · 2026-12-24 in 0a1b2c3d", "→ To be Fixed", "? Question", "✗ Working as Intended", "◉ Seen", "● Open"):
+            self.assertIn(text, page)
+        for light in build.LIGHTS:
+            self.assertIn(f'.l-{light.replace(" ", "-")}{{', build.CSS)
 
     def test_user_text_is_never_html(self):
         for f in ("index.html", "report/3.html"):
@@ -41,11 +54,12 @@ class Build(unittest.TestCase):
         self.assertEqual(build.report(i)["status"], "rejected")
         self.assertEqual(build.report(i | {"labels": [{"name": "status: accepted"}], "state_reason": "completed"})["status"], "fixed")
         self.assertEqual(build.report(i | {"labels": [{"name": "status: duplicate"}]})["status"], "duplicate")
-        self.assertEqual(build.report(i | {"state": "open", "labels": [{"name": "status: needs info"}]})["status"], "needs info")
+        self.assertEqual(build.report(i | {"state": "open", "labels": [{"name": "status: needs info"}]})["status"], "question")
+        self.assertEqual(build.report(i | {"state_reason": "duplicate"})["status"], "duplicate")
 
 
 class Import(unittest.TestCase):
-    ROWS = [{"id": f"r{n}", "title": f"T{n}", "edition": "beta", "mod_version": "7e555e79", "area": "events", "status": "open", "summary": "S", "problem": "P", "cause": "", "fix": "```\na <b>\n```",
+    ROWS = [{"id": f"r{n}", "title": f"T{n}", "edition": "beta", "mod_version": "7e555e79", "tags": ["Bug", "Event"], "status": "open", "summary": "S", "problem": "P", "cause": "", "fix": "```\na <b>\n```",
              "reporter": "Spock", "date": "2026-12-24", "discord": "https://discord.com/channels/1/2", "files": ["files/x/list.csv"]} for n in range(3)]
 
     def test_one_then_the_rest_and_never_twice(self):
@@ -56,13 +70,96 @@ class Import(unittest.TestCase):
         self.assertEqual(imp.run(self.ROWS, 0, "a/b", there, made.append), [])
 
     def test_imported_report_reads_back(self):
-        i = {"number": 1, "title": "[Bug] T", "state": "open", "created_at": "2026-12-25T1", "updated_at": "2026-12-25T1", "html_url": "https://github.com/a/b", "labels": [{"name": "status: open"}, {"name": "area: events"}]}
+        i = {"number": 1, "title": "[Bug] T", "state": "open", "created_at": "2026-12-25T1", "updated_at": "2026-12-25T1", "html_url": "https://github.com/a/b", "labels": [{"name": "status: open"}, {"name": "tag: Bug"}, {"name": "tag: Event"}]}
         r = build.report(i | {"body": imp.body(self.ROWS[0], "a/b"), "user": {"login": "github-actions[bot]"}})
-        self.assertEqual((r["reporter"], r["created"], r["edition"], r["area"], r["summary"]), ("Spock", "2026-12-24", "beta", "events", "S"))
+        self.assertEqual((r["reporter"], r["created"], r["edition"], r["tags"], r["summary"]), ("Spock", "2026-12-24", "beta", ["Bug", "Event"], "S"))
         self.assertEqual(r["files"], [{"name": "list.csv", "url": "https://github.com/a/b/blob/main/files/x/list.csv"}])
         self.assertEqual(build.LINK.findall("[x](https://evil.example/a) [y](javascript:alert(1))"), [])
         self.assertIn("<pre>a &lt;b&gt;</pre>", build.page(r))
         self.assertEqual(build.report(i | {"body": imp.body(self.ROWS[0], "a/b"), "user": {"login": "someone"}})["reporter"], "someone")
+
+    def test_every_stored_report_uses_known_tags(self):
+        rows = json.loads((HERE.parent / "import/reports.json").read_text(encoding="utf-8"))
+        self.assertEqual([r["id"] for r in rows if not r["tags"] or set(r["tags"]) - set(build.TAGS)], [])
+
+
+class Triage(unittest.TestCase):
+    def issue(self, *labels, body="", state="open", title="[Bug] T", reason=None):
+        return {"number": 1, "title": title, "state": state, "state_reason": reason, "user": {"login": "tester"}, "labels": [{"name": n} for n in labels], "body": body}
+
+    def plan(self, action, issue, trusted=False, latest="", name="issues", **event):
+        c = triage.plan(name, {"action": action, **event}, issue, trusted, lambda: latest, "Boss")
+        return sorted(c.add), sorted(c.remove), c.patch
+
+    def comment(self, text, issue, trusted=True, who="dev"):
+        return self.plan("created", issue, trusted, name="issue_comment", comment={"user": {"login": who}, "body": text})
+
+    def test_new_report_gets_labels_from_its_text(self):
+        for body in ("### Tags\n\nBug, UI (Interface)\n\n### Summary\n\nS", "**Tags:** bug, ui (interface), nonsense"):
+            self.assertEqual(self.plan("opened", self.issue(body=body)), (["status: open", "tag: Bug", "tag: UI (Interface)"], [], {}))
+        self.assertEqual(self.plan("opened", self.issue("status: open", title="[Suggestion] T")), (["kind: suggestion"], [], {}))
+
+    def test_status_in_the_text_needs_rights(self):
+        i = self.issue(body="Status: Fixed\nTags: Bug")
+        self.assertEqual(self.plan("opened", i), (["status: open", "tag: Bug"], [], {}))
+        self.assertEqual(self.plan("opened", i, True), (["status: fixed", "tag: Bug"], [], {"state": "closed", "state_reason": "completed"}))
+        self.assertEqual(self.comment("Status: fixed\nFixed in: abc", self.issue("status: open"), False), ([], [], {}))
+
+    def test_editing_changes_only_the_edited_tags(self):
+        i = self.issue("status: seen", "tag: Bug", "tag: Economy", body="Tags: Bug, Event")
+        self.assertEqual(self.plan("edited", i, changes={"body": {"from": "Tags: Bug, Crash"}}), (["tag: Event"], [], {}))
+        self.assertEqual(self.plan("edited", self.issue("status: seen", "tag: Bug", body="Tags: Event"), changes={"body": {"from": "Tags: Bug"}}), (["tag: Event"], ["tag: Bug"], {}))
+        self.assertEqual(self.plan("edited", i, changes={"title": {"from": "x"}}), ([], [], {}))
+
+    def test_one_status_and_the_newest_wins(self):
+        i = self.issue("status: open", "status: fixed")
+        new = {"label": {"name": "status: fixed"}}
+        self.assertEqual(self.plan("labeled", i, True, "fixed", **new), ([], ["status: open"], {"state": "closed", "state_reason": "completed"}))
+        self.assertEqual(self.plan("labeled", self.issue("status: to be fixed", state="closed"), True, **{"label": {"name": "status: to be fixed"}}), ([], [], {"state": "open"}))
+        self.assertEqual(self.plan("labeled", self.issue("status: open", state="closed"), True, label={"name": "tag: Bug"}), ([], [], {}))
+        self.assertEqual(self.plan("unlabeled", self.issue(), True, label={"name": "status: open"}), ([], [], {}))
+
+    def test_closing_and_reopening(self):
+        for reason, status in (("completed", "fixed"), ("not_planned", "rejected"), ("duplicate", "duplicate")):
+            self.assertEqual(self.plan("closed", self.issue("status: open", state="closed", reason=reason)), ([f"status: {status}"], ["status: open"], {}))
+        self.assertEqual(self.plan("closed", self.issue("status: user error", state="closed", reason="completed")), ([], [], {}))
+        self.assertEqual(self.plan("reopened", self.issue("status: fixed")), (["status: open"], ["status: fixed"], {}))
+
+    def test_comments_of_the_team(self):
+        i = self.issue("status: open", body="### Summary\n\nS\n\n### Fixed in\n\nold\n\n### Cause\n\nC")
+        add, remove, patch = self.comment("Thanks!\n**Fixed in:** `7e555e79`", i)
+        self.assertEqual((add, remove, patch["state"]), (["status: fixed"], ["status: open"], "closed"))
+        self.assertEqual(build.sections(patch["body"]), {"summary": "S", "cause": "C", "fixed in": "7e555e79"})
+        self.assertEqual(self.comment("Status: To be Fixed", i), (["status: to be fixed"], ["status: open"], {}))
+        self.assertEqual(self.comment("status: angenommen", i), (["status: to be fixed"], ["status: open"], {}))
+        self.assertEqual(self.comment("Fixed in: <b>x</b>", i)[2]["body"].count("<"), 0)
+
+    def test_first_answer_of_a_developer_means_seen(self):
+        i = self.issue("status: open")
+        self.assertEqual(self.comment("I look into it", i), (["status: seen"], ["status: open"], {}))
+        for who, trusted in (("tester", True), ("Boss", True), ("other", False)):
+            self.assertEqual(self.comment("hello", i, trusted, who), ([], [], {}))
+        self.assertEqual(self.comment("hello", self.issue("status: question")), ([], [], {}))
+
+
+class Versions(unittest.TestCase):
+    KNOWN = {"beta": ["7e555e79"], "release": [], "game": ["4.6.2"], "never": ["bad0bad0"]}
+
+    def issue(self, version, status="open", role="NONE", game="4.7", day=1):
+        return {"number": day, "title": "[Bug] T", "state": "open", "user": {"login": "x"}, "author_association": role, "created_at": f"2026-12-{day:02}T1", "updated_at": "2026-12-01T1", "html_url": "",
+                "labels": [{"name": f"status: {status}"}], "body": f"### Edition\n\nbeta\n\n### Mod version\n\nother\n\n### Other mod version\n\n{version}\n\n### Stellaris version\n\n{game}"}
+
+    def test_only_checked_reports_count(self):
+        got = versions.learn(self.KNOWN, [self.issue("aaaaaaa1"), self.issue("aaaaaaa2", "rejected"), self.issue("aaaaaaa3", "confirmed", day=2), self.issue("aaaaaaa4", role="COLLABORATOR", day=3),
+                                          self.issue("bad0bad0", "seen"), self.issue('x"] evil', "seen", game="4.6.10")])
+        self.assertEqual(got, {"beta": ["aaaaaaa4", "aaaaaaa3", "7e555e79"], "release": [], "game": ["4.7", "4.6.10", "4.6.2"], "never": ["bad0bad0"]})
+
+    def test_forms_are_up_to_date(self):
+        opts = versions.options(json.loads((build.ROOT / "versions.json").read_text(encoding="utf-8")))
+        for f in versions.FORMS.glob("*.yml"):
+            text = f.read_text(encoding="utf-8")
+            self.assertEqual(versions.fill(text, opts), text, f"{f.name}: run python tools/versions.py")
+        self.assertIn('"7e555e79 (beta)", ', text)
 
 
 if __name__ == "__main__":
