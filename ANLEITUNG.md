@@ -78,6 +78,8 @@ Tester antworten mit einem Kommentar, eine Zeile je Punkt: `1.1 ok`, `1.1 bug no
 - **Text für Discord:** Unter **Versions** lässt sich zu jeder Version ausklappen, was gelöst wurde, als fertiger Text zum Kopieren.
 - **Am dringendsten:** Die Rangliste zeigt nur offene Berichte. Punkte: Absturz 10, „still there“ je 5, 👍 je 3, Notizen je 1 (höchstens 5), Alter 1 je Woche (höchstens 8). Berichte in Bearbeitung stehen am Ende.
 - Hat ein Bericht einen Screenshot, steht ein kleines Bild in der Übersicht.
+- **Zahlen und Dank:** Unten auf jeder Seite. Berichte je Monat, häufige Tags und eine Liste aller, die gemeldet oder getestet haben. Heißt jemand auf Discord anders als auf GitHub, führt `people.json` beide Namen zusammen.
+- **Abonnieren:** `feed.xml` meldet neue und gelöste Berichte in jedem Feed-Leser.
 - „Habe ich auch“: Ein 👍 unter dem Bericht auf GitHub genügt. Die Seite zählt mit und kann danach sortieren.
 - Filter stehen in der Adresse der Seite. Man kann den Link also mit Filtern verschicken.
 

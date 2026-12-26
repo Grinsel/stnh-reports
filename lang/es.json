@@ -121,5 +121,20 @@
  "Copied": "Copiado",
  "Marked, now press Ctrl + C": "Seleccionado, ahora pulsa Ctrl + C",
  "Discord takes 2000 characters per message, please send it in parts.": "Discord admite 2000 caracteres por mensaje, envíalo en partes.",
- "Solved, version not given": "Resuelto, versión no indicada"
+ "Solved, version not given": "Resuelto, versión no indicada",
+ "Numbers and thanks": "Cifras y agradecimientos",
+ "Still open": "Aún abiertos",
+ "People who helped": "Personas que ayudaron",
+ "Reported": "Notificados",
+ "Reported and solved per month": "Notificados y resueltos por mes",
+ "As a table": "Como tabla",
+ "Month": "Mes",
+ "What the reports are about": "De qué tratan los informes",
+ "Thank you!": "¡Gracias!",
+ "Every report and every test makes the mod better.": "Cada informe y cada prueba mejoran el mod.",
+ "Name": "Nombre",
+ "Tests": "Pruebas",
+ "Tests are answers with <b>works now</b> or <b>still there</b> and points of test plans. Rejected and duplicate reports do not count.": "Las pruebas son respuestas con <b>works now</b> (ya funciona) o <b>still there</b> (sigue ahí) y puntos de planes de prueba. Los informes rechazados y duplicados no cuentan.",
+ "Subscribe (feed)": "Suscribirse (feed)",
+ "Put this address into a feed reader. It tells you about new and solved reports.": "Añade esta dirección a un lector de feeds. Avisa de informes nuevos y resueltos."
 }

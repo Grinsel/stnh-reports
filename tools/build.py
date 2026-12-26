@@ -11,6 +11,7 @@ import urllib.request
 from pathlib import Path
 
 import plans
+import stats
 
 ROOT = Path(__file__).resolve().parent.parent
 LABELS = json.loads((ROOT / "labels.json").read_text(encoding="utf-8"))          # the only list of status, traffic light and tags
@@ -247,8 +248,8 @@ def T_title(s: str) -> str:
 def shell(title: str, body: str, repo: str, up: str = "") -> str:
     gh = f"https://github.com/{html.escape(repo, quote=True)}"
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><script src="{up}lang.js"></script><script>{LANG_SCRIPT};{THEME}</script>'
-            f'<link rel="stylesheet" href="{up}style.css"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports{T("Bugs and suggestions for Star Trek New Horizons", "small")}</a>'
-            f'<nav><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#sort=urgent">{T("Most urgent")}</a><a href="{up}versions.html">{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button><a class="go" href="{gh}/issues/new/choose">{T("New report")}</a></nav></div></header><main>{body}</main></body></html>')
+            f'<link rel="stylesheet" href="{up}style.css"><link rel="alternate" type="application/atom+xml" title="STNH Reports" href="{up}feed.xml"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports{T("Bugs and suggestions for Star Trek New Horizons", "small")}</a>'
+            f'<nav><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#sort=urgent">{T("Most urgent")}</a><a href="{up}versions.html">{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button><a class="go" href="{gh}/issues/new/choose">{T("New report")}</a></nav></div></header><main>{body}</main><footer class="foot"><a href="{up}stats.html">{T("Numbers and thanks")}</a><a href="{up}files.html">{T("Files for your report")}</a><a href="{up}feed.xml" {T_title("Put this address into a feed reader. It tells you about new and solved reports.")}>{T("Subscribe (feed)")}</a></footer></body></html>')
 
 
 css = lambda light: light.replace(" ", "-")
@@ -393,10 +394,12 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     (out / "flags").mkdir(exist_ok=True)
     for f in (ROOT / "lang").glob("*.svg"):
         (out / "flags" / f.name).write_bytes(f.read_bytes())
-    (out / "style.css").write_text(CSS, encoding="utf-8")
+    (out / "style.css").write_text(CSS + "\n" + stats.CSS, encoding="utf-8")
     (out / "index.html").write_text(index(rows, repo), encoding="utf-8")
     (out / "files.html").write_text(files_page(repo), encoding="utf-8")
     (out / "files.js").write_text((ROOT / "tools/files.js").read_text(encoding="utf-8"), encoding="utf-8")
+    (out / "stats.html").write_text(shell("Numbers and thanks · STNH Reports", stats.page(rows, T), repo), encoding="utf-8")
+    (out / "feed.xml").write_text(stats.feed(rows, site(repo)), encoding="utf-8")
     (out / "versions.html").write_text(versions_page(rows, versions, repo), encoding="utf-8")
     (out / "index.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "llms.txt").write_text("# STNH Reports\n\nBug reports for Star Trek New Horizons, written by testers. Full data: index.json\n\n"

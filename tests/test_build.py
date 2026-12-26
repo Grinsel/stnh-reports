@@ -10,6 +10,7 @@ import unittest
 import zipfile
 from datetime import datetime
 from pathlib import Path
+from xml.etree import ElementTree
 from unittest import mock
 
 HERE = Path(__file__).parent
@@ -18,6 +19,7 @@ import build  # noqa: E402
 import plans  # noqa: E402
 import remind  # noqa: E402
 import import_reports as imp  # noqa: E402
+import stats  # noqa: E402
 import triage  # noqa: E402
 import versions  # noqa: E402
 
@@ -96,7 +98,7 @@ class Build(unittest.TestCase):
         self.assertEqual(build.names_in("STH_borg.1007 in events/STH_borg_events.txt:12, tr_might_5, has_country_flag, version 4.6.2"), {"sth_borg.1007", "tr_might_5"})
 
     def test_user_text_is_never_html(self):
-        for f in ("index.html", "report/3.html", "versions.html", "report/1.html", "report/6.html", "report/10.html"):
+        for f in ("index.html", "report/3.html", "versions.html", "report/1.html", "report/6.html", "report/10.html", "stats.html", "feed.xml"):
             page = (self.out / f).read_text(encoding="utf-8")
             self.assertNotIn("<script>alert", page)
             self.assertNotIn("<img src=x", page)
@@ -104,6 +106,26 @@ class Build(unittest.TestCase):
 
     def test_image_from_github(self):
         self.assertEqual((self.out / "report/3.html").read_text(encoding="utf-8").count("<img ") - build.LANG_SCRIPT.count("<img "), 1)
+
+    def test_thanks(self):
+        self.assertEqual(stats.thanks(self.rows)[:2], [("tester", 7, 0), ("tester2", 0, 3)])
+        old = self.rows[-1] | {"reporter": "Spock"}
+        self.assertEqual(stats.thanks([old, old | {"reporter": "Spock55000"}, old | {"reporter": "github-actions[bot]"}, old | {"light": "duplicate"}]), [("Spock55000", 2, 0)])
+
+    def test_months_have_no_gap(self):
+        r = lambda day, closed="": {"created": day, "closed": closed, "light": "solved" if closed else "new", "history": []}
+        self.assertEqual(stats.months([r("2026-11-30", "2027-01-02"), r("2026-11-01")]), [("2026-11", 2, 0), ("2026-12", 0, 0), ("2027-01", 0, 1)])
+        self.assertEqual(len(stats.months([r("2020-01-01", "2026-01-01")])), 12)
+        self.assertEqual(stats.months([]), [])
+
+    def test_feed(self):
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        got = ElementTree.parse(self.out / "feed.xml").getroot()
+        titles = [e.text for e in got.findall("a:entry/a:title", ns)]
+        self.assertEqual((len(titles), titles[0]), (11, "Solved: Sample: fleet name is empty in STH_mia_event.5 (#1)"))
+        self.assertIn('New bug: Sample: <script>alert(1)</script> & "quotes" (#3)', titles)
+        ElementTree.fromstring(stats.feed([self.rows[0] | {"title": "a\x00\x0b\ud800<b>"}], "https://a.github.io/b/").encode())
+        ElementTree.fromstring(stats.feed([], "https://a.github.io/b/").encode())
 
     def test_thumbnail(self):
         page = (self.out / "index.html").read_text(encoding="utf-8")
@@ -115,9 +137,9 @@ class Build(unittest.TestCase):
                          "**Fixed in v1 (beta)**\n- STH\\_a @\u200beveryone \\*\\*x\\*\\* \\[y\\](z) (#1)\n\n**Please test**\n- b (#2)\n\nAll reports: <https://spock55000.github.io/stnh-reports/versions.html>")
 
     def test_every_language_is_complete(self):
-        code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8")
+        code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8") + (build.ROOT / "tools/stats.py").read_text(encoding="utf-8")
         need_js = set(re.findall(r'(?:say|add)\("([^"]+)"\)', (build.ROOT / "tools/files.js").read_text(encoding="utf-8")))
-        need = set(re.findall(r"""(?<![\w])(?:T|T_title|tr)\((?:"([^"]+)"|'([^']+)')""", code)) | {("_name", "")}
+        need = set(re.findall(r"""(?<![\w])(?:T|T_title|tr)\((?:"([^"]+)"|'([^']+)')""", code)) | {("_name", ""), ("Reports", ""), ("Still open", ""), ("Solved", ""), ("People who helped", "")}
         need = {a or b for a, b in need} | {n for _, n in build.FIELDS + build.FACTS} | {x["description"] for x in build.STATUS.values()} | {x.capitalize() for x in build.LIGHTS}
         for f in self.out.rglob("*.html"):
             need |= {html.unescape(x) for x in re.findall(r' data-t[tp]?="([^"]*)"', f.read_text(encoding="utf-8"))}

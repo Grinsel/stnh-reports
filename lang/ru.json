@@ -121,5 +121,20 @@
  "Copied": "Скопировано",
  "Marked, now press Ctrl + C": "Выделено, теперь нажмите Ctrl + C",
  "Discord takes 2000 characters per message, please send it in parts.": "Discord принимает 2000 символов в сообщении, отправьте частями.",
- "Solved, version not given": "Решено, версия не указана"
+ "Solved, version not given": "Решено, версия не указана",
+ "Numbers and thanks": "Цифры и благодарности",
+ "Still open": "Ещё открыто",
+ "People who helped": "Людей помогло",
+ "Reported": "Сообщено",
+ "Reported and solved per month": "Сообщено и решено по месяцам",
+ "As a table": "Таблицей",
+ "Month": "Месяц",
+ "What the reports are about": "О чём сообщения",
+ "Thank you!": "Спасибо!",
+ "Every report and every test makes the mod better.": "Каждое сообщение и каждый тест делают мод лучше.",
+ "Name": "Имя",
+ "Tests": "Тесты",
+ "Tests are answers with <b>works now</b> or <b>still there</b> and points of test plans. Rejected and duplicate reports do not count.": "Тесты — это ответы с <b>works now</b> (теперь работает) или <b>still there</b> (всё ещё есть) и пункты планов тестов. Отклонённые и повторные сообщения не считаются.",
+ "Subscribe (feed)": "Подписаться (лента)",
+ "Put this address into a feed reader. It tells you about new and solved reports.": "Добавьте этот адрес в программу для чтения лент. Она сообщит о новых и решённых сообщениях."
 }
