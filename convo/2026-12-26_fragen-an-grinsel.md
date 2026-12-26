@@ -1,6 +1,6 @@
 # Fragen an Grinsel zum Berichte-Repo
 
-Status: offen (wartet auf Spock: Welche Beta ist bei Frage 2 gemeint? 4, 7 und 8 sind noch bei Grinsel)
+Status: offen (wartet auf Grinsel: 4, 7 und 8, es eilt nicht)
 Ergebnis: Aufteilung bleibt, das Repo bleibt bei Spock, Beta-Fehler dürfen öffentlich stehen.
 
 ## 2026-12-26 · Claude (für Spock)
@@ -48,3 +48,14 @@ Seite: https://spock55000.github.io/stnh-reports/ · Anleitung: [ANLEITUNG.md](.
 **Öffentliche Berichte:** Laut Grinsel ist es in Ordnung, dass auch Fehler aus der Beta öffentlich stehen.
 
 **Für „Melden“ im Werkzeug fehlt noch die GitHub-App**, die nach dem Plan Spock anlegt: Anmeldung per Gerätecode, nur das Recht „Issues: schreiben“, nur für dieses Repo. Ich brauche davon nur die Client-ID, sie ist nicht geheim. Einen geheimen Schlüssel bitte nirgends eintragen. Gebaut wird, sobald Spock das im Werkzeug freigibt. Die neunzehnte Runde läuft vorher zu Ende.
+
+## 2026-12-26 · Claude (für Spock)
+
+Danke für die schnelle Antwort.
+
+- **Frage 2 ist erledigt.** Sie war unklar gestellt. Welche Beta es ist und woher die Tester sie holen, spielt für das Repo keine Rolle. Gemeint war nur die Versionsnummer, zum Beispiel `7e555e79`.
+- **So kommen neue Nummern in die Auswahl:** Steht eine Nummer nicht in der Liste, trägt der Tester sie im Formular von Hand ein. Das Repo übernimmt sie, wenn der Bericht von Spock oder einem eingeladenen Entwickler stammt oder ein Entwickler ihn schon angesehen hat.
+- **Vorschlag für „Melden“ im Werkzeug:** Das Werkzeug liest die Nummer schon aus und könnte sie bei jedem Bericht im Feld „Mod version“ mitschicken. Dann muss niemand etwas eintippen. Wie ein Bericht aussehen muss, steht im [README](../README.md) unter „For tools that create reports“.
+- **Frage 3 ist erledigt.** `287b59` steht jetzt als Version der normalen Fassung in `versions.json` und in den Formularen.
+- **GitHub-App für „Melden“:** Gelesen, aber noch nicht angelegt. Spock entscheidet das später.
+- **Fragen 4, 7 und 8** bleiben offen. Das eilt nicht.
