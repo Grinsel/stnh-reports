@@ -145,13 +145,13 @@ def report(issue: dict) -> dict:
     version = s.get("mod version", "")
     listed = re.match(r"(.+?) \((release|beta)\)\Z", version)
     version = listed[1] if listed else version
-    edition = (label(issue, "edition") or s.get("edition", "")).lower()
+    edition = (label(issue, "edition") or (listed[2] if listed else s.get("edition", ""))).lower()   # the version knows better than the old field "Edition"
     edition = "release" if edition == "public" else edition
     pick = lambda value, other: s.get(other, "") if value.lower() in ("", "other") else value
     kind, way = kind_of(issue), history(issue)
     return {"number": issue["number"], "title": re.sub(r"^\[(?:Bug|Suggestion|Test plan)\]", "", issue["title"], flags=re.I).strip(), "kind": kind,
             "status": status, "light": STATUS[status]["light"], "tags": [x["name"][5:] for x in issue.get("labels", []) if x["name"].startswith("tag: ")] or tags_in(issue.get("body") or ""),
-            "edition": edition if edition in EDITION else listed[2] if listed else "", "mod_version": pick(version, "other mod version")[:60], "game_version": pick(s.get("stellaris version", ""), "other stellaris version")[:30],
+            "edition": edition if edition in EDITION else "", "mod_version": pick(version, "other mod version")[:60], "game_version": pick(s.get("stellaris version", ""), "other stellaris version")[:30],
             "fixed_in": s.get("fixed in", "")[:60] if status in ("fixed", "fixed in dev", "pending beta testing") else "", "closed": (issue.get("closed_at") or "")[:10] if closed else "",
             "reporter": s["reported by"][:60] if bot and s.get("reported by") else login, "bot": bot, "created": s["reported on"] if bot and DATE.match(s.get("reported on", "")) else issue["created_at"][:10], "updated": issue["updated_at"][:10],
             "comments": issue.get("comments", 0), "too": (issue.get("reactions") or {}).get("+1", 0), "history": way, "again": retests(issue, way) if kind == "bug" else [], "points": plans.read(s.get("points", ""), issue.get("notes", [])) if kind == "test plan" else [], "url": issue["html_url"],

@@ -84,6 +84,8 @@ Es sind dieselben wie im Werkzeug und im Forum. Der Tester wählt sie im Formula
 
 ## Versionen im Formular
 
+Fassung und Version sind eine Auswahl, zum Beispiel `287b59 (release)` oder `7e555e79 (beta)`. So können sie nicht mehr voneinander abweichen.
+
 **Neuer Push oder neues Stellaris:** **Actions → Update version list → Run workflow**, die Version eintragen, Art wählen (beta, release oder game). Sie steht dann als neueste im Formular. Offene Berichte aus älteren Versionen bekommen auf der Seite das Schild „older version“ und stehen unter „Please check again“.
 
 Ohne Handgriff geht es auch: Die Liste sieht nach jedem neuen Bericht und jede Nacht nach, ob es neue Versionen gibt. Eine Version aus einem Bericht des Teams gilt als neueste, die von anderen Testern kommt dahinter. Übernommen werden nur Versionen aus Berichten vom Team oder aus Berichten, die schon jemand angesehen hat. Von Hand geht es in `versions.json`, neue Einträge kommen nach vorn. Falsche gehören dort unter `never`.

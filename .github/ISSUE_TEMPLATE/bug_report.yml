@@ -9,18 +9,11 @@ body:
         **This repository is public.** Please do not post save games, real names, or paths that contain your user name.
         Only the fields with a red star are required. Pictures: click into the field "Screenshots" and press Ctrl + V.
   - type: dropdown
-    id: edition
-    attributes:
-      label: Edition
-      description: Which version of the mod do you play?
-      options: [release, beta]
-    validations: {required: true}
-  - type: dropdown
     id: mod_version
     attributes:
       label: Mod version
-      description: The main menu shows it. Not in the list? Choose the last entry and write it into the next field.
-      options: ["7e555e79 (beta)", "46479a94 (beta)", "2f84d094 (beta)", "287b59 (release)", "other"]  # auto: mod
+      description: Which version of the mod do you play? The main menu shows it. Not in the list? Choose "other" for your edition and write it into the next field.
+      options: ["287b59 (release)", "7e555e79 (beta)", "46479a94 (beta)", "2f84d094 (beta)", "other (release)", "other (beta)"]  # auto: mod
     validations: {required: true}
   - type: input
     id: other_mod_version
@@ -86,6 +79,11 @@ body:
   - type: textarea
     id: images
     attributes: {label: Screenshots, description: "Click into this field and press Ctrl + V, or drag images into it."}
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Attachments
+      description: "Please add error.log if you can, and game.log for problems with events. You find them in Documents/Paradox Interactive/Stellaris/logs. Drag them into this field, at most 25 MB each, larger ones as .zip. Check them for your user name first. No save games."
   - type: dropdown
     id: save
     attributes:
@@ -95,6 +93,3 @@ body:
   - type: input
     id: save_start
     attributes: {label: Mod version at the start of the save game, description: "Only if it differs from the version above."}
-  - type: textarea
-    id: attachments
-    attributes: {label: Attachments, description: "Logs and other files, e.g. .txt, .log, .csv or .zip. Check logs for your user name first. No save games."}

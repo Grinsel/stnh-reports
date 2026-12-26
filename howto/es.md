@@ -9,13 +9,13 @@ Solo necesitas una cuenta gratuita de GitHub.
 1. Mira primero la [vista general](https://spock55000.github.io/stnh-reports/). Busca el ID del evento, la clave o una palabra del texto. ¿Ya está tu error? Ábrelo en GitHub y pon un 👍, o añade un comentario si sabes algo más. No escribas un informe nuevo, por favor.
 2. Haz clic en [**New report**](https://github.com/Spock55000/stnh-reports/issues/new/choose) y elige **Bug report** (error) o **Suggestion** (sugerencia). **Test plan** es para desarrolladores.
 3. Rellena el formulario, en inglés, por favor. Solo son obligatorios los campos con una estrella roja.
-   - **Edition:** release (versión normal) o beta
-   - **Mod version:** tu versión. ¿No está en la lista? Elige **other** y escríbela en el campo siguiente.
+   - **Mod version:** tu versión con su edición: `release` (versión normal) o `beta`. ¿No está en la lista? Elige **other (release)** u **other (beta)** y escríbela en el campo siguiente.
    - **Tags:** las mismas etiquetas que en el foro de Discord, puedes elegir varias
    - **Summary:** una o dos frases
    - **Problem:** pasos numerados y después lo que ocurre
    - **Cause** (causa) y **Suggested fix** (solución propuesta): solo si las conoces
    - **Screenshots:** haz clic en el campo y pulsa **Ctrl + V**
+   - **Attachments:** adjunta `error.log` y, si el problema es de eventos, también `game.log`. Están en `Documents/Paradox Interactive/Stellaris/logs`. Comprueba antes que no aparezca tu nombre de usuario.
    - **Save game:** indica solo si tienes una partida guardada. No la subas aquí.
 4. Haz clic en **Create**. En uno o dos minutos el informe aparece en la vista general.
 

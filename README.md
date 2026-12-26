@@ -35,7 +35,7 @@ Nothing has dependencies.
 
 ### For tools that create reports
 
-Title `[Bug] …`, `[Suggestion] …` or `[Test plan] …`. The text uses the labels of the form as headings: `### Mod version`, an empty line, then the answer. For tags, a line `Tags: Bug, Event` works too.
+Title `[Bug] …`, `[Suggestion] …` or `[Test plan] …`. The text uses the labels of the form as headings: `### Mod version`, an empty line, then the answer. `### Mod version` contains the edition: `7e555e79 (beta)` or `287b59 (release)`. For tags, a line `Tags: Bug, Event` works too.
 Labels are not needed: testers without rights cannot set them, *Set labels* does it. A status in the text (`Status: To be Fixed`) only counts if the author has rights in this repository, everybody else starts with *Open*.
 
 Reports are ordinary user text: the page escapes everything and shows images only from GitHub.

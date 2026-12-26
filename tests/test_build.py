@@ -290,6 +290,15 @@ class Versions(unittest.TestCase):
             self.assertEqual(versions.fill(text, opts), text, f"{f.name}: run python tools/versions.py")
         self.assertIn('"7e555e79 (beta)", ', text)
 
+    def test_edition_and_version_cannot_differ(self):
+        def got(body):
+            r = build.report(self.issue("x", "open") | {"body": body, "labels": []})
+            return r["edition"], r["mod_version"]
+        self.assertEqual(got("### Mod version\n\n287b59 (release)"), ("release", "287b59"))
+        self.assertEqual(got("### Mod version\n\nother (beta)\n\n### Other mod version\n\nabcdef12"), ("beta", "abcdef12"))
+        self.assertEqual(got("### Edition\n\nrelease\n\n### Mod version\n\n7e555e79 (beta)"), ("beta", "7e555e79"))
+        self.assertEqual(got("### Edition\n\nbeta\n\n### Mod version\n\n7e555e79"), ("beta", "7e555e79"))
+
 
 if __name__ == "__main__":
     unittest.main()

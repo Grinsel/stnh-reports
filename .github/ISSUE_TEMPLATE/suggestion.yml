@@ -9,18 +9,11 @@ body:
         **This repository is public.** Please do not post save games, real names, or paths that contain your user name.
         Pictures: click into a large field and press Ctrl + V.
   - type: dropdown
-    id: edition
-    attributes:
-      label: Edition
-      description: Which version of the mod is the suggestion for?
-      options: [release, beta]
-    validations: {required: true}
-  - type: dropdown
     id: mod_version
     attributes:
       label: Mod version
-      description: The main menu shows it. Not in the list? Choose the last entry and write it into the next field.
-      options: ["7e555e79 (beta)", "46479a94 (beta)", "2f84d094 (beta)", "287b59 (release)", "other"]  # auto: mod
+      description: Which version of the mod is the suggestion for? The main menu shows it. Not in the list? Choose "other" for your edition and write it into the next field.
+      options: ["287b59 (release)", "7e555e79 (beta)", "46479a94 (beta)", "2f84d094 (beta)", "other (release)", "other (beta)"]  # auto: mod
     validations: {required: true}
   - type: input
     id: other_mod_version

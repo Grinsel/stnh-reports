@@ -11,7 +11,7 @@ import os
 import re
 from pathlib import Path
 
-from build import ROOT, TAGS, fetch, report
+from build import EDITION, ROOT, TAGS, fetch, report
 
 FORMS = ROOT / ".github" / "ISSUE_TEMPLATE"
 MOST = 10                                                    # this many per edition in the forms, versions.json keeps all
@@ -52,7 +52,7 @@ def newest(known: dict, kind: str, value: str) -> dict:
 
 
 def options(v: dict) -> dict[str, list[str]]:
-    return {"mod": [f"{x} ({e})" for e in ("beta", "release") for x in v[e][:MOST]] + [OTHER], "game": v["game"][:MOST] + [OTHER], "tags": list(TAGS)}
+    return {"mod": [f"{x} ({e})" for e in EDITION for x in v[e][:MOST]] + [f"{OTHER} ({e})" for e in EDITION], "game": v["game"][:MOST] + [OTHER], "tags": list(TAGS)}
 
 
 def fill(form: str, opts: dict[str, list[str]]) -> str:
