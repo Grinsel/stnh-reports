@@ -43,6 +43,10 @@ Fixed in: 7e555e79
 
 **Von selbst:** Antwortet ein Entwickler auf einen neuen Bericht, wird er gelb. Das gilt nicht für den Besitzer des Repos und nicht für den, der den Bericht geschrieben hat.
 
+## Sprachen
+
+Die Seite gibt es in sieben Sprachen: Englisch, Deutsch, Französisch, Spanisch, Portugiesisch (Brasilien), Polnisch und Russisch. Sie richtet sich nach dem Browser, oben kann man umschalten. Status, Tags, Formular und Berichte bleiben Englisch, damit alle dasselbe lesen. Die Anleitungen für Tester liegen in `howto`, die Wörter der Seite in `lang`. **Alles ist mit KI übersetzt und nicht von Muttersprachlern geprüft.**
+
 ## Notizen
 
 Notizen sind die Kommentare unter dem Bericht. Sie stehen auch auf der Seite. **Alles ist öffentlich.**

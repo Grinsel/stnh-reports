@@ -1,0 +1,47 @@
+# Comment signaler un bug
+
+[English](../HOWTO.md) · [Deutsch](de.md) · Français · [Español](es.md) · [Português (Brasil)](pt.md) · [Polski](pl.md) · [Русский](ru.md)
+
+*Traduit par une IA, non relu par un locuteur natif.*
+
+Il vous faut seulement un compte GitHub gratuit.
+
+1. Regardez d'abord la [vue d'ensemble](https://spock55000.github.io/stnh-reports/). Cherchez l'ID de l'événement, la clé ou un mot du texte. Votre bug y est déjà ? Ouvrez-le sur GitHub et mettez un 👍, ou ajoutez un commentaire si vous en savez plus. Merci de ne pas créer de nouveau rapport.
+2. Cliquez sur [**New report**](https://github.com/Spock55000/stnh-reports/issues/new/choose) et choisissez **Bug report** (bug) ou **Suggestion**. **Test plan** est réservé aux développeurs.
+3. Remplissez le formulaire, en anglais s'il vous plaît. Seuls les champs avec une étoile rouge sont obligatoires.
+   - **Edition :** release (version normale) ou beta
+   - **Mod version :** votre version. Absente de la liste ? Choisissez **other** et écrivez-la dans le champ suivant.
+   - **Tags :** les mêmes que sur le forum Discord, plusieurs choix possibles
+   - **Summary :** une ou deux phrases
+   - **Problem :** des étapes numérotées, puis ce qui se passe
+   - **Cause** et **Suggested fix** (correction proposée) : seulement si vous les connaissez
+   - **Screenshots :** cliquez dans le champ et appuyez sur **Ctrl + V**
+   - **Save game :** indiquez seulement si vous avez une sauvegarde. Ne l'envoyez pas ici.
+4. Cliquez sur **Create**. Après une ou deux minutes, le rapport apparaît dans la vue d'ensemble.
+
+**Tout ici est public.** Pas de sauvegardes, pas de vrais noms, pas de chemins contenant votre nom d'utilisateur.
+
+## Signification des couleurs
+
+| Couleur | Statut | Signification |
+|---|---|---|
+| ● orange foncé | Open | Nouveau, personne ne l'a encore regardé |
+| ◉ jaune | Seen | Un développeur l'a vu, rien n'est encore décidé |
+| ◉ jaune | Confirmed | Le bug existe, rien n'est encore décidé |
+| ? bleu foncé | Question | L'équipe a une question, répondez dans les commentaires |
+| → bleu clair | To be Fixed | L'équipe veut le corriger |
+| → bleu clair | Fixed in Dev | Corrigé par les développeurs, pas encore dans la version des joueurs |
+| → bleu clair | Pending Beta Testing | Retestez dans la bêta et commentez |
+| ✓ vert | Fixed | Résolu, avec date et version |
+| ✗ bordeaux | Working as Intended | Pas un bug, c'est voulu |
+| ✗ bordeaux | User Error | Pas un bug du mod |
+| ✗ bordeaux | Rejected | Ne sera pas modifié |
+| = gris | Duplicate | Déjà signalé, voir le rapport lié |
+
+**À vérifier de nouveau :** ce filtre montre les rapports ouverts d'anciennes versions. Si vous en voyez un dans la version la plus récente, ou plus du tout, écrivez un commentaire.
+
+**Vous avez testé une correction ?** Écrivez un commentaire qui commence par `works now` (ça marche) ou `still there` (toujours là), avec la version si possible. La vue d'ensemble les compte.
+
+**Plans de test :** les développeurs listent des points à vérifier. Répondez par un commentaire, une ligne par point : `1.1 ok`, `1.1 bug ce qui s'est passé` (en anglais) ou `1.1 skip` (impossible à tester).
+
+GitHub vous prévient par e-mail ou par la cloche quand quelqu'un répond.

@@ -1,0 +1,47 @@
+# Jak zgłosić błąd
+
+[English](../HOWTO.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Português (Brasil)](pt.md) · Polski · [Русский](ru.md)
+
+*Przetłumaczone przez AI, niesprawdzone przez rodzimego użytkownika języka.*
+
+Potrzebujesz tylko darmowego konta na GitHubie.
+
+1. Najpierw zajrzyj do [przeglądu](https://spock55000.github.io/stnh-reports/). Szukaj ID zdarzenia, klucza lub słowa z tekstu. Twój błąd już tam jest? Otwórz go na GitHubie i zostaw 👍 albo napisz komentarz, jeśli wiesz coś więcej. Prosimy nie tworzyć nowego zgłoszenia.
+2. Kliknij [**New report**](https://github.com/Spock55000/stnh-reports/issues/new/choose) i wybierz **Bug report** (błąd) lub **Suggestion** (propozycja). **Test plan** jest dla deweloperów.
+3. Wypełnij formularz, prosimy po angielsku. Wymagane są tylko pola z czerwoną gwiazdką.
+   - **Edition:** release (zwykła wersja) lub beta
+   - **Mod version:** twoja wersja. Nie ma jej na liście? Wybierz **other** i wpisz ją w następnym polu.
+   - **Tags:** te same co na forum Discorda, można wybrać kilka
+   - **Summary:** jedno lub dwa zdania
+   - **Problem:** ponumerowane kroki, a potem co się dzieje
+   - **Cause** (przyczyna) i **Suggested fix** (proponowana poprawka): tylko jeśli je znasz
+   - **Screenshots:** kliknij pole i naciśnij **Ctrl + V**
+   - **Save game:** podaj tylko, czy masz zapis gry. Nie przesyłaj go tutaj.
+4. Kliknij **Create**. Po minucie lub dwóch zgłoszenie pojawi się w przeglądzie.
+
+**Wszystko tutaj jest publiczne.** Żadnych zapisów gry, prawdziwych nazwisk ani ścieżek z nazwą użytkownika.
+
+## Co oznaczają kolory
+
+| Kolor | Status | Znaczenie |
+|---|---|---|
+| ● ciemnopomarańczowy | Open | Nowe, nikt jeszcze tego nie oglądał |
+| ◉ żółty | Seen | Deweloper to widział, nic jeszcze nie ustalono |
+| ◉ żółty | Confirmed | Błąd istnieje, nic jeszcze nie ustalono |
+| ? ciemnoniebieski | Question | Zespół ma pytanie, odpowiedz w komentarzach |
+| → jasnoniebieski | To be Fixed | Zespół chce to naprawić |
+| → jasnoniebieski | Fixed in Dev | Naprawione przez deweloperów, jeszcze nie w wersji graczy |
+| → jasnoniebieski | Pending Beta Testing | Sprawdź ponownie w becie i skomentuj |
+| ✓ zielony | Fixed | Rozwiązane, z datą i wersją |
+| ✗ bordowy | Working as Intended | To nie błąd, tak ma być |
+| ✗ bordowy | User Error | To nie błąd moda |
+| ✗ bordowy | Rejected | Nie zostanie zmienione |
+| = szary | Duplicate | Już zgłoszone, zobacz powiązane zgłoszenie |
+
+**Sprawdź ponownie:** ten filtr pokazuje otwarte zgłoszenia ze starszych wersji. Jeśli któreś z nich występuje w najnowszej wersji albo już nie występuje, napisz komentarz.
+
+**Poprawka sprawdzona?** Napisz komentarz zaczynający się od `works now` (już działa) lub `still there` (nadal jest), najlepiej z wersją. Przegląd je zlicza.
+
+**Plany testów:** deweloperzy podają punkty do sprawdzenia. Odpowiedz komentarzem, jeden wiersz na punkt: `1.1 ok`, `1.1 bug co się stało` (po angielsku) lub `1.1 skip` (nie da się sprawdzić).
+
+GitHub powiadomi cię e-mailem lub dzwonkiem, gdy ktoś odpowie.

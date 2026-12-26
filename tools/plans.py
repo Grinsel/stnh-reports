@@ -52,16 +52,17 @@ def read(text: str, comments: list[dict] = ()) -> list[dict]:
     return points
 
 
-def show(r: dict) -> str:
+def show(r: dict, T) -> str:
+    """T: marks our own words for the translation, see build.py."""
     esc = lambda s: html.escape(s, quote=True)
     out = ""
     for p in r["points"]:
-        parts = "".join(f'<p class="text">{f"<b>{name}:</b> " if name else ""}{esc(p[k])}</p>' for k, name in (("empire", "Empire"), ("steps", ""), ("expect", "Expected"), ("wrong", "Wrong")) if p[k])
+        parts = "".join(f'<p class="text">{f"<b>{T(name)}:</b> " if name else ""}{esc(p[k])}</p>' for k, name in (("empire", "Empire"), ("steps", ""), ("expect", "Expected"), ("wrong", "Wrong")) if p[k])
         results = "".join(f'<li>{SAYS[x["state"]]}: <b>{esc(x["by"])}</b> <span class="mut">{x["date"]}</span> {esc(x["note"])}</li>' for x in p["results"])
-        out += f'<div class="point"><b>{esc(p["no"])} {esc(p["title"])}</b>{parts}' + (f'<ul class="short">{results}</ul>' if results else '<p class="mut">Not tested yet.</p>') + "</div>"
+        out += f'<div class="point"><b>{esc(p["no"])} {esc(p["title"])}</b>{parts}' + (f'<ul class="short">{results}</ul>' if results else f'<p class="mut">{T("Not tested yet.")}</p>') + "</div>"
     first = esc(r["points"][0]["no"])
-    return (f'<section><h2>Points</h2>{out}</section><section><h2>Send your result</h2><p>Write a note on GitHub, one line per point: <code>{first} ok</code>, <code>{first} bug what happened</code> or <code>{first} skip</code>.</p>'
-            f'<p><a href="{r["number"]}.txt" download="test-plan-{r["number"]}.txt">Text file for the test plan in the STNH tool</a></p></section>')
+    return (f'<section><h2>{T("Points")}</h2>{out}</section><section><h2>{T("Send your result")}</h2><p>{T("Write a note on GitHub, one line per point:")} <code>{first} ok</code> · <code>{first} bug what happened</code> · <code>{first} skip</code>.</p>'
+            f'<p><a href="{r["number"]}.txt" download="test-plan-{r["number"]}.txt">{T("Text file for the test plan in the STNH tool")}</a></p></section>')
 
 
 def as_list(r: dict) -> str:

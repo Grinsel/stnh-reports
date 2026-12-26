@@ -1,5 +1,7 @@
 # How to report a bug
 
+English · [Deutsch](howto/de.md) · [Français](howto/fr.md) · [Español](howto/es.md) · [Português (Brasil)](howto/pt.md) · [Polski](howto/pl.md) · [Русский](howto/ru.md)
+
 You need a free GitHub account. That is all.
 
 1. Look at the [overview](https://spock55000.github.io/stnh-reports/) first. Search for the event ID, the key or a word from the text. Is your bug already there? Open it on GitHub and give it a 👍, or add a comment if you know more. Please do not write a new report.

@@ -197,8 +197,8 @@ CSS = """:root{color-scheme:light dark;--bg:#eef1f6;--fg:#1a1f29;--mut:#566172;-
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0f18;--fg:#e6eaf2;--mut:#9ba7b8;--card:#141a26;--line:#28324a;--acc:#86bdff;--soft:#1b2333;--sh:none}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:20px 16px 48px}a{color:var(--acc)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .top{color:#fff;background:radial-gradient(circle at 60% 16%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 87% 89%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 11% 15%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 49% 95%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 55% 10%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 15% 9%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 50% 8%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 29% 85%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 51% 13%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 91% 5%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 63% 9%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 95% 8%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 98% 87%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 11% 9%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 11% 20%,#cfe0ff 0.6px,#0000 1.4px),radial-gradient(circle at 9% 17%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 75% 9%,#fff 0.6px,#0000 1.4px),radial-gradient(circle at 35% 95%,#ffe9c4 0.6px,#0000 1.4px),radial-gradient(circle at 74% 85%,#fff 1px,#0000 1.8px),radial-gradient(circle at 21% 95%,#ffe9c4 1px,#0000 1.8px),radial-gradient(circle at 67% 7%,#ffe9c4 1px,#0000 1.8px),radial-gradient(circle at 47% 87%,#fff 1px,#0000 1.8px),radial-gradient(circle at 74% 90%,#fff 1px,#0000 1.8px),radial-gradient(circle at 56% 8%,#cfe0ff 1px,#0000 1.8px),radial-gradient(circle at 35% 85%,#ffe9c4 1px,#0000 1.8px),radial-gradient(circle at 37% 8%,#fff 1px,#0000 1.8px),radial-gradient(circle at 49% 91%,#ffe9c4 1.4px,#0000 2.2px),radial-gradient(circle at 32% 7%,#fff 1.4px,#0000 2.2px),radial-gradient(circle at 98% 92%,#ffe9c4 1.4px,#0000 2.2px),radial-gradient(ellipse at 80% 130%,#2c4f9e,#0000 60%),linear-gradient(120deg,#0a1128,#14224a)}
-.top>div{max-width:1120px;margin:auto;padding:22px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}.top a{color:#fff}.top .home{font-size:1.45rem;font-weight:700;text-decoration:none}.top .home small{display:block;font-size:.88rem;font-weight:400;color:#c3cfea}
-.top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.top button{font:inherit;color:#fff;background:#ffffff1f;border:1px solid #ffffff55;border-radius:8px;padding:7px 12px;cursor:pointer}.top button:hover{background:#ffffff33}.top .go{background:#ffb454;color:#1a1f29;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:8px}.top .go:hover{background:#ffc577}
+.top>div{max-width:1120px;margin:auto;padding:22px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.top a{color:#fff}.top .home{font-size:1.45rem;font-weight:700;text-decoration:none}.top .home small{display:block;font-size:.88rem;font-weight:400;color:#c3cfea}
+.top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.top select{color:#fff;background:#24356b;border-color:#ffffff55;padding:7px 8px;width:7rem}.top button{font:inherit;color:#fff;background:#ffffff1f;border:1px solid #ffffff55;border-radius:8px;padding:7px 12px;cursor:pointer}.top button:hover{background:#ffffff33}.top .go{background:#ffb454;color:#1a1f29;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:8px}.top .go:hover{background:#ffc577}
 h1{margin:12px 0 8px;font-size:1.55rem;line-height:1.3;overflow-wrap:anywhere}h2{font-size:1.05rem;margin:0 0 6px}.mut{color:var(--mut)}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);max-width:100%}#find{flex:1 1 260px}.bad{border-color:#d1242f}label.rx{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--light);border-radius:10px;box-shadow:var(--sh);padding:12px 16px;margin:10px 0;text-decoration:none;color:inherit}.item:hover{border-color:var(--acc);border-left-color:var(--light)}
@@ -215,14 +215,30 @@ ol.way{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}ol
 
 # Before the page is drawn, otherwise a dark page flashes white. Without a choice the browser decides
 THEME = """const R=document.documentElement,M=matchMedia("(prefers-color-scheme:dark)"),dark=()=>R.dataset.theme?R.dataset.theme==="dark":M.matches;try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")R.dataset.theme=t}catch{}
-addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("theme"),show=()=>{b.textContent=dark()?"☀ Light":"☾ Dark"};b.addEventListener("click",()=>{R.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",R.dataset.theme)}catch{}show()});M.addEventListener("change",show);b.hidden=false;show()})"""
+addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("theme"),show=()=>{b.textContent=dark()?"☀ "+tr("Light"):"☾ "+tr("Dark")};b.addEventListener("click",()=>{R.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",R.dataset.theme)}catch{}show()});M.addEventListener("change",show);addEventListener("spoken",show);b.hidden=false;show()})"""
+
+
+# English is in the page. lang.js holds the other languages, the script puts them in. Only our own words are marked with T, never the text of a user
+LANG_SCRIPT = """const LG=window.STNH_LANG||{},pick=x=>x&&(x==="en"||LG[x])?x:"";let lang="en";try{lang=pick(localStorage.getItem("lang"))||(navigator.languages||[navigator.language]).map(x=>pick(x.slice(0,2).toLowerCase())).find(Boolean)||"en"}catch{}
+const tr=s=>(LG[lang]||{})[s]||s;function speak(){document.documentElement.lang=lang;for(const e of document.querySelectorAll("[data-t]"))e.innerHTML=tr(e.dataset.t);for(const e of document.querySelectorAll("[data-tt]"))e.title=tr(e.dataset.tt);for(const e of document.querySelectorAll("[data-tp]"))e.placeholder=tr(e.dataset.tp);
+const h=document.getElementById("howto");h.href=lang==="en"?h.dataset.en:h.dataset.other.replace("LANG",lang);dispatchEvent(new Event("spoken"))}
+addEventListener("DOMContentLoaded",()=>{const s=document.getElementById("lang");s.innerHTML='<option value="en">English</option>'+Object.keys(LG).map(x=>`<option value="${x}">${LG[x]._name}</option>`).join("");s.value=lang;s.hidden=false;s.addEventListener("change",()=>{lang=s.value;try{localStorage.setItem("lang",lang)}catch{}speak()});speak()})"""
+
+
+def T(s: str, tag: str = "span") -> str:
+    """Our own text that has a translation in lang/."""
+    return f'<{tag} data-t="{html.escape(s, quote=True)}">{s}</{tag}>'
+
+
+def T_title(s: str) -> str:
+    return f'title="{html.escape(s, quote=True)}" data-tt="{html.escape(s, quote=True)}"'
 
 
 def shell(title: str, body: str, repo: str, up: str = "") -> str:
     gh = f"https://github.com/{html.escape(repo, quote=True)}"
-    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><script>{THEME}</script>'
-            f'<link rel="stylesheet" href="{up}style.css"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports<small>Bugs and suggestions for Star Trek New Horizons</small></a>'
-            f'<nav><a href="{up}index.html#kind=suggestion">Suggestions</a><a href="{up}index.html#kind=test+plan">Test plans</a><a href="{up}versions.html">Versions</a><a href="{gh}/blob/main/HOWTO.md">How to report</a><button type="button" id="theme" title="Light or dark" hidden></button><a class="go" href="{gh}/issues/new/choose">New report</a></nav></div></header><main>{body}</main></body></html>')
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><script src="{up}lang.js"></script><script>{LANG_SCRIPT};{THEME}</script>'
+            f'<link rel="stylesheet" href="{up}style.css"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports{T("Bugs and suggestions for Star Trek New Horizons", "small")}</a>'
+            f'<nav><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}versions.html">{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><select id="lang" aria-label="Language" hidden></select><button type="button" id="theme" aria-label="Light or dark" hidden></button><a class="go" href="{gh}/issues/new/choose">{T("New report")}</a></nav></div></header><main>{body}</main></body></html>')
 
 
 css = lambda light: light.replace(" ", "-")
@@ -232,7 +248,7 @@ def pill(r: dict) -> str:
     """Traffic light, always with the word."""
     show, light = STATUS[r["status"]]["show"], r["light"]
     when = " ".join(x for x in (r["closed"] if r["status"] == "fixed" else "", f'in {r["fixed_in"]}' if r["fixed_in"] else "") if x)
-    return f'<span class="tag light l-{css(light)}" title="{html.escape(STATUS[r["status"]]["description"], quote=True)}">{SYMBOL[light]} {html.escape(" · ".join(x for x in (show, when) if x))}</span>'
+    return f'<span class="tag light l-{css(light)}" {T_title(STATUS[r["status"]]["description"])}>{SYMBOL[light]} {html.escape(" · ".join(x for x in (show, when) if x))}</span>'
 
 
 def tags(r: dict) -> str:
@@ -240,10 +256,10 @@ def tags(r: dict) -> str:
     game = f' · Stellaris {html.escape(r["game_version"])}' if r["game_version"] else ""
     good, bad = (sum(a["works"] is x for a in r["again"]) for x in (True, False))
     done = sum(bool(p["results"]) for p in r["points"])
-    return (pill(r) + ("<b>" + small(r["kind"].capitalize()) + "</b>" if r["kind"] in KINDS else "") + (small(f"✓ works now: {good}") if good else "") + (small(f"✗ still there: {bad}") if bad else "")
-            + (small(f"{done} of {len(r['points'])} points tested") if r["points"] else "") + "".join(small(t) for t in r["tags"]) + small(r["edition"] or "edition unknown")
-            + ('<span class="tag warn" title="There is a newer version. Does it still happen?">older version</span>' if r.get("old_version") else "")
-            + f'<span class="mut">#{r["number"]} · {html.escape(r["mod_version"] or "version unknown")}{game} · {html.escape(r["reporter"])} · {r["created"]}</span>')
+    return (pill(r) + (f'<span class="tag"><b>{T(r["kind"].capitalize())}</b></span>' if r["kind"] in KINDS else "") + (small(f"✓ works now: {good}") if good else "") + (small(f"✗ still there: {bad}") if bad else "")
+            + (f'<span class="tag">{done}/{len(r["points"])} {T("points tested")}</span>' if r["points"] else "") + "".join(small(t) for t in r["tags"]) + (small(r["edition"]) if r["edition"] else f'<span class="tag">{T("edition unknown")}</span>')
+            + ('' + f'<span class="tag warn" {T_title("There is a newer version. Does it still happen?")}>{T("older version")}</span>' if r.get("old_version") else "")
+            + f'<span class="mut">#{r["number"]} · {html.escape(r["mod_version"]) or T("version unknown")}{game} · {html.escape(r["reporter"])} · {r["created"]}</span>')
 
 
 SCRIPT = r"""const q=i=>document.getElementById(i),S=["status","tag","kind","edition","version","stellaris","reporter","sort"],L=document.querySelectorAll(".lights button"),I=[...document.querySelectorAll(".item")];let light="";
@@ -251,29 +267,29 @@ function f(){const t=q("find").value,r=q("rx").checked;let test,bad=false;if(r){
 let n=0;const c={};for(const e of I){const d=e.dataset,base=test(d.find)&&S.every(s=>s==="sort"||!q(s).value||(s==="tag"?d.tag.split("|").includes(q(s).value):d[s]===q(s).value))&&(!q("old").checked||d.old==="1");if(base)c[d.light]=(c[d.light]||0)+1;const ok=base&&(!light||d.light===light);e.hidden=!ok;n+=ok}
 for(const b of L){const x=c[b.dataset.light]||0;b.setAttribute("aria-pressed",b.dataset.light===light);b.classList.toggle("none",!x);b.lastElementChild.textContent=x}
 const k=q("sort").value,v=e=>k==="number"?0:k==="updated"?Date.parse(e.dataset.updated):+e.dataset[k];q("list").append(...[...I].sort((a,b)=>v(b)-v(a)||b.dataset.number-a.dataset.number));
-q("find").classList.toggle("bad",bad);q("count").textContent=(bad?"This pattern is not valid. ":"")+n+(n===1?" report":" reports");
+q("find").classList.toggle("bad",bad);q("count").textContent=(bad?tr("This pattern is not valid.")+" ":"")+tr("Reports")+": "+n;
 const h=new URLSearchParams();if(t)h.set("find",t);if(r)h.set("rx",1);if(q("old").checked)h.set("old",1);if(light)h.set("light",light);for(const s of S)if(q(s).value&&q(s).value!=="number")h.set(s,q(s).value);q("reset").hidden=!h.size;try{history.replaceState(null,"",h.size?"#"+h:location.pathname+location.search)}catch{}}
 function load(){const h=new URLSearchParams(location.hash.slice(1));q("find").value=h.get("find")||"";q("rx").checked=h.has("rx");q("old").checked=h.has("old");light=[...L].some(b=>b.dataset.light===h.get("light"))?h.get("light"):"";for(const s of S){q(s).value=h.get(s)||(s==="sort"?"number":"");if(q(s).selectedIndex<0)q(s).selectedIndex=0}f()}
-for(const i of ["find","rx","old",...S])q(i).addEventListener("input",f);for(const b of L)b.addEventListener("click",()=>{light=light===b.dataset.light?"":b.dataset.light;f()});q("reset").addEventListener("click",()=>{location.hash="";load()});addEventListener("hashchange",load);load()"""
+for(const i of ["find","rx","old",...S])q(i).addEventListener("input",f);for(const b of L)b.addEventListener("click",()=>{light=light===b.dataset.light?"":b.dataset.light;f()});q("reset").addEventListener("click",()=>{location.hash="";load()});addEventListener("hashchange",load);addEventListener("spoken",f);load()"""
 
 
 def index(rows: list[dict], repo: str) -> str:
     esc = lambda s: html.escape(s, quote=True)
-    choice = lambda name, values: f'<select id="{name}" aria-label="{name}"><option value="">All: {name.replace("stellaris", "Stellaris")}</option>' + "".join(f'<option value="{esc(v)}">{esc(t)}</option>' for v, t in values) + "</select>"
+    choice = lambda name, values, own=False: f'<select id="{name}" aria-label="{name}">{T("All: " + name.replace("stellaris", "Stellaris"), "option").replace("<option", '<option value=""', 1)}' + "".join(f'<option value="{esc(v)}"{" data-t=" + chr(34) + esc(t) + chr(34) if own else ""}>{esc(t)}</option>' for v, t in values) + "</select>"
     same = lambda values: [(v, v) for v in values]
     uniq = lambda k: same(sorted({r[k] for r in rows if r[k]}))
-    lights = "".join(f'<button type="button" class="light l-{css(x)}" data-light="{x}" aria-pressed="false">{SYMBOL[x]} {x.capitalize()} <span>{sum(r["light"] == x for r in rows)}</span></button>' for x in LIGHTS)
+    lights = "".join(f'<button type="button" class="light l-{css(x)}" data-light="{x}" aria-pressed="false">{SYMBOL[x]} {T(x.capitalize())} <span>{sum(r["light"] == x for r in rows)}</span></button>' for x in LIGHTS)
     find = lambda r: " ".join([r["title"], *(r[k] for k in ("summary", "cause", "idea", "where", "recent_event", "empire", "fixed_in")), *r["tags"], f'#{r["number"]}'])
-    count = lambda n, sign, word: f'<span title="{n} {word}">{sign} {n}</span>' if n else ""
+    count = lambda n, sign, word: f'<span {T_title(word)}>{sign} {n}</span>' if n else ""
     items = "".join(f'<a class="item l-{css(r["light"])}" href="report/{r["number"]}.html" data-light="{r["light"]}" data-status="{r["status"]}" data-tag="{esc("|".join(r["tags"]))}" data-kind="{r["kind"]}" data-edition="{r["edition"]}" '
                     f'data-version="{esc(r["mod_version"])}" data-stellaris="{esc(r["game_version"])}" data-reporter="{esc(r["reporter"])}" data-old="{"1" if r.get("old_version") else ""}" data-number="{r["number"]}" data-updated="{r["updated"]}" data-too="{r["too"]}" data-comments="{r["comments"]}" '
-                    f'data-find="{esc(find(r))}"><b class="t">{esc(r["title"])}</b><span class="side">{" ".join(x for x in (count(r["too"], "👍", "people have this too"), count(r["comments"], "💬", "notes")) if x)}</span>'
+                    f'data-find="{esc(find(r))}"><b class="t">{esc(r["title"])}</b><span class="side">{" ".join(x for x in (count(r["too"], "👍", "People who have this too"), count(r["comments"], "💬", "Notes")) if x)}</span>'
                     f'<span class="say">{esc(" ".join((r["summary"] or r["idea"]).split())[:240])}</span><span class="meta">{tags(r)}</span></a>' for r in rows)
     return shell("STNH Reports", f'''<div class="lights" role="group" aria-label="Traffic light">{lights}</div>
-<div class="bar"><input id="find" type="search" placeholder="Words from title, event ID, key …" aria-label="Search"><label class="rx" title="Search with a regular expression, e.g. STH_(borg|undine)\\.\\d+"><input id="rx" type="checkbox">RegEx</label>
-{choice("status", [(n, x["show"]) for n, x in STATUS.items()])}{choice("tag", same(TAGS))}{choice("kind", [("bug", "Bug reports"), ("suggestion", "Suggestions"), ("test plan", "Test plans")])}{choice("edition", same(EDITION))}{choice("version", uniq("mod_version"))}{choice("stellaris", uniq("game_version"))}{choice("reporter", uniq("reporter"))}
-<label class="rx" title="Still open, but there is a newer version. Does it still happen?"><input id="old" type="checkbox">Please check again</label></div>
-<div class="line"><p class="mut" id="count" aria-live="polite">{len(rows)} reports</p><button class="plain" id="reset" type="button" hidden>Reset filters</button><select id="sort" aria-label="Sort"><option value="number">Newest first</option><option value="updated">Last changed</option><option value="too">Most 👍</option><option value="comments">Most notes</option></select></div>
+<div class="bar"><input id="find" type="search" placeholder="Words from title, event ID, key …" data-tp="Words from title, event ID, key …" aria-label="Search"><label class="rx" title="e.g. STH_(borg|undine)\\.\\d+"><input id="rx" type="checkbox">RegEx</label>
+{choice("status", [(n, x["show"]) for n, x in STATUS.items()])}{choice("tag", same(TAGS))}{choice("kind", [("bug", "Bug reports"), ("suggestion", "Suggestions"), ("test plan", "Test plans")], True)}{choice("edition", same(EDITION))}{choice("version", uniq("mod_version"))}{choice("stellaris", uniq("game_version"))}{choice("reporter", uniq("reporter"))}
+<label class="rx" {T_title("There is a newer version. Does it still happen?")}><input id="old" type="checkbox">{T("Please check again")}</label></div>
+<div class="line"><p class="mut" id="count" aria-live="polite">Reports: {len(rows)}</p><button class="plain" id="reset" type="button" hidden>{T("Reset filters")}</button><select id="sort" aria-label="Sort">{"".join(T(t, "option").replace("<option", f'<option value="{v}"', 1) for v, t in (("number", "Newest first"), ("updated", "Last changed"), ("too", "Most 👍"), ("comments", "Most notes")))}</select></div>
 <div id="list">{items}</div><script>{SCRIPT}</script>''', repo)
 
 
@@ -290,32 +306,34 @@ def versions_page(rows: list[dict], versions: dict, repo: str) -> str:
         for v in [*more, *known]:
             solved, new = ([r for r in rows if r["edition"] == e and r[k] == v] for k in ("fixed_in", "mod_version"))
             if solved or new:
-                out += (f'<section><h2>{html.escape(v)} <span class="tag">{e}</span></h2>' + (f'<p>Solved or ready to test:</p><ul class="short">{"".join(map(link, solved))}</ul>' if solved else "")
-                        + (f'<p><a href="index.html#{html.escape(urllib.parse.urlencode({"version": v, "edition": e}), quote=True)}">Reported in this version: {len(new)}</a></p>' if new else "") + "</section>")
-    return shell("Versions · STNH Reports", f"<h1>Versions</h1><p class=mut>What was solved and what was reported, version by version.</p>{out or '<p>Nothing yet.</p>'}", repo)
+                out += (f'<section><h2>{html.escape(v)} <span class="tag">{e}</span></h2>' + (f'<p>{T("Solved or ready to test:")}</p><ul class="short">{"".join(map(link, solved))}</ul>' if solved else "")
+                        + (f'<p><a href="index.html#{html.escape(urllib.parse.urlencode({"version": v, "edition": e}), quote=True)}">{T("Reported in this version")}: {len(new)}</a></p>' if new else "") + "</section>")
+    return shell("Versions · STNH Reports", f'<h1>{T("Versions")}</h1><p class="mut">{T("What was solved and what was reported, version by version.")}</p>{out or "<p>" + T("Nothing yet.") + "</p>"}', repo)
 
 
 def page(r: dict, repo: str = "owner/stnh-reports", by: dict | None = None) -> str:
     discord = f' · <a href="{html.escape(r["discord"], quote=True)}">Discord</a>' if r["discord"] else ""
     esc = lambda s: html.escape(s, quote=True)
-    facts = "".join(f"<dt>{esc(h)}</dt><dd>{esc(r[k])}</dd>" for k, h in FACTS if r[k])
-    body = (f"<section><dl>{facts}</dl></section>" if facts else "") + "".join(f"<section><h2>{h}</h2>{t}</section>" for k, h in FIELDS if (t := text(r[k])))
+    facts = "".join(f"<dt>{T(h)}</dt><dd>{esc(r[k])}</dd>" for k, h in FACTS if r[k])
+    body = (f"<section><dl>{facts}</dl></section>" if facts else "") + "".join(f"<section><h2>{T(h)}</h2>{t}</section>" for k, h in FIELDS if (t := text(r[k])))
     if len(r["history"]) > 1:
         way = "".join(f'<li><span class="tag light l-{css(STATUS[h["status"]]["light"])}">{html.escape(STATUS[h["status"]]["show"])}</span><span class="mut">{h["date"]}</span></li>' for h in r["history"])
-        body = f'<section><h2>History</h2><ol class="way">{way}</ol></section>' + body
+        body = f'<section><h2>{T("History")}</h2><ol class="way">{way}</ol></section>' + body
     if r["points"]:
-        body += plans.show(r)
+        body += plans.show(r, T)
     if r["again"]:
         rows = "".join(f'<li>{"✓ works now" if a["works"] else "✗ still there"}: <b>{esc(a["by"])}</b> <span class="mut">{a["date"]}{" in " + a["version"] if a["version"] else ""}</span></li>' for a in r["again"])
-        body += f'<section><h2>Tested again</h2><ul class="short">{rows}</ul></section>'
+        body += f'<section><h2>{T("Tested again")}</h2><ul class="short">{rows}</ul></section>'
     if r["files"]:
-        body += "<section><h2>Attachments</h2>" + "<br>".join(f'<a href="{html.escape(f["url"], quote=True)}">{html.escape(f["name"])}</a>' for f in r["files"]) + "</section>"
+        body += f"<section><h2>{T('Attachments')}</h2>" + "<br>".join(f'<a href="{html.escape(f["url"], quote=True)}">{html.escape(f["name"])}</a>' for f in r["files"]) + "</section>"
     if near := [by[n] for n in r.get("related", []) if by and n in by]:
-        body += f'<section><h2>Related reports</h2><p class="mut">They name the same event or key.</p><ul class="short">{"".join(link(x, "../") for x in near)}</ul></section>'
+        body += f'<section><h2>{T("Related reports")}</h2><p class="mut">{T("They name the same event or key.")}</p><ul class="short">{"".join(link(x, "../") for x in near)}</ul></section>'
     notes = "".join(f'<div class="note"><b>{esc(n["by"])}</b>{" <span class=tag>Team</span>" if n["team"] else ""} <span class="mut">{n["date"]}</span>{text(n["text"])}</div>' for n in r["notes"])
-    body += f'<section><h2>Notes</h2>{notes or "<p class=mut>None yet.</p>"}<p><a href="{esc(r["url"])}">Write a note on GitHub</a> · {"Do you have this too?" if r["kind"] == "bug" else "Do you like it?" if r["kind"] == "suggestion" else "Is this useful?"} Give it a 👍 there{f", {r['too']} so far" if r["too"] else ""}.{" Tested again? Write <b>works now</b> or <b>still there</b>, with the version if you like." if r["kind"] == "bug" else ""}</p></section>'
-    return shell(f'#{r["number"]} {r["title"]}', f'<p><a href="../index.html">← All reports</a></p><h1>{html.escape(r["title"])}</h1><p>{tags(r)}</p>{body}'
-                 f'<p><a href="{html.escape(r["url"], quote=True)}">Open on GitHub</a> {discord}</p>', repo, "../")
+    ask = {"bug": "Do you have this too? Give it a 👍 there.", "suggestion": "Do you like it? Give it a 👍 there."}.get(r["kind"], "")
+    body += (f'<section><h2>{T("Notes")}</h2>{notes or "<p class=mut>" + T("None yet.") + "</p>"}<p><a href="{esc(r["url"])}">{T("Write a note on GitHub")}</a>. {T(ask) if ask else ""}{f" 👍 {r['too']}" if r["too"] else ""}</p>'
+             + (f'<p>{T("Tested again? Write <b>works now</b> or <b>still there</b>, with the version if you like.")}</p>' if r["kind"] == "bug" else "") + "</section>")
+    return shell(f'#{r["number"]} {r["title"]}', f'<p><a href="../index.html">← {T("All reports")}</a></p><h1>{html.escape(r["title"])}</h1><p>{tags(r)}</p>{body}'
+                 f'<p><a href="{html.escape(r["url"], quote=True)}">{T("Open on GitHub")}</a> {discord}</p>', repo, "../")
 
 
 def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None) -> list[dict]:
@@ -324,6 +342,8 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     connect(rows, versions)
     by = {r["number"]: r for r in rows}
     (out / "report").mkdir(parents=True, exist_ok=True)
+    words = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "lang").glob("*.json"))}
+    (out / "lang.js").write_text(f"window.STNH_LANG={json.dumps(words, ensure_ascii=False)}\n", encoding="utf-8")
     (out / "style.css").write_text(CSS, encoding="utf-8")
     (out / "index.html").write_text(index(rows, repo), encoding="utf-8")
     (out / "versions.html").write_text(versions_page(rows, versions, repo), encoding="utf-8")

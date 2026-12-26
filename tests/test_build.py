@@ -1,4 +1,6 @@
+import html
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -68,7 +70,7 @@ class Build(unittest.TestCase):
         self.assertEqual([(p["no"], p["title"], p["steps"], p["expect"], p["wrong"], p["empire"]) for p in r["points"]],
                          [("1.1", "Trade route", "Build two starbases.\nConnect them.", "a route appears", "<b>no route</b>", "Ferengi"), ("1.2", "Trade value", "Look at the planet.", "", "", ""), ("3", "Tooltip", "", "", "", "")])
         self.assertEqual([[(x["by"], x["state"]) for x in p["results"]] for p in r["points"]], [[("tester2", "ok"), ("tester3", "ok")], [("tester2", "bug")], []])
-        self.assertIn("2 of 3 points tested", (self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('2/3 <span data-t="points tested">', (self.out / "index.html").read_text(encoding="utf-8"))
         self.assertNotIn("<b>no route", (self.out / "report/10.html").read_text(encoding="utf-8"))
         again = plans.read((self.out / "report/10.txt").read_text(encoding="utf-8"))
         self.assertEqual([p | {"results": []} for p in r["points"]], again)
@@ -98,6 +100,27 @@ class Build(unittest.TestCase):
 
     def test_image_from_github(self):
         self.assertEqual((self.out / "report/3.html").read_text(encoding="utf-8").count("<img "), 1)
+
+    def test_every_language_is_complete(self):
+        code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8")
+        need = set(re.findall(r"""(?<![\w])(?:T|T_title|tr)\((?:"([^"]+)"|'([^']+)')""", code)) | {("_name", "")}
+        need = {a or b for a, b in need} | {n for _, n in build.FIELDS + build.FACTS} | {x["description"] for x in build.STATUS.values()} | {x.capitalize() for x in build.LIGHTS}
+        for f in self.out.rglob("*.html"):
+            need |= {html.unescape(x) for x in re.findall(r' data-t[tp]?="([^"]*)"', f.read_text(encoding="utf-8"))}
+        need = {x for x in need if x != "All: "}
+        files = sorted((build.ROOT / "lang").glob("*.json"))
+        self.assertEqual(len(files), 6)
+        for f in files:
+            words = json.loads(f.read_text(encoding="utf-8"))
+            self.assertEqual((need - set(words), set(words) - need), (set(), set()), f.name)
+            for k, v in words.items():
+                self.assertEqual(re.findall(r"<[^>]*>", k), re.findall(r"<[^>]*>", v)[:4], (f.name, k))
+            guide = (build.ROOT / "howto" / f"{f.stem}.md").read_text(encoding="utf-8")
+            english = (build.ROOT / "HOWTO.md").read_text(encoding="utf-8")
+            for part in (r"^\|", r"^\d\.", r"^   - ", r"^## "):
+                self.assertEqual(len(re.findall(part, guide, re.M)), len(re.findall(part, english, re.M)), (f.name, part))
+            for token in re.findall(r"`[^`]+`", english) + re.findall(r"\(https://[^)]+\)", english):
+                self.assertIn(token.replace("what happened`", ""), guide, f.name)
 
     def test_empty_fields(self):
         self.assertEqual(build.sections("### Save game\n\nNone\n\n### Cause\n\n_No response_\n\n### Map\n\n3K"), {"map": "3K"})

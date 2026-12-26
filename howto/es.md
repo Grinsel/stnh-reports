@@ -1,0 +1,47 @@
+# Cómo informar de un error
+
+[English](../HOWTO.md) · [Deutsch](de.md) · [Français](fr.md) · Español · [Português (Brasil)](pt.md) · [Polski](pl.md) · [Русский](ru.md)
+
+*Traducido con IA, sin revisión de un hablante nativo.*
+
+Solo necesitas una cuenta gratuita de GitHub.
+
+1. Mira primero la [vista general](https://spock55000.github.io/stnh-reports/). Busca el ID del evento, la clave o una palabra del texto. ¿Ya está tu error? Ábrelo en GitHub y pon un 👍, o añade un comentario si sabes algo más. No escribas un informe nuevo, por favor.
+2. Haz clic en [**New report**](https://github.com/Spock55000/stnh-reports/issues/new/choose) y elige **Bug report** (error) o **Suggestion** (sugerencia). **Test plan** es para desarrolladores.
+3. Rellena el formulario, en inglés, por favor. Solo son obligatorios los campos con una estrella roja.
+   - **Edition:** release (versión normal) o beta
+   - **Mod version:** tu versión. ¿No está en la lista? Elige **other** y escríbela en el campo siguiente.
+   - **Tags:** las mismas etiquetas que en el foro de Discord, puedes elegir varias
+   - **Summary:** una o dos frases
+   - **Problem:** pasos numerados y después lo que ocurre
+   - **Cause** (causa) y **Suggested fix** (solución propuesta): solo si las conoces
+   - **Screenshots:** haz clic en el campo y pulsa **Ctrl + V**
+   - **Save game:** indica solo si tienes una partida guardada. No la subas aquí.
+4. Haz clic en **Create**. En uno o dos minutos el informe aparece en la vista general.
+
+**Aquí todo es público.** Nada de partidas guardadas, nombres reales ni rutas con tu nombre de usuario.
+
+## Qué significan los colores
+
+| Color | Estado | Significado |
+|---|---|---|
+| ● naranja oscuro | Open | Nuevo, nadie lo ha mirado todavía |
+| ◉ amarillo | Seen | Un desarrollador lo ha visto, aún no hay decisión |
+| ◉ amarillo | Confirmed | El error existe, aún no hay decisión |
+| ? azul oscuro | Question | El equipo tiene una pregunta, responde en los comentarios |
+| → azul claro | To be Fixed | El equipo quiere corregirlo |
+| → azul claro | Fixed in Dev | Corregido por los desarrolladores, aún no está en la versión de los jugadores |
+| → azul claro | Pending Beta Testing | Vuelve a probar en la beta y comenta |
+| ✓ verde | Fixed | Resuelto, con fecha y versión |
+| ✗ burdeos | Working as Intended | No es un error, está hecho así a propósito |
+| ✗ burdeos | User Error | No es un error del mod |
+| ✗ burdeos | Rejected | No se cambiará |
+| = gris | Duplicate | Ya informado, consulta el informe enlazado |
+
+**Volver a comprobar:** este filtro muestra informes abiertos de versiones anteriores. Si ves alguno en la versión más reciente, o ya no aparece, escribe un comentario.
+
+**¿Has probado una corrección?** Escribe un comentario que empiece por `works now` (ya funciona) o `still there` (sigue ahí), si quieres con la versión. La vista general los cuenta.
+
+**Planes de prueba:** los desarrolladores indican puntos que comprobar. Responde con un comentario, una línea por punto: `1.1 ok`, `1.1 bug lo que ocurrió` (en inglés) o `1.1 skip` (no se puede probar).
+
+GitHub te avisa por correo o con la campana cuando alguien responde.
